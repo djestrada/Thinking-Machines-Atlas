@@ -10,4 +10,5 @@ python3 build/build_page.py
 python3 build/make_standalone.py
 python3 build/build_workbook.py site/AI_arguments_table.xlsx
 python3 build/atlas_as_text.py site/data.json site/Atlas_as_text.md
+python3 build/build_review.py
 echo "built site/"

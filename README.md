@@ -5,6 +5,7 @@ A teaching map of the debate over whether machines can think, understand, feel, 
 - **The Atlas** (interactive): https://djestrada.github.io/Thinking-Machines-Atlas/
 - **The workbook** (spreadsheet, same row IDs): [AI_arguments_table.xlsx](https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx)
 - **Single-file copy** of the Atlas, for offline use: [Thinking_Machines_Atlas.html](https://djestrada.github.io/Thinking-Machines-Atlas/Thinking_Machines_Atlas.html)
+- **Review workbook**, for checking the Atlas by hand: [review.html](https://djestrada.github.io/Thinking-Machines-Atlas/review.html)
 - **Text version**, for screen readers and AI models: [Atlas_as_text.md](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_as_text.md)
 
 The Atlas's overview follows five questions in order: Q0 who asks, and why; Q1 is there a fact of the matter; Q2 what would it take, and can computation supply it; Q3 how could we tell; Q4 what follows. Each cluster has a view of its exchanges: the claim in dispute, and the moves on each side. An AI on AI page compares how several AI models judge the arguments.

@@ -59,3 +59,5 @@
   - 'The Atlas is now published at https://djestrada.github.io/Thinking-Machines-Atlas/. The page is a complete HTML document (it had been rendering in quirks mode, without mobile scaling), the ladder sets its columns by the width of the map rather than the window so all seven rungs fit on a laptop screen, and the header links to the workbook download and to GitHub.'
 - - 23 Nov 2026
   - 'The Atlas’s overview, exchanges, Guide and chip names moved out of the build scripts into content/atlas/, so they can be edited like the rows. The build now names the file and move when an ID is unknown or a move answers nothing.'
+- - 28 Nov 2026
+  - 'Added a review workbook (review.html): every part of the Atlas set out as reading copy, page by page, with a checklist beside each part for human reviewers and a report they can copy or download. The Atlas footer links to it and to the issue forms.'
