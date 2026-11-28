@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Review Workbook</title>
+<meta name="description" content="A page-by-page reading copy of the Thinking Machines Atlas with a checklist for human reviewers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: a referee's reading copy, calm and exact
+   IDEA the marked-up proof an editor sends a reviewer: text on the left, the referee's form in the margin
+   PICTURE the reading copy itself, with a live tally of checks in the sidebar
+   COLOUR the Atlas's own: white paper, navy ink, green/red/grey stance marks; amber only for "needs change"
+   TYPE Archivo for headings, Source Serif 4 for reading, Plex Mono for row IDs
+   LAYOUT sidebar of sections with progress; page = content column + checklist margin; stacks on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f5f8,#11161d);--paper:light-dark(#ffffff,#18202a);--ink:light-dark(#17202b,#e6ebf1);--muted:light-dark(#5a6675,#9aa6b4);
+ --line:light-dark(#d3d9e1,#2c3744);--band:light-dark(#e9edf2,#1f2934);--accent:light-dark(#1f3864,#9dbbe8);
+ --for:light-dark(#2c8552,#5cc187);--against:light-dark(#c24d2c,#ee8a69);--defl:light-dark(#78828f,#9aa6b4);
+ --ok:light-dark(#2c8552,#5cc187);--fix:light-dark(#b25d00,#f3a64a);--unsure:light-dark(#5a4fb0,#a89ef0);
+ --fix-soft:light-dark(#fdf1e3,#3a2a16);--ok-soft:light-dark(#e3f1e8,#173226);--unsure-soft:light-dark(#ecebf9,#262342);
+ --display:"Archivo","Helvetica Neue",Arial,sans-serif;--narrow:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+ --body:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent);overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media(min-width:960px){.app{grid-template-columns:270px minmax(0,1fr)}}
+aside{background:var(--paper);border-right:1px solid var(--line);padding:18px 14px}
+@media(min-width:960px){aside{position:sticky;top:0;height:100vh;overflow-y:auto}}
+aside h1{font-size:20px;letter-spacing:-.01em}
+aside .sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--narrow);font-size:14px;margin-bottom:12px}
+.tally b{font-family:var(--display)}
+.bar{height:6px;background:var(--band);border-radius:3px;overflow:hidden;display:flex;margin-bottom:14px}
+.bar i{display:block;height:100%}
+nav.secs{display:flex;flex-direction:column;gap:2px}
+nav.secs a{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:5px;text-decoration:none;color:var(--ink);font-family:var(--narrow);font-size:15px}
+nav.secs a:hover{background:var(--band)}
+nav.secs a.on{background:var(--accent);color:var(--paper)}
+nav.secs a span:last-child{font-variant-numeric:tabular-nums;opacity:.8;white-space:nowrap}
+nav.secs .grp{font-family:var(--narrow);font-size:13px;color:var(--muted);margin:10px 9px 2px}
+@media(max-width:959px){nav.secs{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}nav.secs a{flex:none;border:1px solid var(--line)}nav.secs .grp{display:none}aside{position:sticky;top:0;z-index:5;padding:12px 16px}aside .sub,.tally{display:none}.bar{margin-bottom:8px}}
+main{padding:clamp(18px,3vw,40px) max(3vw,16px);max-width:1280px}
+.pagehead{margin-bottom:22px}
+.pagehead h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em}
+.pagehead p{color:var(--muted);max-width:72ch;margin:8px 0 0}
+.unit{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
+@media(min-width:1180px){.unit{grid-template-columns:minmax(0,1fr) 400px}}
+.read{padding:20px 22px}
+.read h3{font-size:21px;margin-bottom:6px}
+.read h4{font-family:var(--narrow);font-weight:600;font-size:15px;color:var(--muted);margin:14px 0 4px}
+.read p{margin:0 0 8px;max-width:72ch}
+.read ul{margin:0 0 6px;padding-left:20px}
+.read li{margin-bottom:4px;max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--narrow);font-size:14px;color:var(--muted);margin-bottom:10px}
+.id{font-family:var(--mono);font-size:13px;color:var(--muted);margin-right:6px}
+.st{font-family:var(--narrow);font-weight:600;font-size:13px;padding:1px 8px;border-radius:10px;color:var(--paper)}
+.st.For{background:var(--for)}.st.Against{background:var(--against)}.st.Deflationary{background:var(--defl)}
+.claimed{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.form{border-top:1px solid var(--line);padding:16px 18px;background:color-mix(in srgb,var(--band) 45%,var(--paper))}
+@media(min-width:1180px){.form{border-top:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0}}
+.form h4{font-family:var(--narrow);font-weight:600;font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.ck{padding:8px 0;border-bottom:1px solid var(--line)}
+.ck:last-of-type{border-bottom:0}
+.ck .lab{font-family:var(--display);font-weight:500;font-size:15px;line-height:1.3}
+.ck .hint{font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.seg{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:4px 10px;border:1px solid var(--line);background:var(--paper);border-radius:5px;cursor:pointer;font-family:var(--narrow);font-size:14px}
+.seg button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg button[aria-pressed=true][data-v=ok]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.seg button[aria-pressed=true][data-v=fix]{background:var(--fix-soft);border-color:var(--fix);color:var(--fix);font-weight:600}
+.seg button[aria-pressed=true][data-v=q]{background:var(--unsure-soft);border-color:var(--unsure);color:var(--unsure);font-weight:600}
+.seg .nb{margin-left:auto;border-style:dashed}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:8px 10px;font-size:16px}
+textarea{min-height:64px;resize:vertical;margin-top:6px;line-height:1.4}
+.btn{min-height:40px;padding:6px 14px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);border-radius:5px;cursor:pointer;font-family:var(--narrow);font-weight:600;font-size:15px}
+.btn.solid{background:var(--accent);color:var(--paper)}
+.btn.small{min-height:32px;padding:3px 10px;font-size:13.5px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;gap:5px;align-items:baseline;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--line);border-left:3px solid var(--defl);border-radius:4px;background:var(--paper);font-family:var(--narrow);font-size:14px;cursor:pointer;color:var(--ink);text-decoration:none}
+.chip.For{border-left-color:var(--for)}.chip.Against{border-left-color:var(--against)}
+.chip .id{font-size:12px;margin:0}
+.moves{list-style:none;padding:0;margin:8px 0;counter-reset:mv}
+.moves>li{counter-increment:mv;border-left:4px solid var(--defl);padding:6px 10px 6px 12px;margin-bottom:8px;background:var(--bg);border-radius:0 6px 6px 0}
+.moves>li.A{border-left-color:var(--for)}.moves>li.D{border-left-color:var(--against)}
+.moves>li::before{content:counter(mv) ". ";font-family:var(--display);font-weight:700}
+.side{font-family:var(--narrow);font-weight:600;font-size:14px}
+.ans{font-size:13.5px;color:var(--muted)}
+.claim{font-family:var(--display);font-weight:500;font-size:17px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0 10px;background:var(--bg)}
+.lane{margin-bottom:10px}
+.rungs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.rung{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.note-box{background:var(--band);border-radius:6px;padding:12px 14px;margin:0 0 18px;max-width:80ch;font-size:15px}
+.note-box p{margin:0 0 6px}
+.mini{font-size:14px;color:var(--muted)}
+.howto ol{padding-left:22px;max-width:72ch}
+.howto li{margin-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--narrow);font-size:14px;margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .l-ok::before{background:var(--ok)}.legend .l-fix::before{background:var(--fix)}.legend .l-q::before{background:var(--unsure)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:820px}
+@media(min-width:700px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.f{display:block;font-family:var(--narrow);font-weight:600;font-size:14px;margin-bottom:4px}
+pre.md{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px;font:13.5px/1.5 var(--mono);max-height:520px;overflow:auto}
+.flag-list{list-style:none;padding:0;margin:0 0 16px}
+.flag-list li{padding:6px 0;border-bottom:1px solid var(--line)}
+.flag-list .tag{font-family:var(--narrow);font-weight:600;font-size:13px;padding:0 6px;border-radius:3px;margin-right:6px}
+.tag.fix{background:var(--fix-soft);color:var(--fix)}.tag.q{background:var(--unsure-soft);color:var(--unsure)}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-family:var(--narrow);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-family:var(--narrow);font-size:15px}
+.filters label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.filters input{width:18px;height:18px}
+.done-mark{font-family:var(--narrow);font-size:13px;color:var(--muted);font-weight:400}
+.unit.hidden{display:none}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <h1>Atlas review</h1>
+  <div class="sub" id="ver"></div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="tally" id="tally"></div>
+  <nav class="secs" id="nav" aria-label="Sections"></nav>
+</aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById("data").textContent);
+const R = Object.fromEntries(D.rows.map(r => [r.id, r]));
+const CL = Object.fromEntries(D.clusters.map(c => [c.k, c]));
+const KEY = "tma-review-v1";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => { let t = ""; while (/[.,;:)\]]$/.test(u)) { t = u.slice(-1) + t; u = u.slice(0, -1); } return `<a href="${u}" target="_blank" rel="noopener">${u}</a>${t}`; });
+const SIDE = { A: "Affirms the claim", M: "Reframes", D: "Denies the claim" };
+
+// ---------- the checks ----------
+const ROW = [
+ ["cite", "Citation is correct", "Author, year, title, venue, volume and pages match the original."],
+ ["links", "Links work and go to the right item", "Each link opens the work named. A free copy should come from the author, publisher or a lawful repository."],
+ ["summary", "Summary says what the author argues", "At the strength they argue it. Flag anything the author would reject, or a reading presented as theirs."],
+ ["stance", "Stance label fits", "For, Against or Deflationary, relative to this cluster's question, not to machine minds in general."],
+ ["target", "Target and scope are right", "What the argument is about, and which machines it concerns."],
+ ["resp", "Responses are fair and sourced", "Each response states the critic's point fairly and names a source."],
+ ["rel", "Relations are right", "Direction and type of each listed relation. Note obvious missing ones."],
+ ["place", "Placement makes sense", "Cluster, thread and family."]];
+const CLUSTER = [
+ ["q", "The cluster's question is fairly put", "Neutral between the sides, and the question the arguments actually address."],
+ ["ex", "The exchanges show the real dispute", "The claim in dispute, the sides (affirms, reframes, denies) and the order of moves."],
+ ["gists", "Each move's one-line gist is accurate", "Note the move number if one is wrong."],
+ ["stands", "“Where it stands” is fair", "Neither side declared the winner without warrant; consensus stated as consensus."],
+ ["passes", "Hand-offs to other clusters make sense", ""],
+ ["missing", "Nothing important is missing", "Arguments, replies or sources a course on this should include."],
+ ["fit", "Every row belongs in this cluster", ""]];
+const QCHK = [
+ ["lede", "The question and its lead are fairly put", ""],
+ ["place", "Arguments sit under the right answers", "Note any row placed under an answer its author would not give."],
+ ["missing", "No major answer or argument is missing", ""]];
+const Q2CHK = [
+ ["gate", "The gate's three columns are right", "Formal limits, practical limits, and the case for computability; the standard reply."],
+ ["order", "The order of the rungs is defensible", "Thin to thick, and the claim that most rungs answer a counterexample to the one before."],
+ ["rungs", "Each argument is on the right rung and in the right column", "Proposes it / machines can meet it / not enough or machines lack it."],
+ ["steps", "The Guide's account of how the rungs connect is accurate", "Shown under each rung below."]];
+const GUIDE = [
+ ["senses", "The senses of “mind” are fair and complete", ""],
+ ["marks", "The marks are explained correctly", "Stance colours, chips, ladder, exchanges, families."],
+ ["terms", "Glossary definitions are accurate", "Note the term if one is wrong."],
+ ["notes", "The notes on dates and scope are adequate", ""]];
+const AION = [
+ ["method", "Each model's method is described accurately", "How it was asked, what it had seen, when."],
+ ["framing", "The page warns readers adequately", "That model self-reports are not evidence, and agreement is not correctness."],
+ ["fair", "No model is presented more favourably", "Order, colour, space and wording."]];
+const WHOLE = [
+ ["complete", "Coverage is complete enough for a course", "Name missing positions, debates or landmark papers."],
+ ["balance", "The sides are treated even-handedly", "Space, wording and which views get the last word."],
+ ["traditions", "Traditions outside analytic philosophy are fairly represented", "Phenomenology, critical theory, non-Western and Indigenous thought."],
+ ["current", "Work on current AI is up to date", "Results that have since been revised or superseded."],
+ ["students", "It works for students meeting the topic for the first time", "Clarity, length, jargon, the overview's path."],
+ ["simplify", "Nothing is misleading as simplified", ""],
+ ["drafting", "The AI drafting shows nowhere it shouldn't", "Generic phrasing, confident errors, uneven depth."]];
+
+// ---------- state ----------
+let S = { meta: { name: "", role: "", scope: "", verdict: "", top: "", other: "" }, c: {}, done: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.c) S = Object.assign(S, s, { meta: Object.assign(S.meta, s.meta || {}) }); } catch (e) {}
+let saveT = 0;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+
+// ---------- sections ----------
+const SECS = [["start", "Start here", null], ["overview", "Overview: Q0–Q4", "Atlas"]]
+ .concat(D.clusters.map(c => ["c" + c.k, c.name.replace(/^\d+\.\s*/, c.k + ". "), c.k === "1" ? "Clusters" : null]))
+ .concat([["families", "Families", "Across the Atlas"], ["guide", "The Guide", null], ["aion", "AI on AI", null], ["whole", "The whole Atlas", null], ["report", "Your report", "Finish"]]);
+const fullKeys = {};   // section -> list of check keys
+const LABEL = {};   // check key -> [where, label]
+const add = (sec, k, where, label) => { (fullKeys[sec] = fullKeys[sec] || []).push(k); LABEL[k] = [where, label]; };
+D.spine.forEach(q => (q.key === "Q2" ? QCHK.concat(Q2CHK) : QCHK).forEach(c => add("overview", `q:${q.key}:${c[0]}`, "Overview " + q.key, c[1])));
+D.clusters.forEach(c => {
+  CLUSTER.forEach(k => add("c" + c.k, `cl:${c.k}:${k[0]}`, "Cluster " + c.k, k[1]));
+  D.rows.filter(r => r.c === c.k).forEach(r => { ROW.forEach(k => add("c" + c.k, `r:${r.id}:${k[0]}`, r.id + " " + r.sh, k[1])); LABEL[`r:${r.id}:other`] = [r.id + " " + r.sh, "Other notes"]; });
+});
+D.fam.forEach(f => add("families", `f:${f.key}`, "Family " + f.key + " " + f.name, "Members belong together, and the claim is fair"));
+GUIDE.forEach(k => add("guide", `g:${k[0]}`, "Guide", k[1])); AION.forEach(k => add("aion", `a:${k[0]}`, "AI on AI", k[1])); WHOLE.forEach(k => add("whole", `w:${k[0]}`, "Whole Atlas", k[1]));
+const ALL = Object.values(fullKeys).flat();
+const ORDER = Object.keys(LABEL);
+const count = keys => { let o = 0, f = 0, q = 0; keys.forEach(k => { const v = S.c[k]?.s; if (v === "ok") o++; else if (v === "fix") f++; else if (v === "q") q++; }); return { o, f, q, n: keys.length }; };
+
+// ---------- widgets ----------
+const check = (key, label, hint) => {
+  const v = S.c[key] || {}; const open = v.s === "fix" || v.s === "q" || v.n;
+  const b = (val, txt) => `<button type="button" data-k="${esc(key)}" data-v="${val}" aria-pressed="${v.s === val}">${txt}</button>`;
+  return `<div class="ck" data-key="${esc(key)}"><div class="lab">${esc(label)}</div>${hint ? `<div class="hint">${esc(hint)}</div>` : ""}
+   <div class="seg" role="group" aria-label="${esc(label)}">${b("ok", "Verified")}${b("fix", "Needs change")}${b("q", "Unsure")}<button type="button" class="nb" data-note="${esc(key)}">Note</button></div>
+   <textarea data-n="${esc(key)}" aria-label="Note: ${esc(label)}" placeholder="What is wrong, and what should it say? Give a source if you can." ${open ? "" : "hidden"}>${esc(v.n || "")}</textarea></div>`;
+};
+const form = (title, list, prefix, where, extra = "") =>
+  `<div class="form"><h4><span>${esc(title)}</span><span class="done-mark" data-prog="${esc(prefix)}"></span></h4>${list.map(c => check(prefix + c[0], c[1], c[2], where)).join("")}${extra}</div>`;
+const chip = id => { const r = R[id]; if (!r) return `<span class="chip">${esc(id)}</span>`; return `<a class="chip ${r.stance}" href="#r${id.replace(".", "-")}" title="${esc(r.arg)}"><span class="id">${esc(id)}</span>${esc(r.sh)}</a>`; };
+const chips = ids => (ids || []).map(chip).join("");
+
+// ---------- pages ----------
+const P = {};
+P.start = () => `<div class="pagehead"><h2>Reviewing the Thinking Machines Atlas</h2>
+ <p>Everything in the Atlas, set out as reading copy, with a checklist beside each part. Your answers stay in this browser until you export them.</p></div>
+ <div class="note-box howto"><ol>
+  <li><b>Pick your scope.</b> One cluster in your area is a real help; you do not need to cover everything. Say below what you will review.</li>
+  <li><b>Read each part, then mark each check</b> <span class="legend"><span class="l-ok">Verified</span><span class="l-fix">Needs change</span><span class="l-q">Unsure</span></span> For anything not verified, say what is wrong and what it should say, with a source if you can.</li>
+  <li><b>Open the sources.</b> The checks that matter most are whether a summary says what its author argues, and whether each citation and link is right. The Atlas's own verification claims are shown under each row; treat them as claims to test.</li>
+  <li><b>Finish on “Your report”.</b> Copy or download it, and send it as a <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> or by email to the editor. Download a backup there too if you will continue on another device.</li></ol>
+  <p class="mini">Checks you leave unmarked count as not reviewed, not as approved. Your answers are saved in this browser only; clearing site data deletes them.</p></div>
+ <div class="grid2">
+  <div><label class="f" for="m-name">Your name</label><input type="text" id="m-name" data-meta="name" value="${esc(S.meta.name)}"></div>
+  <div><label class="f" for="m-role">Your field or expertise</label><input type="text" id="m-role" data-meta="role" value="${esc(S.meta.role)}" placeholder="e.g. philosophy of mind, cognitive science"></div>
+  <div style="grid-column:1/-1"><label class="f" for="m-scope">What you will review</label><input type="text" id="m-scope" data-meta="scope" value="${esc(S.meta.scope)}" placeholder="e.g. clusters 2 and 6, and the overview"></div></div>
+ <p class="mini" style="margin-top:18px">Atlas version reviewed: ${esc(D.version.label)}. <a href="${esc(D.version.site)}" target="_blank" rel="noopener">Open the interactive Atlas</a> to see how this material is presented.</p>`;
+
+P.overview = () => `<div class="pagehead"><h2>Overview: the five questions</h2><p>The Atlas's front page follows these questions in order. Each groups arguments under the answers they give. Check the framing and the placements; the arguments themselves are checked on their cluster pages.</p></div>` +
+ D.spine.map(q => {
+  let body = `<p>${esc(q.lede)}</p>`;
+  if (q.lanes) body += q.lanes.map(l => `<div class="lane"><h4>${esc(l.label)}</h4>${l.note ? `<p class="mini">${esc(l.note)}</p>` : ""}<div>${chips(l.ids)}</div></div>`).join("");
+  if (q.gate) {
+    const g = q.gate;
+    body += `<h4>${esc(g.label)}</h4><p class="mini">${esc(g.note)}</p><div class="lane"><b class="side">No, in principle: formal limits</b><div>${chips(g.no)}</div><p class="mini">${esc(g.reply)} ${g.reply_id ? chip(g.reply_id) : ""}</p></div>
+      <div class="lane"><b class="side">Possible, but feasible? Practical limits</b><div>${chips(g.practice)}</div></div><div class="lane"><b class="side">Yes, if cognition is computable</b><div>${chips(g.yes)}</div></div>
+      <h4>The ladder, thinner to thicker conditions</h4><div class="rungs">${q.rungs.map((r, i) => `<div class="rung"><b>${i + 1}. ${esc(r.label)}</b> <span class="mini">${esc(r.why)}</span>
+        ${i > 0 && D.guide.ladder.steps[i - 1] ? `<p class="mini" style="margin-top:6px"><i>${esc(D.guide.ladder.steps[i - 1][0])}:</i> ${esc(D.guide.ladder.steps[i - 1][1])}</p>` : ""}
+        ${(r.pro || []).length ? `<div><span class="side">Proposes it:</span> ${chips(r.pro)}</div>` : ""}${r.yes.length ? `<div><span class="side">Machines can meet it:</span> ${chips(r.yes)}</div>` : ""}${r.no.length ? `<div><span class="side">Not enough, or machines lack it:</span> ${chips(r.no)}</div>` : ""}
+        ${(r.jumps || []).map(j => `<p class="mini">Skips to rung ${j.to}: ${esc(j.text)}</p>`).join("")}</div>`).join("")}</div>
+      <h4>${esc(D.guide.ladder.jumps_title)}</h4><ul>${D.guide.ladder.jumps.map(j => `<li>${esc(j)}</li>`).join("")}</ul><p>${esc(D.guide.ladder.close)}</p>`;
+  }
+  if (q.next) body += `<p class="mini"><i>Leads on:</i> ${esc(q.next)}</p>`;
+  return `<section class="unit" id="u-${q.key}"><div class="read"><h3>${esc(q.key)}. ${esc(q.q)}</h3>${body}</div>${form(q.key + " checks", q.key === "Q2" ? QCHK.concat(Q2CHK) : QCHK, `q:${q.key}:`, "Overview " + q.key)}</section>`;
+ }).join("");
+
+const moveHTML = (m, keys) => {
+  const who = m.id ? chip(m.id) : `<b>${esc(m.label || "")}</b>`;
+  const ans = m.to === "claim" ? "the claim" : (keys[m.to] ? "move " + keys[m.to] : esc(m.to.replace("obj:", "")));
+  let s = `<li class="${m.side}"><span class="side">${SIDE[m.side]}</span> · <span class="mini">${esc(m.type)}</span> ${who}${m.title ? ` <b>${esc(m.title)}</b>` : ""}`;
+  if (m.gist) s += `<div>${esc(m.gist)}</div>`;
+  if (m.groups) s += m.groups.map(g => `<div style="margin-top:6px"><span class="side">${esc(g.label)}</span><ul>${g.items.map(it => `<li>${chip(it.id)} ${esc(it.reply)}${(it.pass_ || []).length ? ` <span class="mini">(carried on in ${(it.pass_).map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></div>`).join("");
+  return s + `<div class="ans">Answers ${ans}</div></li>`;
+};
+const rowHTML = r => {
+  const rel = D.rel.filter(x => x.a === r.id || x.b === r.id).map(x => x.a === r.id ? `<li>This row <b>${esc(x.r)}</b> ${chip(x.b)} <span class="mini">${esc(x.n)}</span></li>` : `<li>${chip(x.a)} <b>${esc(x.r)}</b> this row <span class="mini">${esc(x.n)}</span></li>`).join("");
+  const vs = r.ver_status || [];
+  const read = `<div class="read"><h3><span class="id">${esc(r.id)}</span>${esc(r.arg)}</h3>
+    <div class="meta"><span class="st ${r.stance}">${esc(r.stance)}</span><span>Thread: ${esc(r.thread)}</span><span>Family: ${esc(r.family)} ${esc((D.fam.find(f => f.key === r.family) || {}).name || "")}</span></div>
+    <div class="meta"><span>Target: ${esc(r.target)}</span><span>Scope: ${esc(r.scope)}</span></div>
+    <h4>Summary</h4><p>${esc(r.summary)}</p>
+    <h4>Original source</h4><p>${linkify(r.orig)}</p>${r.link ? `<p class="mini">Main link: ${linkify(r.link)}</p>` : ""}
+    ${r.further.length ? `<h4>Further reading</h4><ul>${r.further.map(x => `<li>${linkify(x)}</li>`).join("")}</ul>` : ""}
+    ${r.resp.length ? `<h4>Responses</h4><ul>${r.resp.map(x => `<li>${linkify(x)}</li>`).join("")}</ul>` : ""}
+    ${r.note ? `<h4>Editor's note</h4><p>${linkify(r.note)}</p>` : ""}
+    ${rel ? `<h4>Relations</h4><ul>${rel}</ul>` : ""}
+    <div class="claimed"><b>The Atlas claims:</b> ${esc(vs[0] || "")}. Summary: ${esc((vs[1] || "").toLowerCase())}. Access: ${esc((vs[2] || "").toLowerCase())}.${vs[3] ? " Outstanding: " + esc(vs[3]) : ""}</div></div>`;
+  const extra = `<div class="ck"><div class="lab">Anything else about this row</div><textarea data-n="r:${esc(r.id)}:other" aria-label="Other notes on ${esc(r.id)}">${esc(S.c["r:" + r.id + ":other"]?.n || "")}</textarea></div>
+    <div class="row-actions"><button type="button" class="btn small" data-allok="r:${esc(r.id)}:">Mark unmarked checks verified</button></div>`;
+  return `<section class="unit" id="r${r.id.replace(".", "-")}" data-row="${esc(r.id)}">${read}${form("Checks for " + r.id, ROW, `r:${r.id}:`, r.id + " " + r.sh, extra)}</section>`;
+};
+const clusterPage = k => () => {
+  const c = CL[k]; const rows = D.rows.filter(r => r.c === k).sort((a, b) => a.o - b.o);
+  const ex = (D.ex[k] || []).map(x => { const keys = {}; x.moves.forEach((m, i) => keys[m.key] = i + 1);
+    return `<h4 style="font-size:17px;color:var(--ink);margin-top:18px">${esc(x.title)}</h4><div class="claim">Claim: ${esc(x.claim)}</div><ol class="moves">${x.moves.map(m => moveHTML(m, keys)).join("")}</ol>
+      <p><b>Where it stands:</b> ${esc(x.stands)}</p>${x.passes.length ? `<p class="mini"><b>Where the argument goes next:</b> ${x.passes.map(p => chip(p.id) + " " + esc(p.why)).join("; ")}</p>` : ""}`; }).join("");
+  return `<div class="pagehead"><h2>${esc(c.name)}</h2><p>The cluster's question: <b>${esc(c.q)}</b> ${rows.length} arguments. The exchanges come first, then each argument with its own checks.</p></div>
+   <div class="filters"><label><input type="checkbox" id="hideDone"> Hide arguments whose checks are all marked</label></div>
+   <section class="unit" id="u-cl${k}"><div class="read"><h3>The exchanges</h3>${ex}</div>${form("Cluster checks", CLUSTER, `cl:${k}:`, "Cluster " + k)}</section>` + rows.map(rowHTML).join("");
+};
+D.clusters.forEach(c => P["c" + c.k] = clusterPage(c.k));
+P.families = () => `<div class="pagehead"><h2>Families of arguments</h2><p>Families group arguments that make the same kind of move in different clusters. Check that each family's claim is stated fairly and that its members belong together.</p></div>` +
+ D.fam.map(f => `<section class="unit"><div class="read"><h3><span class="id">${esc(f.key)}</span>${esc(f.name)}</h3><p>${esc(f.claim)}</p><p class="mini">Questions: ${esc(f.q)}</p><div>${chips(f.members)}</div>${f.note ? `<p class="mini" style="margin-top:6px">${esc(f.note)}</p>` : ""}</div>
+   <div class="form">${check(`f:${f.key}`, "Members belong together, and the claim is fair", "", "Family " + f.key + " " + f.name)}</div></section>`).join("");
+P.guide = () => { const g = D.guide;
+ return `<div class="pagehead"><h2>The Guide</h2><p>The Atlas's page of definitions and reading instructions. Students will rely on these.</p></div>
+  <section class="unit"><div class="read"><p>${esc(g.intro)}</p><h4>Senses of “mind”</h4><ul>${g.senses.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul><p>${esc(g.senses_note)}</p>
+   <h4>The marks</h4><ul>${g.marks.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>
+   <h4>Terms</h4><ul>${g.terms.map(s => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>
+   <h4>Dates and scope</h4><p>${esc(g.dates)}</p><p>${esc(g.scope)}</p><p class="mini">“Reading the Q2 ladder” is shown and checked on the Overview page.</p></div>${form("Guide checks", GUIDE, "g:", "Guide")}</section>`; };
+P.aion = () => `<div class="pagehead"><h2>AI on AI</h2><p>Several AI models, asked separately, say which arguments they find strongest and weakest. The models' opinions are not under review here; how the page presents them is.</p></div>
+ <section class="unit"><div class="read"><p>${esc(D.guide.aion_note)}</p>${D.models.map(m => `<h4 style="color:var(--ink)">${esc(m.name)} <span class="mini">(${esc(m.maker)}), collected ${esc(m.collected)}</span></h4><p class="mini">${esc(m.method)}</p>`).join("")}
+  <p class="mini">See the full entries on the <a href="${esc(D.version.site)}" target="_blank" rel="noopener">AI on AI page of the Atlas</a>.</p></div>${form("AI on AI checks", AION, "a:", "AI on AI")}</section>`;
+P.whole = () => `<div class="pagehead"><h2>The whole Atlas</h2><p>Questions only a reader of the whole can answer. Answer the ones your scope allows.</p></div>
+ <section class="unit"><div class="read"><p>Think about the Atlas as a course resource: what a student would come away believing, and whether a specialist would recognise the field.</p>
+  <label class="f" for="m-top">The most important changes, in order</label><textarea id="m-top" data-meta="top" style="min-height:120px">${esc(S.meta.top)}</textarea>
+  <label class="f" for="m-verdict" style="margin-top:12px">Overall</label><select id="m-verdict" data-meta="verdict">${["", "Ready to use as it stands", "Ready after minor fixes", "Needs significant revision", "Not ready"].map(v => `<option${S.meta.verdict === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>
+  <label class="f" for="m-other" style="margin-top:12px">Anything else</label><textarea id="m-other" data-meta="other">${esc(S.meta.other)}</textarea></div>${form("Whole-Atlas checks", WHOLE, "w:", "Whole Atlas")}</section>`;
+const report = () => {
+  const L = [`# Review of the Thinking Machines Atlas`, ``, `- Reviewer: ${S.meta.name || "(not given)"}`, `- Field: ${S.meta.role || "(not given)"}`, `- Scope: ${S.meta.scope || "(not given)"}`, `- Atlas version: ${D.version.label}`, `- Date: ${new Date().toISOString().slice(0, 10)}`];
+  const c = count(ALL); L.push(`- Checks marked: ${c.o + c.f + c.q} of ${c.n} (${c.o} verified, ${c.f} need change, ${c.q} unsure)`);
+  if (S.meta.verdict) L.push(`- Overall: ${S.meta.verdict}`);
+  if (S.meta.top) L.push(``, `## Most important changes`, ``, S.meta.top);
+  const items = Object.entries(S.c).filter(([k, v]) => LABEL[k] && (v.s === "fix" || v.s === "q" || (v.n && v.n.trim())));
+  const by = {}; items.forEach(([k, v]) => { const w = LABEL[k] || [k, ""]; (by[w[0]] = by[w[0]] || []).push([w[1], v]); });
+  const order = Object.keys(by).sort((a, b) => ORDER.findIndex(k => LABEL[k][0] === a) - ORDER.findIndex(k => LABEL[k][0] === b));
+  if (order.length) { L.push(``, `## Items`); order.forEach(w => { L.push(``, `### ${w}`); by[w].forEach(([lab, v]) => L.push(`- ${v.s === "fix" ? "**Needs change**" : v.s === "q" ? "*Unsure*" : v.s === "ok" ? "Verified" : "Note"}: ${lab}${v.n ? `. ${v.n.trim().replace(/\n+/g, " ")}` : ""}`)); }); }
+  const vlist = {}; Object.entries(S.c).filter(([k, v]) => v.s === "ok" && k.startsWith("r:")).forEach(([k]) => { const id = k.split(":")[1]; vlist[id] = (vlist[id] || 0) + 1; });
+  const full = Object.entries(vlist).filter(([, n]) => n === ROW.length).map(([id]) => id);
+  if (full.length) L.push(``, `## Rows verified on every check`, ``, full.join(", "));
+  if (S.meta.other) L.push(``, `## Other comments`, ``, S.meta.other);
+  return L.join("\n");
+};
+P.report = () => { const c = count(ALL);
+ const flagged = Object.entries(S.c).filter(([k, v]) => v.s === "fix" || v.s === "q");
+ return `<div class="pagehead"><h2>Your report</h2><p>${c.o + c.f + c.q} of ${c.n} checks marked: ${c.o} verified, ${c.f} need change, ${c.q} unsure. The report lists every item that needs change, is unsure or has a note.</p></div>
+  <div class="row-actions" style="margin-bottom:14px"><button type="button" class="btn solid" id="copy">Copy report</button><button type="button" class="btn" id="dl-md">Download report (.md)</button><button type="button" class="btn" id="dl-json">Download backup (.json)</button>
+   <label class="btn" for="imp" style="display:inline-flex;align-items:center">Load a backup<input type="file" id="imp" accept=".json,application/json" hidden></label><button type="button" class="btn" id="reset">Clear all answers</button></div>
+  <div id="reset-confirm" hidden class="note-box"><p>Clear every answer in this browser? Download a backup first if you may want them.</p><button type="button" class="btn small" id="reset-yes">Yes, clear them</button> <button type="button" class="btn small" id="reset-no">Keep them</button></div>
+  <p class="mini">Send the report as a <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose" target="_blank" rel="noopener">GitHub issue</a> (paste it in, or attach the .md file) or by email to the editor. Where downloads are blocked, use Copy.</p>
+  ${flagged.length ? `<h3 style="margin:18px 0 6px">Flagged so far</h3><ul class="flag-list">${flagged.map(([k, v]) => { const w = LABEL[k] || [k, ""]; const id = k.startsWith("r:") ? k.split(":")[1] : null;
+     return `<li><span class="tag ${v.s}">${v.s === "fix" ? "Needs change" : "Unsure"}</span>${id ? `<a href="#r${id.replace(".", "-")}">${esc(w[0])}</a>` : esc(w[0])}: ${esc(w[1])}${v.n ? ` <span class="mini">— ${esc(v.n)}</span>` : ""}</li>`; }).join("")}</ul>` : ""}
+  <h3 style="margin:18px 0 6px">Preview</h3><pre class="md" id="md"></pre>`; };
+
+// ---------- render & routing ----------
+const main = document.getElementById("main");
+let cur = "";
+const renderNav = () => {
+  const tot = count(ALL);
+  document.getElementById("bar").innerHTML = ["ok", "fix", "q"].map((v, i) => `<i style="width:${100 * [tot.o, tot.f, tot.q][i] / tot.n}%;background:var(--${v === "q" ? "unsure" : v})"></i>`).join("");
+  document.getElementById("tally").innerHTML = `<span style="flex-basis:100%"><b>${tot.o + tot.f + tot.q}</b> of ${tot.n} checks marked</span><span><b>${tot.o}</b> verified</span><span><b>${tot.f}</b> need change</span><span><b>${tot.q}</b> unsure</span>`;
+  document.getElementById("nav").innerHTML = SECS.map(([id, name, grp]) => { const k = fullKeys[id]; const c = k ? count(k) : null;
+    return `${grp ? `<div class="grp">${esc(grp)}</div>` : ""}<a href="#${id}" class="${cur === id ? "on" : ""}"><span>${esc(name)}</span><span>${c ? `${c.o + c.f + c.q}/${c.n}` : ""}</span></a>`; }).join("");
+  document.querySelectorAll("[data-prog]").forEach(el => { const p = el.dataset.prog; const c = count(ALL.filter(k => k.startsWith(p) && !k.endsWith(":other"))); el.textContent = `${c.o + c.f + c.q} of ${c.n} marked`; });
+};
+const show = () => {
+  let h = (location.hash || "#start").slice(1), target = null;
+  const m = h.match(/^r(\d+)-(\d+)$/);
+  if (m) { target = h; h = "c" + m[1]; }
+  else if (!P[h]) h = "start";
+  if (h !== cur) { cur = h; main.innerHTML = P[h](); if (h === "report") document.getElementById("md").textContent = report(); applyHide(); }
+  renderNav();
+  try { localStorage.setItem(KEY + "-at", location.hash); } catch (e) {}
+  if (target) { const el = document.getElementById(target); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
+};
+const applyHide = () => { const cb = document.getElementById("hideDone"); if (!cb) return; cb.checked = !!S.hide;
+  document.querySelectorAll("[data-row]").forEach(u => { const id = u.dataset.row; const c = count(ROW.map(k => `r:${id}:${k[0]}`)); u.classList.toggle("hidden", !!S.hide && c.o + c.f + c.q === c.n); }); };
+const toast = t => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); };
+const dl = (name, text, type) => { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { toast("Download blocked here; use Copy"); } };
+const fname = ext => `atlas-review-${(S.meta.name || "reviewer").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.k) { const k = b.dataset.k, v = b.dataset.v; const o = S.c[k] = S.c[k] || {}; o.s = o.s === v ? undefined : v; if (!o.s && !o.n) delete S.c[k];
+    b.parentElement.querySelectorAll("[data-v]").forEach(x => x.setAttribute("aria-pressed", String(S.c[k]?.s === x.dataset.v)));
+    const ta = b.closest(".ck").querySelector("textarea"); if (v !== "ok" && S.c[k]?.s) { ta.hidden = false; ta.focus(); }
+    save(); renderNav(); return; }
+  if (b.dataset.note) { const ta = b.closest(".ck").querySelector("textarea"); ta.hidden = false; ta.focus(); return; }
+  if (b.dataset.allok) { const p = b.dataset.allok; ROW.forEach(c => { const k = p + c[0]; if (!S.c[k]?.s) { S.c[k] = Object.assign(S.c[k] || {}, { s: "ok" }); } });
+    b.closest(".unit").querySelectorAll(".seg [data-v]").forEach(x => x.setAttribute("aria-pressed", String(S.c[x.dataset.k]?.s === x.dataset.v))); save(); renderNav(); applyHide(); return; }
+  if (b.id === "copy") { navigator.clipboard.writeText(report()).then(() => toast("Report copied"), () => toast("Copy failed: select the preview text instead")); }
+  if (b.id === "dl-md") dl(fname("md"), report(), "text/markdown");
+  if (b.id === "dl-json") dl(fname("json"), JSON.stringify(Object.assign({ atlas: D.version }, S), null, 1), "application/json");
+  if (b.id === "reset") document.getElementById("reset-confirm").hidden = false;
+  if (b.id === "reset-no") document.getElementById("reset-confirm").hidden = true;
+  if (b.id === "reset-yes") { S = { meta: { name: "", role: "", scope: "", verdict: "", top: "", other: "" }, c: {}, done: {} }; save(); cur = ""; show(); toast("Answers cleared"); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.n) { const k = t.dataset.n; const o = S.c[k] = S.c[k] || {}; o.n = t.value; if (!o.s && !o.n) delete S.c[k]; save(); return; }
+  if (t.dataset.meta) { S.meta[t.dataset.meta] = t.value; save(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "hideDone") { S.hide = e.target.checked; save(); applyHide(); }
+  if (e.target.id === "imp" && e.target.files[0]) { e.target.files[0].text().then(txt => { const s = JSON.parse(txt); if (!s.c) throw 0; S = { meta: Object.assign({}, S.meta, s.meta), c: s.c, done: {}, hide: s.hide }; save(); cur = ""; show(); toast("Backup loaded"); }).catch(() => toast("That file is not a review backup")); }
+});
+window.addEventListener("hashchange", show);
+document.getElementById("ver").textContent = "Version " + D.version.label;
+try { if (!location.hash) { const at = localStorage.getItem(KEY + "-at"); if (at) history.replaceState(null, "", at); } } catch (e) {}
+show();
+}
+</script>
+</body>
+</html>

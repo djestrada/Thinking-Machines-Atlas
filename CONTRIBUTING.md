@@ -6,6 +6,10 @@ Thanks for helping. The Atlas is meant for students meeting this literature for 
 
 [Open an issue](https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose) and give the row ID (for example `3.06`). Say what is wrong and, if you can, give a source. An editor will make the change.
 
+## Reviewing the whole Atlas
+
+The [review workbook](https://djestrada.github.io/Thinking-Machines-Atlas/review.html) sets out every part of the Atlas as reading copy, with a checklist beside each: citations, links, summaries, stance labels, relations, the exchanges, the overview and the Guide. Answers stay in your browser; when you finish, copy or download the report and paste it into an issue.
+
 ## Editing directly
 
 Every argument is one file, `content/rows/<cluster>/<id>.yaml`. On GitHub you can open the file, click the pencil icon, make your change and propose it; GitHub turns that into a pull request for an editor to review. Each pull request is built automatically, and the check fails if the content has an error (an unknown row ID, a misspelled stance).
