@@ -61,3 +61,5 @@
   - 'The Atlas’s overview, exchanges, Guide and chip names moved out of the build scripts into content/atlas/, so they can be edited like the rows. The build now names the file and move when an ID is unknown or a move answers nothing.'
 - - 28 Nov 2026
   - 'Added a review workbook (review.html): every part of the Atlas set out as reading copy, page by page, with a checklist beside each part for human reviewers and a report they can copy or download. The Atlas footer links to it and to the issue forms.'
+- - 2 Dec 2026
+  - 'Overview: a bar across the top lists Q0–Q4 and follows the reader, marking the question in view; click a question to jump to it. Small labels are now in sentence case rather than spaced capitals, the view tabs are rounded, and on phones the tabs scroll in one row.'

@@ -264,6 +264,27 @@ aside { min-width: 0; }
 .clickable { cursor: pointer; }
 footer { margin-top: 26px; color: var(--muted); font-size: 13px; max-width: 90ch; }
 footer .credit { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* overview: the route bar (sticky; marks the question being read) */
+.route { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; overflow-x: auto; margin: 0 0 4px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.route button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex: none; font-family: var(--narrow); font-weight: 600; font-size: 14px; color: var(--muted); padding: 4px 10px; border-radius: 14px; }
+.route button i { width: 12px; height: 12px; border-radius: 6px; box-sizing: border-box; border: 2.5px solid var(--accent); background: var(--surface); flex: none; }
+.route button.past i { background: var(--accent); }
+.route button.here { background: var(--accent); color: var(--surface); }
+.route button.here i { border-color: var(--surface); background: var(--surface); }
+.route button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.route .seg { flex: 1 0 18px; min-width: 18px; height: 3px; border-radius: 2px; background: var(--line); }
+.route .seg.past { background: var(--accent); }
+.q { scroll-margin-top: 64px; }
+/* quieter labels: sentence case, no tracking */
+.lens h4, .sidelab, .claim .lab, .move .type, .bundle .grp h5, .outcome h4, .aion-axis, .panel .eyebrow, .panel h4 { text-transform: none !important; letter-spacing: 0 !important; }
+/* view tabs as rounded buttons; one scrolling row on phones */
+nav.views button { border-radius: 16px; padding: 6px 12px 6px 10px; }
+nav.views button .sw { border-radius: 5px; }
+nav.views button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); box-shadow: none; }
+nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surface); }
+@media (max-width: 700px) { nav.views { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } nav.views button { flex: none; } .route { padding: 8px 8px; } .route .seg { flex-basis: 8px; min-width: 8px; } .route button { padding: 4px 7px; } }
 </style>
 
 <div class="wrap">
@@ -820,4 +841,43 @@ fetch("data.json").then(r => r.json()).then(data => {
   const na = document.getElementById("nargs"); if (na) na.textContent = D.rows.length;
   render(fromHash());
 }).catch(err => { console.error(err); document.getElementById("main").innerHTML = `<div class="plate"><div class="plate-head"><h2>The map data didn’t load</h2><span class="sub">Reload the page. If it still fails, the data file (data.json) is missing.</span></div></div>`; });
+</script>
+<script>
+// The route bar over the overview: marks the question being read as the reader scrolls through Q0-Q4.
+(() => {
+  const main = document.getElementById("main");
+  let cur = null;
+  const update = () => {
+    if (!cur || !cur.bar.isConnected) return;
+    let n = 0; cur.qs.forEach((q, i) => { if (q.getBoundingClientRect().top < window.innerHeight * 0.4) n = i; });
+    cur.btns.forEach((b, i) => { b.classList.toggle("here", i === n); b.classList.toggle("past", i < n); if (i === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    cur.segs.forEach((s, i) => s.classList.toggle("past", i < n));
+  };
+  const build = () => {
+    const spine = document.getElementById("spine");
+    if (!spine || (spine.previousElementSibling && spine.previousElementSibling.classList.contains("route"))) return;
+    const qs = [...spine.querySelectorAll(":scope > .q")];
+    if (!qs.length) return;
+    const bar = document.createElement("nav"); bar.className = "route"; bar.setAttribute("aria-label", "The questions, in order");
+    const btns = [], segs = [];
+    qs.forEach((q, i) => {
+      const key = q.querySelector(".qkey").textContent.trim(); q.id = "q-" + key;
+      if (i) { const s = document.createElement("span"); s.className = "seg"; bar.appendChild(s); segs.push(s); }
+      const b = document.createElement("button"); b.type = "button";
+      const title = q.querySelector("h2").textContent;
+      b.innerHTML = "<i></i><span></span>"; b.children[1].textContent = key;
+      b.title = title; b.setAttribute("aria-label", key + ": " + title);
+      b.onclick = () => q.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      bar.appendChild(b); btns.push(b);
+    });
+    spine.parentNode.insertBefore(bar, spine);
+    cur = { bar, qs, btns, segs };
+    update();
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  new MutationObserver(build).observe(main, { childList: true, subtree: true });
+  build();
+})();
+
 </script>
