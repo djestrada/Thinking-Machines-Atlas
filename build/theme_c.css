@@ -1,0 +1,81 @@
+/* Look C, "Atlas map": the debate as terrain to travel. Pale water ground with faint contours, white land
+   for the plates, a navy ink, an orange route through Q0-Q4 with "you are here", teal For / coral Against.
+   Space Grotesk for headings and labels, Source Serif 4 for reading. Loaded after the base styles. */
+:root {
+  --bg: #d6ecf6; --surface: #ffffff; --ink: #0b3954; --muted: #4c6d80; --line: #c9dde8; --band: #eef6fa;
+  --accent: #0b3954; --route: #ff7a1a; --for: #0f8b8d; --against: #e4572e; --defl: #7d8c9b;
+  --for-soft: #e0f3f2; --against-soft: #fde9e3; --defl-soft: #edf1f4;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --narrow: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #07202e; --surface: #0e2c3e; --ink: #e2f0f7; --muted: #9bb8c8; --line: #23465a; --band: #123548;
+  --accent: #9fd0ea; --route: #ff9142; --for: #3cc2bf; --against: #ff7b57; --defl: #9aabba;
+  --for-soft: #0f3a3a; --against-soft: #40211a; --defl-soft: #1a3344; } }
+:root[data-theme="dark"] {
+  --bg: #07202e; --surface: #0e2c3e; --ink: #e2f0f7; --muted: #9bb8c8; --line: #23465a; --band: #123548;
+  --accent: #9fd0ea; --route: #ff9142; --for: #3cc2bf; --against: #ff7b57; --defl: #9aabba;
+  --for-soft: #0f3a3a; --against-soft: #40211a; --defl-soft: #1a3344; }
+body { font-size: 15.5px; background-color: var(--bg);
+  background-image: repeating-radial-gradient(circle at 12% -10%, transparent 0 46px, color-mix(in srgb, var(--ink) 6%, transparent) 46px 48px),
+                    repeating-radial-gradient(circle at 92% 112%, transparent 0 58px, color-mix(in srgb, var(--ink) 5%, transparent) 58px 60px);
+  background-attachment: fixed; }
+header h1 { font-weight: 700; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.025em; line-height: 1.02; color: var(--ink); }
+header p { color: var(--ink); font-size: 16.5px; }
+header p + p { color: var(--muted); font-size: 14px; }
+nav.views { gap: 8px; margin: 22px 0 16px; }
+nav.views button { font-weight: 600; font-size: 14px; border: 0; background: var(--surface); padding: 8px 14px 8px 11px; border-radius: 22px; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 18%, transparent); }
+nav.views button .sw { width: 10px; height: 10px; border-radius: 5px; }
+nav.views button[aria-current="true"] { background: var(--ink); color: var(--surface); box-shadow: none; }
+nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 2px var(--surface); }
+.plate, .panel { border: 0; border-radius: 18px; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+.plate-head { padding: 18px 22px 8px; }
+.plate-head h2 { font-size: 22px; letter-spacing: -0.01em; }
+.arg { font-size: 13.5px; border-radius: 7px; border: 1px solid var(--line); border-left-width: 5px; }
+.arg.For { background: var(--for-soft); } .arg.Against { background: var(--against-soft); } .arg.Deflationary { background: var(--defl-soft); }
+.chip { border-radius: 14px; padding: 4px 10px; background: var(--surface); }
+.stance { border-radius: 12px; }
+/* the route through the questions */
+.route { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 0; overflow-x: auto; margin: 0 0 6px; padding: 12px 22px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); border-radius: 18px 18px 0 0; }
+.route button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; flex: none; font-family: var(--display); font-weight: 600; font-size: 14.5px; color: var(--muted); padding: 5px 10px; border-radius: 16px; }
+.route button i { width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 3px solid var(--route); background: var(--surface); flex: none; }
+.route button.past i { background: var(--route); }
+.route button.here { background: var(--ink); color: var(--surface); }
+.route button.here i { background: var(--route); box-shadow: 0 0 0 3px var(--surface); border-color: var(--route); }
+.route button .lbl { display: none; }
+.route button.here .lbl { display: inline; font-weight: 500; }
+.route button:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
+.route .seg { flex: 1 0 22px; min-width: 22px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--route) 35%, var(--line)); }
+.route .seg.past { background: var(--route); }
+.spine { padding: 4px 22px 26px; position: relative; }
+.q { grid-template-columns: 64px minmax(0, 1fr); scroll-margin-top: 70px; }
+.qkey { font-weight: 700; font-size: 18px; color: var(--surface); text-align: center; padding-top: 0; margin-top: 16px; width: 46px; height: 46px; line-height: 46px; border-radius: 23px;
+  background: var(--route); justify-self: center; box-shadow: 0 0 0 4px var(--surface); }
+.q h2 { font-weight: 700; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -0.015em; margin: 22px 0 4px; }
+.q .lede { color: var(--ink); font-size: 16px; }
+.lane { background: var(--band); border-radius: 12px; padding: 12px 14px 14px; }
+.lane h3 { font-size: 15.5px; }
+.next { grid-template-columns: 64px minmax(0, 1fr); }
+.next .stem { justify-self: center; }
+.next .stem line, .next .stem path { stroke: var(--route); stroke-width: 3; }
+.next p { border-top: 0; color: var(--muted); }
+.gate { border: 2px dashed color-mix(in srgb, var(--route) 55%, var(--line)); border-radius: 14px; padding: 14px; }
+.lad-h { gap: 10px; }
+.rung-h { background: var(--band); border-radius: 12px; padding: 10px; }
+.rung-h h3 { font-size: 15px; }
+.ladder-axis .ax i { border-top: 3px solid var(--route); }
+.ladder-axis .ax i::after { border-left-color: var(--route); top: -6px; }
+.sidelab { letter-spacing: .02em; text-transform: none; font-weight: 600; font-size: 12.5px; }
+.lens { border-radius: 0 0 18px 18px; }
+.lens h4, .panel h4 { text-transform: none; letter-spacing: 0; font-size: 13px; }
+footer .credit { border-top-color: color-mix(in srgb, var(--ink) 18%, transparent); }
+@media (max-width: 700px) { .route button.here .lbl { display: none; } .route { padding: 10px 12px; } .q { grid-template-columns: 44px minmax(0, 1fr); } .qkey { width: 36px; height: 36px; line-height: 36px; font-size: 15px; } }
+.claim .lab, .move .type, .bundle .grp h5, .outcome h4, .aion-axis, .panel .eyebrow { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.claim { border-radius: 14px; }
+.move { border-radius: 10px; }
+@media (max-width: 700px) {
+  nav.views { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin: 16px 0 12px; scrollbar-width: thin; }
+  nav.views button { flex: none; }
+  header p { font-size: 15.5px; } header p + p { font-size: 13.5px; }
+}
