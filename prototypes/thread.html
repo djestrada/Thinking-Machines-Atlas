@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange Thread Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: a reading view for students, calm and exact
+   IDEA a seminar transcript: the claim on the table, then each reply indented under what it answers
+   PICTURE the thread itself, with side-coloured junctions down a single spine
+   COLOUR the Atlas's own tokens: white plates on cool grey, green For, red Against, grey reframes
+   TYPE Archivo for labels and titles, Source Serif 4 for the gists
+   LAYOUT one reading column (max 860px) with a slim selector bar above; indentation shrinks on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f5f8,#0f1318);--surface:light-dark(#ffffff,#171d25);--ink:light-dark(#17202b,#e5eaf0);--muted:light-dark(#5a6675,#97a2b0);
+ --line:light-dark(#d3d9e1,#2b3440);--band:light-dark(#e9edf2,#141a21);--accent:light-dark(#1f3864,#9bb7ea);
+ --A:light-dark(#2c8552,#4cb57a);--D:light-dark(#c24d2c,#e8774f);--M:light-dark(#78828f,#9aa4b1);
+ --A-soft:light-dark(#e3f1e8,#18291f);--D-soft:light-dark(#f8e6e0,#2c1c17);--M-soft:light-dark(#eceef1,#1d232b);
+ --display:"Archivo","Helvetica Neue",Arial,sans-serif;--narrow:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+ --body:"Source Serif 4",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+button,select{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 64px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.intro{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.bar label{display:flex;flex-direction:column;gap:3px;font-family:var(--narrow);font-weight:600;font-size:14px}
+.bar select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);max-width:100%}
+.bar .tools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.btn{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;cursor:pointer;font-family:var(--narrow);font-weight:600;font-size:14px}
+.btn:focus-visible,select:focus-visible,.tg:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--narrow);font-size:14px;color:var(--muted);margin:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:6px;display:inline-block}
+.q{font-family:var(--narrow);font-size:15px;color:var(--muted);margin:0 0 6px}
+.plate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px clamp(14px,3vw,28px) 26px}
+.plate h2{font-family:var(--display);font-weight:700;font-size:22px;margin:0 0 12px}
+.claim{border:2px solid var(--ink);border-radius:8px;padding:12px 16px;margin:0 0 4px;background:var(--surface)}
+.claim .lab{font-family:var(--narrow);font-weight:600;font-size:14px;color:var(--muted)}
+.claim p{margin:2px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(17px,2.2vw,20px);line-height:1.3}
+ul.th{list-style:none;margin:0;padding:0 0 0 clamp(12px,3vw,26px);border-left:2px solid var(--line);margin-left:clamp(10px,2vw,16px)}
+ul.th.top{margin-left:16px}
+li.n{position:relative;padding:12px 0 0 0}
+li.n::before{content:"";position:absolute;left:calc(-1*clamp(12px,3vw,26px) - 2px);top:30px;width:clamp(10px,2.6vw,22px);border-top:2px solid var(--line)}
+li.n>.card::before{content:"";position:absolute;left:-7px;top:13px;width:12px;height:12px;border-radius:6px;background:var(--side);box-shadow:0 0 0 3px var(--surface)}
+.card{position:relative;border:1px solid var(--line);border-left:4px solid var(--side);border-radius:6px;padding:9px 12px 10px 14px;background:var(--surface)}
+.n.A{--side:var(--A);--soft:var(--A-soft)}.n.D{--side:var(--D);--soft:var(--D-soft)}.n.M{--side:var(--M);--soft:var(--M-soft)}
+.head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.role{font-family:var(--narrow);font-weight:600;font-size:13.5px;color:var(--side);background:var(--soft);padding:1px 8px;border-radius:10px}
+.type{font-family:var(--narrow);font-size:14px;color:var(--muted)}
+.who{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.3;flex-basis:100%}
+.who .id{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--muted);margin-right:6px}
+.gist{margin:4px 0 0;max-width:68ch}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-family:var(--narrow);font-size:14px}
+.tg,.more{all:unset;cursor:pointer;color:var(--accent);font-weight:600;min-height:28px;display:inline-flex;align-items:center;gap:4px}
+.tg::before{content:"";width:0;height:0;border:5px solid transparent;border-top:6px solid currentColor;margin-top:5px}
+.tg[aria-expanded=false]::before{border-top-color:transparent;border-left:6px solid currentColor;margin-top:0}
+.det{margin-top:8px;padding:10px 12px;background:var(--band);border-radius:6px;font-size:15px}
+.det p{margin:0 0 6px}
+.det .src{font-size:14px;color:var(--muted)}
+.det a{color:var(--accent);overflow-wrap:anywhere}
+.grp{font-family:var(--narrow);font-weight:600;font-size:14px;color:var(--muted);margin:14px 0 0}
+.stands{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.stands h3{font-family:var(--narrow);font-weight:600;font-size:15px;margin:0 0 4px}
+.stands p{margin:0 0 10px;max-width:68ch}
+.pass{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.pass li{font-size:15px}
+.pass b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--muted);margin-right:6px}
+.hidden{display:none}
+.note{font-family:var(--narrow);font-size:13.5px;color:var(--muted);margin-top:22px}
+@media(max-width:600px){.who{font-size:15.5px}.plate{padding:16px 12px 20px}.bar label{flex:1 1 100%}.bar .tools{margin-left:0}.btn{min-height:36px;padding:4px 10px;font-size:13.5px}.intro{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Reading an exchange as a thread</h1>
+  <p class="intro">A prototype for the cluster pages. Each move sits under the move it answers, so you can read down one branch of the debate, or fold branches away. The colour on each move shows which side of the contested claim it takes.</p>
+  <div class="bar">
+    <label for="cl">Cluster<select id="cl"></select></label>
+    <label for="ex">Exchange<select id="ex"></select></label>
+    <div class="tools">
+      <button type="button" class="btn" id="open">Open every branch</button>
+      <button type="button" class="btn" id="fold">Top level only</button>
+      <button type="button" class="btn" id="sums" aria-pressed="false">Show all summaries</button>
+    </div>
+  </div>
+  <div class="legend" aria-label="Key">
+    <span><i style="background:var(--A)"></i>Affirms the claim</span>
+    <span><i style="background:var(--D)"></i>Denies the claim</span>
+    <span><i style="background:var(--M)"></i>Reframes the question</span>
+  </div>
+  <p class="q" id="q"></p>
+  <section class="plate" id="out" aria-live="polite"><p>Loading the exchanges…</p></section>
+  <p class="note">Prototype built from the Atlas's own data (the same moves as the cluster diagrams). Row IDs match the workbook.</p>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => { let t = ""; while (/[.,;:)\]]$/.test(u)) { t = u.slice(-1) + t; u = u.slice(0, -1); } return `<a href="${u}" target="_blank" rel="noopener">${u}</a>${t}`; });
+const SIDE = { A: "Affirms", D: "Denies", M: "Reframes" };
+let D, R, allSums = false;
+
+const roleOf = (m, parent) => {
+  if (m.item) return m.side === "A" ? "For the claim" : "Objection to the claim";
+  if (!parent) return m.side === "A" ? "Supports the claim" : m.side === "D" ? "Against the claim" : "Reframes the question";
+  if (m.side === "M") return "Reframes";
+  if (parent.side === m.side) return m.side === "A" ? "Builds on it, for the claim" : "Builds on it, against the claim";
+  return m.side === "A" ? "Replies, for the claim" : "Replies, against the claim";
+};
+
+const nameOf = m => { const r = m.id && R[m.id]; return r ? r.sh : (m.label || m.title || ""); };
+
+function nodeHTML(m, kids, parent, depth) {
+  const r = m.id && R[m.id];
+  const n = kids[m.key] || [];
+  const id = "n-" + m.key.replace(/[^a-z0-9_-]/gi, "_");
+  let det = "";
+  if (r) det = `<div class="det" id="${id}-d" ${allSums ? "" : "hidden"}><p>${esc(r.sum)}</p><p class="src">${linkify(r.orig)}</p>${r.link && !r.orig.includes(r.link) ? `<p class="src">${linkify(r.link)}</p>` : ""}</div>`;
+  let groups = "";
+  if (m.groups) groups = m.groups.map(g => `<p class="grp">${esc(g.label)}</p><ul class="th">${g.items.map(it => {
+      const pseudo = { key: "obj:" + it.id, side: (R[it.id] && R[it.id].s === "For") ? "A" : "D", type: g.label, id: it.id, answer: it.reply, item: true };
+      return nodeHTML(pseudo, kids, m, depth + 1);
+    }).join("")}</ul>`).join("");
+  const open = depth < 2;
+  return `<li class="n ${m.side}" data-depth="${depth}">
+    <div class="card">
+      <div class="head"><span class="role">${esc(roleOf(m, parent))}</span><span class="type">${esc(m.type || "")}</span>
+        <span class="who">${r ? `<span class="id">${esc(m.id)}</span>` : ""}${esc(nameOf(m))}</span></div>
+      ${m.gist ? `<p class="gist">${esc(m.gist)}</p>` : ""}
+      ${m.answer ? `<p class="gist"><span class="type">Answer:</span> ${esc(m.answer.charAt(0).toUpperCase() + m.answer.slice(1))}</p>` : ""}
+      <div class="foot">
+        ${r ? `<button type="button" class="more" aria-expanded="${allSums}" aria-controls="${id}-d">${allSums ? "Hide" : "Summary and source"}</button>` : ""}
+        ${n.length ? `<button type="button" class="tg" aria-expanded="${open}" aria-controls="${id}-k">${n.length} ${n.length === 1 ? "reply" : "replies"}</button>` : ""}
+      </div>
+      ${det}
+    </div>
+    ${groups}
+    ${n.length ? `<ul class="th" id="${id}-k" ${open ? "" : "hidden"}>${n.map(c => nodeHTML(c, kids, m, depth + 1)).join("")}</ul>` : ""}
+  </li>`;
+}
+
+function render() {
+  const k = $("cl").value, x = D.ex[k][+$("ex").value];
+  const c = D.clusters.find(c => c.k === k);
+  $("q").textContent = "The cluster's question: " + c.q;
+  const kids = {}; x.moves.forEach(m => (kids[m.to] = kids[m.to] || []).push(m));
+  const top = kids["claim"] || [];
+  $("out").innerHTML = `<h2>${esc(x.title)}</h2>
+    <div class="claim"><div class="lab">The contested claim</div><p>${esc(x.claim)}</p></div>
+    <ul class="th top">${top.map(m => nodeHTML(m, kids, null, 0)).join("")}</ul>
+    <div class="stands"><h3>Where it stands</h3><p>${esc(x.stands)}</p>
+    ${x.passes.length ? `<h3>Where the argument goes next</h3><ul class="pass">${x.passes.map(p => `<li><b>${esc(p.id)}</b>${esc(R[p.id] ? R[p.id].sh : "")}: ${esc(p.why)}</li>`).join("")}</ul>` : ""}</div>`;
+  try { history.replaceState(null, "", `#c${k}-${+$("ex").value + 1}`); } catch (e) {}
+}
+function fillEx() { const exs = D.ex[$("cl").value] || []; $("ex").innerHTML = exs.map((x, i) => `<option value="${i}">${i + 1}. ${esc(x.title)}</option>`).join(""); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("tg")) { const u = $(b.getAttribute("aria-controls")); const o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o); u.hidden = !o; }
+  if (b.classList.contains("more")) { const d = $(b.getAttribute("aria-controls")); const o = d.hidden; d.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "Hide" : "Summary and source"; }
+  if (b.id === "open" || b.id === "fold") { const o = b.id === "open"; document.querySelectorAll(".tg").forEach(t => { t.setAttribute("aria-expanded", o); $(t.getAttribute("aria-controls")).hidden = !o; }); }
+  if (b.id === "sums") { allSums = !allSums; b.setAttribute("aria-pressed", allSums); b.textContent = allSums ? "Hide all summaries" : "Show all summaries"; render(); }
+});
+$("cl").addEventListener("change", () => { fillEx(); render(); });
+$("ex").addEventListener("change", render);
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d; R = Object.fromEntries(d.rows.map(r => [r.id, r]));
+  $("cl").innerHTML = d.clusters.filter(c => d.ex[c.k]).map(c => `<option value="${esc(c.k)}">${esc(c.tab)}</option>`).join("");
+  const m = (location.hash || "").match(/^#c(\d+)-(\d+)$/);
+  $("cl").value = m && d.ex[m[1]] ? m[1] : "2"; fillEx();
+  if (m && d.ex[m[1]] && d.ex[m[1]][+m[2] - 1]) $("ex").value = String(+m[2] - 1);
+  render();
+}).catch(() => { $("out").innerHTML = "<p>The data file could not be loaded.</p>"; });
+}
+</script>
+</body>
+</html>
