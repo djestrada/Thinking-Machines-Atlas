@@ -5,6 +5,9 @@ s = open("build/index_src.html").read()
 old = open("build/oldmap.js").read().replace('  drawLocator(svg, k, CM.right + 6, 16, 270, others);\n', '').replace('const CM = { W: 1290,', 'const CM = { W: 1020,') \
     .replace('if (state.view === "overview" || !CM.nodeEls) return;', 'if (state.view === "overview" || !CM.nodeEls || D.ex[state.view.slice(1)]) return;')
 frag = s.replace('/*OLDMAP*/', old)
+import json, re
+n_rows = len(json.load(open("site/data.json"))["rows"])
+frag = re.sub(r'<span id="nargs">\d+</span>', f'<span id="nargs">{n_rows}</span>', frag)
 open("_out/index_fragment.html", "w").write(frag)
 
 def document(html):

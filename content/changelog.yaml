@@ -63,3 +63,5 @@
   - 'Added a review workbook (review.html): every part of the Atlas set out as reading copy, page by page, with a checklist beside each part for human reviewers and a report they can copy or download. The Atlas footer links to it and to the issue forms.'
 - - 2 Dec 2026
   - 'Overview: a bar across the top lists Q0–Q4 and follows the reader, marking the question in view; click a question to jump to it. Small labels are now in sentence case rather than spaced capitals, the view tabs are rounded, and on phones the tabs scroll in one row.'
+- - 16 Dec 2026
+  - 'Interface fixes: a search box finds arguments by name, author or idea; the browser’s Back button now steps back through views, and the address includes the selected argument so a link opens it; moves in the exchange diagrams can be reached and opened from the keyboard, and tracing their arrows works on focus as well as hover; the middle column is labelled as reframing the question (neither side) and drawn with dashed outlines; the argument count in the page source is generated from the data. A weekly link check reports broken links in a GitHub issue.'

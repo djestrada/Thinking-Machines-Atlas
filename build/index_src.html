@@ -46,7 +46,7 @@ nav.views button { font-family: var(--narrow); font-weight: 600; font-size: 13.5
 nav.views button .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
 nav.views button[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
 nav.views .later { opacity: .62; }
-button:focus-visible, .chip:focus-visible, .arg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, .chip:focus-visible, .arg:focus-visible, .move:focus-visible, .sub:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 @media (min-width: 1240px) { .layout { grid-template-columns: minmax(0, 1fr) 360px; } }
 @media (min-width: 1240px) and (max-width: 1499px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } }
@@ -140,6 +140,8 @@ svg text { font-family: var(--narrow); fill: var(--ink); }
 .colheads div { border-top: 4px solid; padding-top: 4px; }
 .moves { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 0 64px; align-items: start; position: relative; z-index: 1; }
 .mcol { display: flex; flex-direction: column; min-width: 0; }
+.mcol.reframe .move { border-style: dashed; border-top-style: solid; }
+.colheads .reframe { border-top-style: dashed !important; }
 .move { align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px 9px; min-width: 0; cursor: pointer; }
 .move.A { border-top: 3px solid var(--for); } .move.D { border-top: 3px solid var(--against); } .move.M { border-top: 3px solid var(--defl); }
 .move .mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
@@ -285,6 +287,16 @@ nav.views button .sw { border-radius: 5px; }
 nav.views button[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); box-shadow: none; }
 nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surface); }
 @media (max-width: 700px) { nav.views { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } nav.views button { flex: none; } .route { padding: 8px 8px; } .route .seg { flex-basis: 8px; min-width: 8px; } .route button { padding: 4px 7px; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.search { position: relative; max-width: 560px; margin: -4px 0 16px; }
+.search input { width: 100%; font: 16px/1.3 var(--body); padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.found { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.12); max-height: 60vh; overflow-y: auto; padding: 4px; }
+.found button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 7px 10px; border-radius: 4px; cursor: pointer; font-size: 14.5px; line-height: 1.35; }
+.found button:hover, .found button:focus-visible, .found button.on { background: var(--band); }
+.found button .aid { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-right: 6px; }
+.found button .where { display: block; font-family: var(--narrow); font-size: 13px; color: var(--muted); }
+.found .none { padding: 8px 10px; color: var(--muted); font-size: 14px; margin: 0; }
 </style>
 
 <div class="wrap">
@@ -294,6 +306,7 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
     <p>A companion to the workbook <a href="https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx"><i>Arguments for and against thinking machines</i></a> (download, .xlsx); row IDs match. Sources, corrections and suggestions: <a href="https://github.com/djestrada/Thinking-Machines-Atlas">GitHub</a>.</p>
   </header>
   <nav class="views" id="views" aria-label="Views"></nav>
+  <div class="search" role="search"><label for="find" class="sr">Search the arguments</label><input type="search" id="find" placeholder="Search arguments: a name, author or idea" autocomplete="off" aria-controls="found"><div id="found" class="found" hidden></div></div>
   <div class="layout">
     <main id="main"></main>
     <aside><div class="panel" id="panel" aria-live="polite"></div></aside>
@@ -329,6 +342,10 @@ const tip = document.getElementById("tip");
 function showTip(ev, text) { tip.textContent = text; tip.hidden = false; moveTip(ev); }
 function moveTip(ev) { tip.style.left = Math.min(ev.clientX + 12, innerWidth - 330) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
 function hideTip() { tip.hidden = true; }
+function keyable(node, label) {
+  node.tabIndex = 0; node.setAttribute("role", "button"); node.setAttribute("aria-label", label);
+  node.addEventListener("keydown", ev => { if (ev.target === node && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); ev.stopPropagation(); node.click(); } });
+}
 function hoverable(node, text) {
   node.addEventListener("mouseenter", e => showTip(e, text)); node.addEventListener("mousemove", moveTip); node.addEventListener("mouseleave", hideTip);
 }
@@ -604,7 +621,7 @@ function drawExchanges(main, k) {
   const plate = h("div", { className: "plate" }); main.appendChild(plate);
   plate.appendChild(h("div", { className: "plate-head" },
     `<h2><span style="color:${hue(k)};font-family:var(--mono);font-weight:500">${k}</span>&nbsp; ${esc(c.name.replace(/^\d+\.\s*/, ""))}</h2>
-     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}${exs.length} exchange${exs.length > 1 ? "s" : ""}. Each starts from a contested claim. Moves that affirm it are on the left, moves that reframe it in the middle, moves that deny it on the right. Arrows show what each move answers; hover over a move to trace them.</span>`));
+     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}${exs.length} exchange${exs.length > 1 ? "s" : ""}. Each starts from a contested claim. Moves that affirm it are on the left and moves that deny it on the right. Moves in the middle (dashed outlines) reframe the question instead of taking a side. Arrows show what each move answers; hover over a move, or tab to it, to trace them.</span>`));
   plate.appendChild(sitsEl(k));
   exs.forEach((x, xi) => plate.appendChild(exchangeEl(x, xi, k)));
   const lg = h("div", { className: "legend" });
@@ -626,10 +643,10 @@ function exchangeEl(x, xi, k) {
   const fs = h("div", { className: "field-scroll" }); const field = h("div", { className: "field" }); fs.appendChild(field); sec.appendChild(fs);
   const claim = h("div", { className: "claim" }, `<div class="lab">Contested claim</div><p>${esc(x.claim)}</p>`); claim.dataset.key = "claim"; field.appendChild(claim);
   const heads = h("div", { className: "colheads" });
-  heads.innerHTML = `<div style="border-color:var(--for);color:var(--for)">Affirms the claim</div><div style="border-color:var(--defl);color:var(--defl)">Reframes the question</div><div style="border-color:var(--against);color:var(--against)">Denies the claim</div>`;
+  heads.innerHTML = `<div style="border-color:var(--for);color:var(--for)">Affirms the claim</div><div class="reframe" style="border-color:var(--defl);color:var(--defl)">Reframes the question (neither side)</div><div style="border-color:var(--against);color:var(--against)">Denies the claim</div>`;
   field.appendChild(heads);
   const grid = h("div", { className: "moves" }); field.appendChild(grid);
-  const cols = { A: h("div", { className: "mcol" }), M: h("div", { className: "mcol" }), D: h("div", { className: "mcol" }) };
+  const cols = { A: h("div", { className: "mcol" }), M: h("div", { className: "mcol reframe" }), D: h("div", { className: "mcol" }) };
   grid.append(cols.A, cols.M, cols.D);
   const col = { A: 1, M: 2, D: 3 };
   x.moves.forEach((m, i) => {
@@ -637,7 +654,7 @@ function exchangeEl(x, xi, k) {
     card.dataset.key = m.key; card.dataset.to = m.to;
     const who = m.id ? `<span class="aid">${m.id}</span>${esc(R[m.id].a)}` : esc(m.label || m.title);
     card.innerHTML = `<div class="mh"><span class="num">${i + 1}</span><span class="type">${esc(m.type)}</span></div><div class="who">${who}</div>` + (m.gist ? `<p class="gist">${esc(m.gist)}</p>` : "");
-    if (m.id) { card.dataset.id = m.id; card.onclick = () => select(m.id); }
+    if (m.id) { card.dataset.id = m.id; card.onclick = () => select(m.id); keyable(card, `${m.id} ${R[m.id].a}`); }
     if (m.groups) {
       m.groups.forEach(g => {
         const gd = h("div", { className: "grp" }, `<h5>${esc(g.label)}</h5>`);
@@ -645,7 +662,7 @@ function exchangeEl(x, xi, k) {
           const s = h("div", { className: "sub" }); s.dataset.id = it.id; s.dataset.key = m.key + ":" + it.id;
           s.innerHTML = `<div class="who"><span class="aid">${it.id}</span>${esc(R[it.id].a)}</div><div class="rep"><b>Reply:</b> ${esc(it.reply)}</div>`;
           if (it.pass_ && it.pass_.length) { const p = h("span", { className: "passes" }); it.pass_.forEach(pid => p.appendChild(passTag(pid))); s.querySelector(".rep").appendChild(p); }
-          s.onclick = ev => { ev.stopPropagation(); select(it.id); };
+          s.onclick = ev => { ev.stopPropagation(); select(it.id); }; keyable(s, `${it.id} ${R[it.id].a}`);
           gd.appendChild(s);
         });
         card.appendChild(gd);
@@ -657,7 +674,10 @@ function exchangeEl(x, xi, k) {
   // hover tracing
   field.querySelectorAll(".move, .sub").forEach(n => {
     n.addEventListener("mouseenter", () => trace(field, n.dataset.key));
-    n.addEventListener("mouseleave", () => { field.classList.remove("hov"); field.querySelectorAll(".hl").forEach(e => e.classList.remove("hl")); });
+    const untrace = () => { field.classList.remove("hov"); field.querySelectorAll(".hl").forEach(e => e.classList.remove("hl")); };
+    n.addEventListener("mouseleave", untrace);
+    n.addEventListener("focus", ev => { if (ev.target === n) trace(field, n.dataset.key); });
+    n.addEventListener("blur", ev => { if (ev.target === n) untrace(); });
   });
   // outcome
   const out = h("div", { className: "outcome" });
@@ -801,7 +821,7 @@ function renderPanel() {
   P.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("c" + b.dataset.open, state.sel));
   P.querySelectorAll("[data-aion]").forEach(b => b.onclick = () => go("claude"));
 }
-function select(id) { state.sel = state.sel === id ? null : id; refresh(); }
+function select(id) { state.sel = state.sel === id ? null : id; refresh(); setHash(false); }
 
 /* ---------------- views and routing ---------------- */
 function nav() {
@@ -813,9 +833,11 @@ function nav() {
   mk("claude", "AI on AI", "var(--aion)");
   mk("guide", "Guide", "var(--muted)");
 }
+const hashFor = (view, sel) => "#" + view + (sel ? "-r" + sel.replace(".", "-") : "");
+function setHash(push) { const hsh = hashFor(state.view, state.sel); if (location.hash === hsh) return; try { history[push ? "pushState" : "replaceState"](null, "", hsh); } catch (e) {} }
 function go(view, sel = null) {
-  if (view !== state.view) { try { history.replaceState(null, "", "#" + view); } catch (e) { location.hash = view; } }
-  render(view, sel);
+  const push = view !== state.view;
+  render(view, sel); setHash(push);
 }
 function render(view, sel = null) {
   hideTip();
@@ -832,14 +854,54 @@ function render(view, sel = null) {
   if (sel) { const n = main.querySelector(`.move[data-id="${sel}"], .sub[data-id="${sel}"]`) || (CM.nodeEls && CM.nodeEls[sel] && CM.nodeEls[sel].g); n && n.scrollIntoView && n.scrollIntoView({ block: "center", behavior: "smooth" }); }
   window.scrollTo && !sel && window.scrollTo({ top: 0 });
 }
-const fromHash = () => { const v = (location.hash || "").slice(1); return v === "overview" || v === "claude" || v === "guide" || /^c(1[01]|[1-9])$/.test(v) ? v : "overview"; };
-addEventListener("hashchange", () => { const v = fromHash(); if (v !== state.view) render(v); });
+const fromHash = () => {
+  const m = (location.hash || "").slice(1).match(/^(overview|claude|guide|c1[01]|c[1-9])(?:-r(\d{1,2})-(\d{2}))?$/);
+  if (!m) return ["overview", null];
+  const sel = m[2] ? m[2] + "." + m[3] : null;
+  return [m[1], sel && R[sel] ? sel : null];
+};
+const fromLocation = () => { const [v, sel] = fromHash(); if (v !== state.view) render(v, sel); else if (sel !== state.sel) { state.sel = sel; refresh(); } };
+addEventListener("hashchange", fromLocation);
+addEventListener("popstate", fromLocation);
+
+/* ---------------- search ---------------- */
+(() => {
+  const inp = document.getElementById("find"), out = document.getElementById("found");
+  const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let hits = [], on = -1;
+  const close = () => { out.hidden = true; on = -1; };
+  const pick = r => { close(); inp.value = ""; inp.blur(); go("c" + r.c, r.id); };
+  const show = () => {
+    const q = norm(inp.value).trim();
+    if (q.length < 2 || !D) { close(); return; }
+    const words = q.split(/\s+/);
+    hits = D.rows.map(r => { const name = norm(r.id + " " + r.a + " " + r.sh), rest = norm(r.sum + " " + r.orig + " " + r.g + " " + r.t);
+        if (!words.every(w => name.includes(w) || rest.includes(w))) return null;
+        return [words.every(w => name.includes(w)) ? 0 : 1, r]; })
+      .filter(Boolean).sort((a, b) => a[0] - b[0] || a[1].c - b[1].c || a[1].o - b[1].o).slice(0, 12).map(x => x[1]);
+    on = -1;
+    out.innerHTML = hits.length ? "" : `<p class="none">No argument matches “${esc(inp.value.trim())}”.</p>`;
+    hits.forEach((r, i) => { const b = h("button", { type: "button" }, `<span class="aid">${esc(r.id)}</span>${esc(r.a)}<span class="where">Cluster ${esc(r.c)}: ${esc(short(D.clusters.find(c => c.k === r.c)))} · ${esc(r.s)}</span>`);
+      b.onclick = () => pick(r); out.appendChild(b); });
+    out.hidden = false;
+  };
+  const mark = () => out.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === on));
+  inp.addEventListener("input", show);
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Escape") { close(); return; }
+    if (out.hidden || !hits.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); on = (on + 1) % hits.length; mark(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); on = (on - 1 + hits.length) % hits.length; mark(); }
+    else if (e.key === "Enter") { e.preventDefault(); pick(hits[Math.max(on, 0)]); }
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) close(); });
+})();
 
 fetch("data.json").then(r => r.json()).then(data => {
   D = data; D.rows.forEach(r => { R[r.id] = r; (byC[r.c] = byC[r.c] || []).push(r); });
   Object.values(byC).forEach(a => a.sort((x, y) => x.o - y.o));
   const na = document.getElementById("nargs"); if (na) na.textContent = D.rows.length;
-  render(fromHash());
+  const [v0, s0] = fromHash(); render(v0, s0);
 }).catch(err => { console.error(err); document.getElementById("main").innerHTML = `<div class="plate"><div class="plate-head"><h2>The map data didn’t load</h2><span class="sub">Reload the page. If it still fails, the data file (data.json) is missing.</span></div></div>`; });
 </script>
 <script>
