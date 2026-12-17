@@ -10,5 +10,5 @@ out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta name="viewport" content
        + head + "<style>" + rest.split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
        + rest.split("</style>", 1)[1].replace("<script>\nconst NS", f'<script type="application/json" id="atlas-data">{data}</script>\n<script>\nconst NS', 1)
        + "\n</body>\n</html>\n")
-open(os.environ.get("OUT_HTML", "site/Thinking_Machines_Atlas.html"), "w").write(out)
+open(os.environ.get("OUT_HTML", "site/Atlas_of_Machine_Minds.html"), "w").write(out)
 print("standalone", len(out))

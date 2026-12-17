@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas Review Workbook</title>
-<meta name="description" content="A page-by-page reading copy of the Thinking Machines Atlas with a checklist for human reviewers.">
+<meta name="description" content="A page-by-page reading copy of the Atlas of Machine Minds with a checklist for human reviewers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -230,7 +230,7 @@ const chips = ids => (ids || []).map(chip).join("");
 
 // ---------- pages ----------
 const P = {};
-P.start = () => `<div class="pagehead"><h2>Reviewing the Thinking Machines Atlas</h2>
+P.start = () => `<div class="pagehead"><h2>Reviewing the Atlas of Machine Minds</h2>
  <p>Everything in the Atlas, set out as reading copy, with a checklist beside each part. Your answers stay in this browser until you export them.</p></div>
  <div class="note-box howto"><ol>
   <li><b>Pick your scope.</b> One cluster in your area is a real help; you do not need to cover everything. Say below what you will review.</li>
@@ -315,7 +315,7 @@ P.whole = () => `<div class="pagehead"><h2>The whole Atlas</h2><p>Questions only
   <label class="f" for="m-verdict" style="margin-top:12px">Overall</label><select id="m-verdict" data-meta="verdict">${["", "Ready to use as it stands", "Ready after minor fixes", "Needs significant revision", "Not ready"].map(v => `<option${S.meta.verdict === v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>
   <label class="f" for="m-other" style="margin-top:12px">Anything else</label><textarea id="m-other" data-meta="other">${esc(S.meta.other)}</textarea></div>${form("Whole-Atlas checks", WHOLE, "w:", "Whole Atlas")}</section>`;
 const report = () => {
-  const L = [`# Review of the Thinking Machines Atlas`, ``, `- Reviewer: ${S.meta.name || "(not given)"}`, `- Field: ${S.meta.role || "(not given)"}`, `- Scope: ${S.meta.scope || "(not given)"}`, `- Atlas version: ${D.version.label}`, `- Date: ${new Date().toISOString().slice(0, 10)}`];
+  const L = [`# Review of the Atlas of Machine Minds`, ``, `- Reviewer: ${S.meta.name || "(not given)"}`, `- Field: ${S.meta.role || "(not given)"}`, `- Scope: ${S.meta.scope || "(not given)"}`, `- Atlas version: ${D.version.label}`, `- Date: ${new Date().toISOString().slice(0, 10)}`];
   const c = count(ALL); L.push(`- Checks marked: ${c.o + c.f + c.q} of ${c.n} (${c.o} verified, ${c.f} need change, ${c.q} unsure)`);
   if (S.meta.verdict) L.push(`- Overall: ${S.meta.verdict}`);
   if (S.meta.top) L.push(``, `## Most important changes`, ``, S.meta.top);
