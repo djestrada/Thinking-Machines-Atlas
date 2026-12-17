@@ -1,0 +1,44 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: who-answers-for-what-machines-do
+title: Who answers for what machines do?
+clusters:
+- '8'
+order: 2
+claim: Someone can properly be held responsible for what learning systems do.
+moves:
+- id: responsibility-gap
+  answers: claim
+  side: against
+  type: Gap
+  row: '8.04'
+  gist: When a learning system acts in ways no one could foresee or control, no one may be properly responsible.
+- id: hybrid-and-distributed-agency
+  answers: responsibility-gap
+  side: reframe
+  type: Distribute it
+  row: '8.05'
+  gist: Spread responsibility across the human–machine system that acts.
+- id: artificial-moral-agency
+  answers: responsibility-gap
+  side: reframe
+  type: Separate accountability from responsibility
+  row: '8.03'
+  gist: An artificial agent can be held accountable, and its behavior corrected, even where no one is blameworthy.
+- id: santoni-de-sio-mecacci-2021
+  answers: responsibility-gap
+  side: reframe
+  type: Four gaps
+  label: Santoni de Sio & Mecacci (2021)
+  sources:
+  - row: '8.04'
+    role: Discussed in
+  gist: There are four gaps, in culpability, moral and public accountability and active responsibility; designing for meaningful human control can close them.
+stands: The gap widens as models act through tools and long chains of steps. Common proposals assign responsibility in advance to developers and deployers, or spread it across the system.
+next:
+- row: '10.01'
+  why: decisions that should not be delegated
+- row: '4.10'
+  why: hybrid human–machine cognition
+- row: '11.06'
+  why: the alignment problem

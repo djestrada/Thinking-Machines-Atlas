@@ -1,0 +1,100 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: chinese-room-and-the-replies
+title: The Chinese Room and the replies
+clusters:
+- '2'
+order: 1
+claim: Running the right program is enough for understanding (what Searle calls strong AI).
+moves:
+- id: chinese-room-argument
+  answers: claim
+  side: against
+  type: Counterexample
+  row: '2.01'
+  gist: Searle follows the program for Chinese by hand. Fluent answers come out; he understands none of it.
+- id: systems-reply
+  answers: chinese-room-argument
+  side: for
+  type: Redescription
+  row: '2.02'
+  gist: Searle in the room is one part of a system. The whole system understands.
+- id: searles-rejoinder-to-systems-reply
+  answers: systems-reply
+  side: against
+  type: Rejoinder
+  label: Searle’s rejoinder
+  sources:
+  - row: '2.01'
+    role: Discussed in
+  gist: Let him memorize the rules and work outdoors. He is now the whole system, and still understands nothing.
+- id: virtual-mind-reply
+  answers: searles-rejoinder-to-systems-reply
+  side: for
+  type: Refinement
+  row: '2.03'
+  gist: The program creates a virtual mind distinct from the man. Memorizing the rules does not touch it.
+- id: robot-reply
+  answers: chinese-room-argument
+  side: for
+  type: Added condition
+  row: '2.04'
+  gist: Concede the room, but connect the program to cameras and motors.
+- id: searles-rejoinder-to-robot-reply
+  answers: robot-reply
+  side: against
+  type: Rejoinder
+  label: Searle’s rejoinder
+  sources:
+  - row: '2.01'
+    role: Discussed in
+  gist: Camera inputs reach the man as more symbols. Nothing changes.
+- id: brain-simulator-reply
+  answers: chinese-room-argument
+  side: for
+  type: Different program
+  row: '2.05'
+  gist: Simulate a Chinese speaker’s brain, neuron by neuron.
+- id: searles-rejoinder-to-brain-simulator-reply
+  answers: brain-simulator-reply
+  side: against
+  type: Rejoinder
+  label: Searle’s rejoinder
+  sources:
+  - row: '2.01'
+    role: Discussed in
+  gist: A man operating water pipes that simulate the neurons still understands nothing; the simulation copies only the formal structure.
+- id: simulation-is-not-duplication
+  answers: searles-rejoinder-to-brain-simulator-reply
+  side: against
+  type: Generalization
+  row: '2.07'
+  gist: A simulated storm makes nobody wet. Simulating a brain is not duplicating its causal powers.
+- id: intuition-pump-objection
+  answers: chinese-room-argument
+  side: reframe
+  type: Method challenge
+  row: '2.06'
+  gist: We picture a slow, simple rule-follower. That intuition is unreliable for a system fast and complex enough to pass.
+- id: syntax-is-not-semantics
+  answers: claim
+  side: against
+  type: Formalization
+  row: '2.08'
+  gist: Programs are syntax, minds have semantics, and syntax is not sufficient for semantics.
+- id: computation-is-observer-relative
+  answers: syntax-is-not-semantics
+  side: against
+  type: Generalization
+  row: '2.09'
+  gist: Nothing is a computer intrinsically; computation is relative to an observer.
+stands: 'There is no agreed verdict on which reply works. The fight moves from programs to meaning: what would connect a system’s symbols to the world?'
+next:
+- row: '5.03'
+  why: an earlier, parallel move against functionalism
+- row: '5.05'
+  why: Searle’s positive view
+- row: '7.02'
+  why: the room updated for LLMs
+- row: '1.12'
+  why: a related counterexample, aimed at behavior rather than programs

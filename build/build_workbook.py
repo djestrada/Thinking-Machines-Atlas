@@ -138,38 +138,47 @@ if DATA.get("show_drafts", True):
     table_tab("Families", DATA["families"], [30, 50, 62, 22, 56])
 
 
-# ------------------------------------------------------------------ exchanges (from the Atlas data)
+# ------------------------------------------------------------------ threads (from the Atlas data)
 import os
 AJ = os.environ.get("ATLAS_JSON", "site/data.json")
 BLIND = os.environ.get("BLIND") == "1"
 if os.path.exists(AJ):
     A = json.load(open(AJ)); RR = {r["id"]: r for r in A["rows"]}
-    ws = wb.create_sheet("Exchanges")
-    EC = ["Cluster", "Exchange", "#", "Side", "Move type", "ID", "Argument or move", "What the move says (paraphrase)", "Answers"]
-    EW = [9, 30, 5, 11, 20, 8, 34, 70, 22]
+    ws = wb.create_sheet("Threads")
+    EC = ["Cluster", "Thread", "Move", "Answers", "Side", "Move type", "ID", "Argument or move", "What the move says (paraphrase)", "Sources at this step", "Continues in"]
+    EW = [9, 30, 7, 10, 10, 18, 8, 34, 66, 40, 22]
     header(ws, EC, EW)
     SIDE = {"A": "Affirms", "D": "Denies", "M": "Reframes"}
+    TH = {t["id"]: t for t in A["threads"]}
+    def lk(x):
+        if x.get("row"): return f"{x['row']} {RR[x['row']]['a']}" + (f" ({x['why']})" if x.get("why") else "")
+        t = TH[x["t"]]; m = next((m for m in t["moves"] if m["id"] == x.get("m")), None)
+        return t["title"] + (f": {RR[m['row']]['a'] if m.get('row') else m['label']}" if m else "") + (f" ({x['why']})" if x.get("why") else "")
     i = 2
     for cl in clusters:
-        for xi, x in enumerate(A["ex"].get(cl["key"], []), start=1):
-            num = {m["key"]: n for n, m in enumerate(x["moves"], start=1)}
-            body(ws, i, [cl["key"], f"{xi}. {x['title']}", "", "", "", "", "Contested claim", x["claim"], ""], EW, bold_cols=(2, 7, 8), fill="DDEBF7", fill_cols=tuple(range(1, 10)))
+        for tid in A["tc"].get(cl["key"], []):
+            t = TH[tid]
+            kids = {}
+            for m in t["moves"]: kids.setdefault(m["ans"], []).append(m)
+            order = []
+            def walk(key, depth):
+                for m in kids.get(key, []): order.append((m, depth)); walk(m["id"], depth + 1)
+            walk("claim", 0)
+            num = {m["id"]: n for n, (m, d) in enumerate(order, start=1)}
+            body(ws, i, [cl["key"], t["title"], "", "", "", "", "", "Contested claim", t["claim"], "", ""], EW, bold_cols=(2, 8, 9), fill="DDEBF7", fill_cols=tuple(range(1, 12)))
             i += 1
-            for n, m in enumerate(x["moves"], start=1):
-                to = m.get("to", "claim"); tk = to.split(":")[0]
-                ans = "the claim" if to == "claim" else (f"move {num[tk]}" + (f" ({to.split(':')[1]})" if ":" in to else ""))
-                if m.get("groups"):
-                    gist = "\n".join(f"{g['label']}: " + "; ".join(f"{it['id']} {RR[it['id']]['a']} (reply: {it['reply']})" for it in g["items"]) for g in m["groups"])
-                    name = m.get("title", "")
-                else:
-                    gist = m.get("gist", ""); name = RR[m["id"]]["a"] if m.get("id") else m.get("label", "")
-                fill = {"A": "E2EFDA", "D": "FBE5D6", "M": "EDEDED"}[m["side"]]
-                body(ws, i, ["", "", n, SIDE[m["side"]], m["type"], m.get("id", ""), name, gist, ans], EW, bold_cols=(7,), fill=fill, fill_cols=(4,))
+            for n, (m, d) in enumerate(order, start=1):
+                name = RR[m["row"]]["a"] if m.get("row") else m.get("label", "")
+                srcs = "\n".join((f"{x['row']} {RR[x['row']]['a']}" if x.get("row") else x.get("cite", "")) + (f" ({x['role']})" if x.get("role") else "") for x in m.get("src", []))
+                body(ws, i, ["", "", n, "the claim" if m["ans"] == "claim" else f"move {num[m['ans']]}", SIDE[m["side"]], m["type"], m.get("row", ""),
+                             "    " * d + name, m.get("gist", ""), srcs, "\n".join(lk(x) for x in m.get("next", []))], EW, bold_cols=(8,), fill={"A": "E2EFDA", "D": "FBE5D6", "M": "EDEDED"}[m["side"]], fill_cols=(5,))
                 i += 1
-            body(ws, i, ["", "", "", "", "", "", "Where it stands", x["stands"], ""], EW, bold_cols=(7,))
+            body(ws, i, ["", "", "", "", "", "", "", "Where it stands", t["stands"], "", ""], EW, bold_cols=(8,))
             i += 1
-            body(ws, i, ["", "", "", "", "", "", "Where it goes next", "\n".join(f"{p['id']} {RR[p['id']]['a']} ({p['why']})" for p in x["passes"]), ""], EW, bold_cols=(7,))
-            i += 2
+            if t["next"]:
+                body(ws, i, ["", "", "", "", "", "", "", "Where it goes next", "\n".join(lk(x) for x in t["next"]), "", ""], EW, bold_cols=(8,))
+                i += 1
+            i += 1
     ws.freeze_panes = "C2"
 
 

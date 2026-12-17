@@ -87,10 +87,10 @@ textarea{min-height:64px;resize:vertical;margin-top:6px;line-height:1.4}
 .chip{display:inline-flex;gap:5px;align-items:baseline;padding:1px 7px;margin:2px 4px 2px 0;border:1px solid var(--line);border-left:3px solid var(--defl);border-radius:4px;background:var(--paper);font-family:var(--narrow);font-size:14px;cursor:pointer;color:var(--ink);text-decoration:none}
 .chip.For{border-left-color:var(--for)}.chip.Against{border-left-color:var(--against)}
 .chip .id{font-size:12px;margin:0}
-.moves{list-style:none;padding:0;margin:8px 0;counter-reset:mv}
-.moves>li{counter-increment:mv;border-left:4px solid var(--defl);padding:6px 10px 6px 12px;margin-bottom:8px;background:var(--bg);border-radius:0 6px 6px 0}
+.moves{list-style:none;padding:0 0 0 16px;margin:6px 0 8px;border-left:2px solid var(--line)}
+.moves>li{border-left:4px solid var(--defl);padding:6px 10px 6px 12px;margin:8px 0;background:var(--bg);border-radius:0 6px 6px 0}
 .moves>li.A{border-left-color:var(--for)}.moves>li.D{border-left-color:var(--against)}
-.moves>li::before{content:counter(mv) ". ";font-family:var(--display);font-weight:700}
+.moves .moves{margin-left:4px}
 .side{font-family:var(--narrow);font-weight:600;font-size:14px}
 .ans{font-size:13.5px;color:var(--muted)}
 .claim{font-family:var(--display);font-weight:500;font-size:17px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0 10px;background:var(--bg)}
@@ -158,10 +158,10 @@ const ROW = [
  ["place", "Placement makes sense", "Cluster, thread and family."]];
 const CLUSTER = [
  ["q", "The cluster's question is fairly put", "Neutral between the sides, and the question the arguments actually address."],
- ["ex", "The exchanges show the real dispute", "The claim in dispute, the sides (affirms, reframes, denies) and the order of moves."],
- ["gists", "Each move's one-line gist is accurate", "Note the move number if one is wrong."],
+ ["ex", "The threads show the real dispute", "The claim in dispute, each move's side (affirms, denies, reframes), and whether each move really answers the one it sits under."],
+ ["gists", "Each move's one-line gist is accurate", "Name the move if one is wrong."],
  ["stands", "“Where it stands” is fair", "Neither side declared the winner without warrant; consensus stated as consensus."],
- ["passes", "Hand-offs to other clusters make sense", ""],
+ ["passes", "Links to other threads and clusters make sense", "“Continues in” on moves, and “Where the argument goes next”."],
  ["missing", "Nothing important is missing", "Arguments, replies or sources a course on this should include."],
  ["fit", "Every row belongs in this cluster", ""]];
 const QCHK = [
@@ -175,7 +175,7 @@ const Q2CHK = [
  ["steps", "The Guide's account of how the rungs connect is accurate", "Shown under each rung below."]];
 const GUIDE = [
  ["senses", "The senses of “mind” are fair and complete", ""],
- ["marks", "The marks are explained correctly", "Stance colours, chips, ladder, exchanges, families."],
+ ["marks", "The marks are explained correctly", "Stance colours, chips, ladder, threads, families."],
  ["terms", "Glossary definitions are accurate", "Note the term if one is wrong."],
  ["notes", "The notes on dates and scope are adequate", ""]];
 const AION = [
@@ -262,13 +262,18 @@ P.overview = () => `<div class="pagehead"><h2>Overview: the five questions</h2><
   return `<section class="unit" id="u-${q.key}"><div class="read"><h3>${esc(q.key)}. ${esc(q.q)}</h3>${body}</div>${form(q.key + " checks", q.key === "Q2" ? QCHK.concat(Q2CHK) : QCHK, `q:${q.key}:`, "Overview " + q.key)}</section>`;
  }).join("");
 
-const moveHTML = (m, keys) => {
-  const who = m.id ? chip(m.id) : `<b>${esc(m.label || "")}</b>`;
-  const ans = m.to === "claim" ? "the claim" : (keys[m.to] ? "move " + keys[m.to] : esc(m.to.replace("obj:", "")));
-  let s = `<li class="${m.side}"><span class="side">${SIDE[m.side]}</span> · <span class="mini">${esc(m.type)}</span> ${who}${m.title ? ` <b>${esc(m.title)}</b>` : ""}`;
+const linkTxt = x => { if (x.row) return chip(x.row) + (x.why ? " " + esc(x.why) : ""); const t = D.threads.find(y => y.id === x.t); const m = t && x.m ? t.moves.find(y => y.id === x.m) : null;
+  return `<b>${esc(t ? t.title : x.t)}</b>${m ? ": " + (m.row ? chip(m.row) : esc(m.label)) : ""}${x.why ? " " + esc(x.why) : ""}`; };
+const moveHTML = (m, kids) => {
+  const who = m.row ? chip(m.row) : `<b>${esc(m.label || "")}</b>`;
+  let s = `<li class="${m.side}"><span class="side">${SIDE[m.side]}</span> \u00b7 <span class="mini">${esc(m.type)}</span> ${who}`;
   if (m.gist) s += `<div>${esc(m.gist)}</div>`;
-  if (m.groups) s += m.groups.map(g => `<div style="margin-top:6px"><span class="side">${esc(g.label)}</span><ul>${g.items.map(it => `<li>${chip(it.id)} ${esc(it.reply)}${(it.pass_ || []).length ? ` <span class="mini">(carried on in ${(it.pass_).map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></div>`).join("");
-  return s + `<div class="ans">Answers ${ans}</div></li>`;
+  if (m.explain) s += `<div class="mini"><i>What this move does:</i> ${esc(m.explain)}</div>`;
+  (m.src || []).forEach(x => s += `<div class="mini">${esc(x.role || "Source")}: ${x.row ? chip(x.row) : linkify(x.cite)}</div>`);
+  if ((m.next || []).length) s += `<div class="mini">Continues in: ${m.next.map(linkTxt).join("; ")}</div>`;
+  const ks = kids[m.id] || [];
+  if (ks.length) s += `<ul class="moves">${ks.map(c => moveHTML(c, kids)).join("")}</ul>`;
+  return s + `</li>`;
 };
 const rowHTML = r => {
   const rel = D.rel.filter(x => x.a === r.id || x.b === r.id).map(x => x.a === r.id ? `<li>This row <b>${esc(x.r)}</b> ${chip(x.b)} <span class="mini">${esc(x.n)}</span></li>` : `<li>${chip(x.a)} <b>${esc(x.r)}</b> this row <span class="mini">${esc(x.n)}</span></li>`).join("");
@@ -289,12 +294,12 @@ const rowHTML = r => {
 };
 const clusterPage = k => () => {
   const c = CL[k]; const rows = D.rows.filter(r => r.c === k).sort((a, b) => a.o - b.o);
-  const ex = (D.ex[k] || []).map(x => { const keys = {}; x.moves.forEach((m, i) => keys[m.key] = i + 1);
-    return `<h4 style="font-size:17px;color:var(--ink);margin-top:18px">${esc(x.title)}</h4><div class="claim">Claim: ${esc(x.claim)}</div><ol class="moves">${x.moves.map(m => moveHTML(m, keys)).join("")}</ol>
-      <p><b>Where it stands:</b> ${esc(x.stands)}</p>${x.passes.length ? `<p class="mini"><b>Where the argument goes next:</b> ${x.passes.map(p => chip(p.id) + " " + esc(p.why)).join("; ")}</p>` : ""}`; }).join("");
-  return `<div class="pagehead"><h2>${esc(c.name)}</h2><p>The cluster's question: <b>${esc(c.q)}</b> ${rows.length} arguments. The exchanges come first, then each argument with its own checks.</p></div>
+  const ex = (D.tc[k] || []).map(id => D.threads.find(t => t.id === id)).map(x => { const kids = {}; x.moves.forEach(m => (kids[m.ans] = kids[m.ans] || []).push(m));
+    return `<h4 style="font-size:17px;color:var(--ink);margin-top:18px">${esc(x.title)}</h4><div class="claim">Claim: ${esc(x.claim)}</div><ul class="moves">${(kids.claim || []).map(m => moveHTML(m, kids)).join("")}</ul>
+      <p><b>Where it stands:</b> ${esc(x.stands)}</p>${x.next.length ? `<p class="mini"><b>Where the argument goes next:</b> ${x.next.map(linkTxt).join("; ")}</p>` : ""}`; }).join("");
+  return `<div class="pagehead"><h2>${esc(c.name)}</h2><p>The cluster's question: <b>${esc(c.q)}</b> ${rows.length} arguments. The threads come first, each move indented under the move it answers; then each argument with its own checks.</p></div>
    <div class="filters"><label><input type="checkbox" id="hideDone"> Hide arguments whose checks are all marked</label></div>
-   <section class="unit" id="u-cl${k}"><div class="read"><h3>The exchanges</h3>${ex}</div>${form("Cluster checks", CLUSTER, `cl:${k}:`, "Cluster " + k)}</section>` + rows.map(rowHTML).join("");
+   <section class="unit" id="u-cl${k}"><div class="read"><h3>The threads</h3>${ex}</div>${form("Cluster checks", CLUSTER, `cl:${k}:`, "Cluster " + k)}</section>` + rows.map(rowHTML).join("");
 };
 D.clusters.forEach(c => P["c" + c.k] = clusterPage(c.k));
 P.families = () => `<div class="pagehead"><h2>Families of arguments</h2><p>Families group arguments that make the same kind of move in different clusters. Check that each family's claim is stated fairly and that its members belong together.</p></div>` +

@@ -1,11 +1,11 @@
-"""Plain-text version of the Atlas diagram (overview and exchanges), for reviewers whose file readers cannot take the full HTML."""
+"""Plain-text version of the Atlas (overview and threads), for screen readers and for reviewers whose file readers cannot take the full HTML."""
 import json, sys
 D = json.load(open(sys.argv[1])); out = sys.argv[2]
 R = {r["id"]: r for r in D["rows"]}
 nm = lambda i: f"{i} {R[i]['a']} [{R[i]['s']}]"
 L = ["# Atlas of Machine Minds: the diagram as text", "",
      "Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic). This file reproduces the structure of the interactive Atlas: "
-     "the overview (five questions, Q0 to Q4, with each argument placed under the answer it gives) and the exchanges for each cluster. "
+     "the overview (five questions, Q0 to Q4, with each argument placed under the answer it gives) and the threads for each cluster. "
      "Argument IDs match the workbook, which has the summaries and sources. Stance in brackets is relative to the cluster's question: For, Against or Deflationary.", "",
      "## Part A. The overview", ""]
 for s in D["spine"]:
@@ -28,25 +28,33 @@ for s in D["spine"]:
         for i in ln["ids"]: L.append(f"  - {nm(i)}")
     if s.get("next"): L += ["", f"*Connector to the next question:* {s['next']}"]
     L.append("")
-SIDE = {"A": "Affirms", "M": "Reframes", "D": "Denies"}
-L += ["## Part B. The exchanges, cluster by cluster", "",
-      "Each exchange has a contested claim and numbered moves. Side: Affirms the claim, Reframes it, or Denies it. 'Answers' names what the move responds to. "
-      "The stance in brackets is the argument's stance on its cluster's question in the workbook; the side is its role in this exchange, so the two can differ "
+SIDE = {"A": "Affirms the claim", "M": "Reframes", "D": "Denies the claim"}
+TH = {t["id"]: t for t in D["threads"]}
+def lk(x):
+    if x.get("row"): return f"{x['row']} {R[x['row']]['a']}" + (f" ({x['why']})" if x.get("why") else "")
+    t = TH[x["t"]]; m = next((m for m in t["moves"] if m["id"] == x.get("m")), None)
+    return f"thread '{t['title']}'" + (f", move '{m['id']}'" if m else "") + (f" ({x['why']})" if x.get("why") else "")
+L += ["## Part B. The threads, cluster by cluster", "",
+      "Each thread has a contested claim and moves, each indented under the move it answers. Side: Affirms the claim, Denies it, or Reframes the question. "
+      "The stance in brackets is the argument's stance on its cluster's question in the workbook; the side is its role in this thread, so the two can differ "
       "(for example, connectionism is For machine minds but Denies that thinking is symbol manipulation).", ""]
 for c in D["clusters"]:
-    for x, e in enumerate(D["ex"].get(c["k"], []), 1):
-        L += [f"### Cluster {c['name']}: exchange {x}. {e['title']}", "", f"**Contested claim:** {e['claim']}", ""]
-        keyid = {m["key"]: (m["id"] if m.get("id") in R and not m.get("label") else f"move {n}") for n, m in enumerate(e["moves"], 1)}
-        for n, m in enumerate(e["moves"], 1):
-            to = "the claim" if m["to"] == "claim" else (m["to"][4:] if m["to"].startswith("obj:") else keyid.get(m["to"], m["to"]))
-            who = nm(m["id"]) if m.get("id") in R else (m.get("label") or m.get("title") or "")
-            line = f"{n}. {SIDE.get(m['side'], m['side'])}, {m.get('type','')}: {who}."
-            if m.get("gist"): line += f" {m['gist']}"
-            L.append(line + f" (Answers: {to})")
-            for g in m.get("groups", []):
-                L.append(f"   - {g['label']}:")
-                for it in g["items"]:
-                    L.append(f"     - {nm(it['id'])}: Turing's reply: {it['reply']}" + (f" (carried on in {', '.join(it['pass_'])})" if it.get("pass_") else ""))
-        L += ["", f"**Where it stands:** {e['stands']}", ""]
-        if e.get("passes"): L += ["**Where the argument goes next:** " + "; ".join(f"{p['id']} ({p['why']})" for p in e["passes"]), ""]
+    for x, tid in enumerate(D["tc"].get(c["k"], []), 1):
+        t = TH[tid]
+        L += [f"### Cluster {c['name']}: thread {x}. {t['title']}", "", f"**Contested claim:** {t['claim']}", ""]
+        kids = {}
+        for m in t["moves"]: kids.setdefault(m["ans"], []).append(m)
+        def walk(key, depth):
+            for m in kids.get(key, []):
+                who = nm(m["row"]) if m.get("row") else m["label"]
+                line = "  " * depth + f"- {SIDE[m['side']]}, {m['type']}: {who}."
+                if m.get("gist"): line += f" {m['gist']}"
+                for src in m.get("src", []):
+                    line += f" [{src.get('role', 'Source')}: " + (nm(src["row"]) if src.get("row") else src.get("cite", "")) + "]"
+                if m.get("next"): line += " (Continues in: " + "; ".join(lk(y) for y in m["next"]) + ")"
+                L.append(line)
+                walk(m["id"], depth + 1)
+        walk("claim", 0)
+        L += ["", f"**Where it stands:** {t['stands']}", ""]
+        if t["next"]: L += ["**Where the argument goes next:** " + "; ".join(lk(y) for y in t["next"]), ""]
 open(out, "w").write("\n".join(L)); print(len("\n".join(L)), "chars")

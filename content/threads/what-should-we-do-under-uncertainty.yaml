@@ -1,0 +1,53 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: what-should-we-do-under-uncertainty
+title: What should we do under uncertainty?
+clusters:
+- '9'
+order: 2
+claim: We should extend some moral protection to some AI systems now.
+moves:
+- id: ai-welfare-and-precaution
+  answers: claim
+  side: for
+  type: Precaution
+  row: '9.07'
+  gist: There is a realistic possibility of conscious or robustly agentic AI soon, so developers should assess and prepare for AI welfare now.
+- id: legal-protection-for-social-robots
+  answers: claim
+  side: for
+  type: Indirect reason
+  row: '9.05'
+  gist: Mistreating robots people empathize with may erode human empathy, which gives reasons to protect them whatever their inner life.
+- id: full-rights-dilemma
+  answers: claim
+  side: reframe
+  type: Dilemma
+  row: '9.06'
+  gist: Granting or denying rights to systems of debatable status both risk serious wrong, so avoid building such systems.
+- id: robots-should-be-slaves
+  answers: ai-welfare-and-precaution
+  side: against
+  type: Objection
+  row: '9.08'
+  gist: Design machines as owned tools. Building moral patients is an avoidable mistake that diverts concern from people.
+- id: counterfeit-people
+  answers: claim
+  side: against
+  type: Objection
+  row: '9.09'
+  gist: Systems that pass as persons threaten trust and should be treated like counterfeit money.
+- id: moratorium-on-synthetic-minds
+  answers: ai-welfare-and-precaution
+  side: reframe
+  type: Moratorium
+  row: '9.12'
+  gist: We may create suffering minds before we can recognize them, so pause research aimed at artificial consciousness until we understand it.
+stands: Two errors are possible, over- and under-attribution, and proposals differ on which to fear more. Several converge on avoiding systems whose status is genuinely debatable.
+next:
+- row: '6.09'
+  why: indicator-based assessment
+- row: '10.02'
+  why: anthropomorphism
+- row: '1.15'
+  why: the ELIZA effect

@@ -1,0 +1,59 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: hard-problem
+title: The hard problem
+clusters:
+- '6'
+order: 1
+claim: Explaining what a system does could explain its consciousness.
+moves:
+- id: what-it-is-like-to-be-a-bat
+  answers: claim
+  side: against
+  type: Challenge
+  row: '6.01'
+  gist: Experience has a subjective point of view that objective accounts leave out, so we cannot know what it is like to be a bat, or a machine.
+- id: zombie-argument
+  answers: claim
+  side: against
+  type: Thought experiment
+  row: '6.02'
+  gist: A physical or functional duplicate with no experience seems conceivable, so organization does not entail experience.
+- id: knowledge-argument
+  answers: claim
+  side: against
+  type: Thought experiment
+  row: '6.03'
+  gist: Mary knows every physical fact about colour vision yet learns something on first seeing red.
+- id: hard-problem
+  answers: claim
+  side: against
+  type: Diagnosis
+  row: '6.04'
+  gist: Explaining every function leaves open why there is experience at all. Functional success in AI would leave consciousness open.
+- id: heterophenomenology
+  answers: hard-problem
+  side: reframe
+  type: Method
+  row: '6.12'
+  gist: Treat what a subject says about its experience as data to explain, neither true nor false. For AI, a model’s reports start the inquiry; they do not settle it.
+- id: illusionism
+  answers: hard-problem
+  side: for
+  type: Explain the illusion
+  row: '6.06'
+  gist: 'Experience as we describe it is an introspective illusion (on Graziano’s version, the brain’s model of its own attention). Explain the illusion, and the functional explanation is complete: nothing is left over.'
+- id: searle-against-dennett
+  answers: illusionism
+  side: against
+  type: Rejoinder
+  row: '6.05'
+  gist: 'Searle, against Dennett’s earlier version of this view: it explains consciousness away by denying its first-person existence.'
+stands: There is no consensus. For AI, the hard problem means that functional success would leave consciousness an open question; illusionism turns it into a question about whether a system models itself in the right way.
+next:
+- row: '1.05'
+  why: Jefferson’s objection to Turing
+- row: '5.02'
+  why: absent qualia
+- row: '9.01'
+  why: why it matters for moral status

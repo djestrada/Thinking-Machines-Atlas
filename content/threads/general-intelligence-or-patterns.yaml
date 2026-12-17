@@ -1,0 +1,77 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: general-intelligence-or-patterns
+title: General intelligence, or patterns?
+clusters:
+- '7'
+order: 2
+claim: Scaling language models yields general reasoning ability.
+moves:
+- id: scaling-and-the-bitter-lesson
+  answers: claim
+  side: for
+  type: Bet
+  row: '7.06'
+  gist: General methods that scale with computation beat hand-built knowledge, so scale may be most of what is needed.
+- id: emergent-abilities
+  answers: scaling-and-the-bitter-lesson
+  side: for
+  type: Evidence
+  row: '7.07'
+  gist: Some abilities appear abruptly at scale, unpredicted by smaller models.
+- id: schaeffer-miranda-koyejo-2023
+  answers: emergent-abilities
+  side: against
+  type: Measurement objection
+  label: Schaeffer, Miranda & Koyejo (2023)
+  sources:
+  - row: '7.07'
+    role: Discussed in
+  gist: The abrupt jumps largely disappear under continuous metrics; emergence may be an artifact of measurement.
+- id: sparks-of-agi
+  answers: claim
+  side: for
+  type: Evidence
+  row: '7.08'
+  gist: GPT-4’s breadth across tasks suggests an early, incomplete general intelligence.
+- id: theory-of-mind-in-llms
+  answers: claim
+  side: for
+  type: Evidence
+  row: '7.09'
+  gist: Large models pass some false-belief tasks.
+- id: ullman-2023
+  answers: theory-of-mind-in-llms
+  side: against
+  type: Stress test
+  label: Ullman (2023)
+  sources:
+  - row: '7.09'
+    role: Discussed in
+  gist: Success fails on trivial alterations to the tasks.
+- id: reasoning-or-pattern-matching
+  answers: sparks-of-agi
+  side: against
+  type: Stress test
+  row: '7.11'
+  gist: Performance drops under irrelevant changes and added complexity, which looks like pattern matching rather than reasoning.
+- id: limits-of-transformers
+  answers: claim
+  side: against
+  type: Formal limit
+  row: '7.10'
+  gist: Fixed-depth transformers cannot compute some functions without growing, though chain-of-thought relaxes some limits.
+- id: formal-vs-functional-competence
+  answers: sparks-of-agi
+  side: reframe
+  type: Distinction
+  row: '7.05'
+  gist: Separate formal competence (strong) from functional competence (uneven); running them together causes over- and under-attribution.
+stands: The capabilities are real but uneven and sensitive to how a task is posed. Whether scale yields general reasoning is partly an empirical question and partly a question about what counts as reasoning and whether the tasks measure it.
+next:
+- row: '3.04'
+  why: intractability
+- row: '1.18'
+  why: shortcut learning
+- row: '11.01'
+  why: the intelligence explosion

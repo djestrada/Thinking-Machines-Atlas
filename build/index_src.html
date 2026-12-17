@@ -4,8 +4,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Archivo+Narrow:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: the overview is a spine of questions read top to bottom, each with its answers as lanes; the cluster views are exchanges:
-   a contested claim at the top, moves that affirm it on the left, moves that deny it on the right, reframings in the middle, arrows for what answers what. */
+/* Layout: the overview is a spine of questions read top to bottom, each with its answers as lanes; the cluster views are threads:
+   a contested claim, then each move indented under the move it answers, folding like a discussion thread, with links between threads. */
 :root {
   --bg: #f3f5f8; --surface: #ffffff; --ink: #17202b; --muted: #5a6675; --line: #d3d9e1; --band: #e9edf2;
   --accent: #1f3864; --for: #2c8552; --against: #c24d2c; --defl: #78828f;
@@ -126,56 +126,63 @@ svg text { font-family: var(--narrow); fill: var(--ink); }
 @container (max-width: 480px) { .lad-h { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .gate { grid-template-columns: minmax(0,1fr); } .gate .ghead { grid-column: auto; } }
 
-/* exchanges */
-.ex { border-top: 1px solid var(--line); padding: 16px 16px 20px; }
-.ex:first-of-type { border-top: 0; }
-.ex h3.ext { font-family: var(--display); font-weight: 700; font-size: 18px; margin: 0 0 10px; }
-.ex h3.ext span { font-family: var(--mono); font-weight: 500; font-size: 13px; color: var(--muted); margin-right: 8px; }
-.field-scroll { overflow-x: auto; }
-.field { position: relative; min-width: 940px; padding: 0 40px; }
-.claim { margin: 0 auto 8px; max-width: 520px; text-align: center; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 16px; background: var(--surface); position: relative; z-index: 1; }
-.claim .lab { font-family: var(--narrow); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-.claim p { margin: 2px 0 0; font-family: var(--display); font-weight: 700; font-size: 16.5px; line-height: 1.3; text-wrap: balance; }
-.colheads { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 0 64px; margin: 14px 0 6px; font-family: var(--narrow); font-weight: 600; font-size: 13px; }
-.colheads div { border-top: 4px solid; padding-top: 4px; }
-.moves { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 0 64px; align-items: start; position: relative; z-index: 1; }
-.mcol { display: flex; flex-direction: column; min-width: 0; }
-.mcol.reframe .move { border-style: dashed; border-top-style: solid; }
-.colheads .reframe { border-top-style: dashed !important; }
-.move { align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px 9px; min-width: 0; cursor: pointer; }
-.move.A { border-top: 3px solid var(--for); } .move.D { border-top: 3px solid var(--against); } .move.M { border-top: 3px solid var(--defl); }
-.move .mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-.move .num { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-.move .type { font-family: var(--narrow); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
-.move.A .type { color: var(--for); } .move.D .type { color: var(--against); } .move.M .type { color: var(--defl); }
-.move .who { font-family: var(--narrow); font-weight: 600; font-size: 14px; line-height: 1.25; margin-top: 2px; }
-.move .who .aid { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-weight: 500; margin-right: 4px; }
-.move .gist { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; }
-.move.sel { outline: 2px solid var(--ink); }
-.arrow { opacity: .32; }
-.field.hov .arrow.hl { opacity: 1; }
-.field.hov .move:not(.hl) { opacity: .3; }
-.field.hov .arrow:not(.hl) { opacity: .06; }
-.bundle { cursor: default; }
-.bundle .grp { margin-top: 8px; }
-.bundle .grp h5 { margin: 0 0 4px; font-family: var(--narrow); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 5px 7px; border-radius: 4px; cursor: pointer; }
-.sub + .sub { margin-top: 3px; }
-.sub:hover, .sub.sel { background: var(--against-soft); }
-.sub .who { font-size: 13.5px; }
-.sub .rep { font-size: 13px; color: var(--muted); line-height: 1.35; }
-.sub .rep b { font-weight: 600; color: var(--ink); }
-.passes { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 4px; }
-.outcome { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 24px; margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--ink); }
-@media (max-width: 760px) { .outcome { grid-template-columns: 1fr; } }
-.outcome h4 { margin: 0 0 4px; font-family: var(--narrow); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+/* threads: a contested claim, then each move indented under the move it answers */
+.thread { border-top: 1px solid var(--line); padding: 18px 16px 22px; scroll-margin-top: 12px; }
+.thread:first-of-type { border-top: 0; }
+.thread h3.tt { font-family: var(--display); font-weight: 700; font-size: 19px; margin: 0 0 10px; }
+.thread h3.tt .also { font-family: var(--narrow); font-weight: 500; font-size: 13px; color: var(--muted); margin-left: 8px; }
+.tclaim { border: 2px solid var(--ink); border-radius: 6px; padding: 9px 14px; background: var(--surface); max-width: 760px; }
+.tclaim .lab { font-family: var(--narrow); font-weight: 600; font-size: 13px; color: var(--muted); }
+.tclaim p { margin: 2px 0 0; font-family: var(--display); font-weight: 600; font-size: 16.5px; line-height: 1.3; }
+.ttools { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.ttools button { font-family: var(--narrow); font-weight: 600; font-size: 13px; padding: 4px 10px; min-height: 32px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.ttools button:hover { border-color: var(--muted); }
+ul.th { list-style: none; margin: 0 0 0 14px; padding: 0 0 0 20px; border-left: 2px solid var(--line); }
+ul.th.top { margin-left: 16px; }
+li.tm { position: relative; padding-top: 10px; }
+li.tm::before { content: ""; position: absolute; left: -22px; top: 26px; width: 16px; border-top: 2px solid var(--line); }
+li.tm > .tcard { position: relative; border: 1px solid var(--line); border-left: 4px solid var(--side); border-radius: 6px; padding: 8px 12px 9px 12px; background: var(--surface); }
+.thread > ul.th.top { max-width: 900px; }
+li.tm > .tcard::before { content: ""; position: absolute; left: -9px; top: 11px; width: 12px; height: 12px; border-radius: 6px; background: var(--side); box-shadow: 0 0 0 3px var(--surface); }
+li.tm.A { --side: var(--for); --soft: var(--for-soft); } li.tm.D { --side: var(--against); --soft: var(--against-soft); } li.tm.M { --side: var(--defl); --soft: var(--defl-soft); }
+li.tm.sel > .tcard { outline: 2px solid var(--ink); outline-offset: 1px; }
+li.tm.flash > .tcard { animation: tflash 1.4s ease-out; }
+@keyframes tflash { 0% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--side) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { li.tm.flash > .tcard { animation: none; } }
+.thd { all: unset; box-sizing: border-box; display: flex; gap: 8px; align-items: flex-start; width: 100%; cursor: pointer; border-radius: 4px; }
+.thd:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.thd .chev { flex: none; width: 0; height: 0; margin-top: 7px; border: 5px solid transparent; border-top: 6px solid var(--muted); transition: transform .15s; }
+.thd[aria-expanded="false"] .chev { transform: rotate(-90deg) translate(2px, 2px); }
+@media (prefers-reduced-motion: reduce) { .thd .chev { transition: none; } }
+.thd .hb { flex: 1; display: flex; flex-wrap: wrap; gap: 3px 9px; align-items: baseline; }
+.thd .role { font-family: var(--narrow); font-weight: 600; font-size: 12.5px; color: var(--side); background: var(--soft); padding: 1px 8px; border-radius: 10px; }
+.thd .ty { font-family: var(--narrow); font-size: 13px; color: var(--muted); }
+.thd .nm { flex-basis: 100%; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.3; }
+.thd .nm .aid { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--muted); margin-right: 6px; }
+.thd .cnt { font-family: var(--narrow); font-weight: 500; font-size: 12.5px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
+.thd[aria-expanded="true"] .cnt { display: none; }
+.tbody .gist { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; max-width: 72ch; }
+.tfoot { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 5px; align-items: center; }
+.tfoot .more { all: unset; cursor: pointer; font-family: var(--narrow); font-weight: 600; font-size: 13px; color: var(--accent); min-height: 26px; display: inline-flex; align-items: center; }
+.tfoot .more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tdet { margin-top: 6px; padding: 9px 12px; background: var(--band); border-radius: 6px; font-size: 14px; line-height: 1.45; max-width: 72ch; }
+.tdet p { margin: 0 0 6px; }
+.tdet p:last-child { margin-bottom: 0; }
+.tdet .k { font-family: var(--narrow); font-weight: 600; margin-right: 4px; }
+.tdet .src { color: var(--muted); font-size: 13.5px; }
+.tdet a { color: var(--accent); overflow-wrap: anywhere; }
+.tdet .lk { all: unset; cursor: pointer; color: var(--accent); font-family: var(--narrow); font-weight: 600; font-size: 13.5px; }
+.tdet .lk:hover, .tdet .lk:focus-visible { text-decoration: underline; }
+.tnext { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; font-family: var(--narrow); font-size: 12.5px; color: var(--muted); }
+.outcome { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 24px; margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--ink); max-width: 900px; }
+@media (max-width: 760px) { .outcome { grid-template-columns: 1fr; } ul.th { margin-left: 8px; padding-left: 14px; } li.tm::before { left: -16px; width: 12px; } ul.th.top { margin-left: 10px; } }
+.outcome h4 { margin: 0 0 4px; font-family: var(--narrow); font-weight: 600; font-size: 13px; color: var(--muted); }
 .outcome p { margin: 0; font-size: 14.5px; }
 .handoffs { display: grid; gap: 5px; }
 .handoff { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: baseline; font-family: var(--narrow); font-size: 13.5px; line-height: 1.3; }
 .handoff .tag { font-family: var(--mono); font-size: 11.5px; padding: 0 6px; border-radius: 9px; border: 1.4px solid; white-space: nowrap; }
 .handoff .why { color: var(--muted); }
 .handoff:hover .nm, .handoff:focus-visible .nm { text-decoration: underline; }
-.arrows { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: visible; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 6px 16px 14px; font-family: var(--narrow); font-size: 13px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -302,7 +309,7 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
 <div class="wrap">
   <header>
     <h1>Atlas of Machine Minds</h1>
-    <p><span id="nargs">123</span> arguments for and against machine minds. The overview follows the questions the debate asks, in order. Each cluster shows its exchanges: what is contested, the moves on each side, and where the argument goes next.</p>
+    <p><span id="nargs">123</span> arguments for and against machine minds. The overview follows the questions the debate asks, in order. Each cluster shows its threads: what is contested, each move under the move it answers, and where the argument goes next.</p>
     <p>A companion to the workbook <a href="https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx"><i>Arguments for and against thinking machines</i></a> (download, .xlsx); row IDs match. Sources, corrections and suggestions: <a href="https://github.com/djestrada/Thinking-Machines-Atlas">GitHub</a>.</p>
   </header>
   <nav class="views" id="views" aria-label="Views"></nav>
@@ -311,7 +318,7 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
     <main id="main"></main>
     <aside><div class="panel" id="panel" aria-live="polite"></div></aside>
   </div>
-  <footer>Stance is relative to each cluster’s question (in cluster 11, to the claim that AI poses serious risk). The overview is selective: some arguments appear under several questions, and a few appear only in their cluster. The Guide explains every mark and has a glossary.<p class="credit">Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic); reviewed by AI models (see AI on AI). The questions, the placement of arguments under them, and the exchanges are an interpretation, drafted by Claude and edited by Daniel Estrada.</p><p class="credit">Found an error? <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose">Report it on GitHub</a>, or review the Atlas in depth with the <a href="https://djestrada.github.io/Thinking-Machines-Atlas/review.html">review workbook</a>.</p></footer>
+  <footer>Stance is relative to each cluster’s question (in cluster 11, to the claim that AI poses serious risk). The overview is selective: some arguments appear under several questions, and a few appear only in their cluster. The Guide explains every mark and has a glossary.<p class="credit">Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic); reviewed by AI models (see AI on AI). The questions, the placement of arguments under them, and the threads are an interpretation, drafted by Claude and edited by Daniel Estrada.</p><p class="credit">Found an error? <a href="https://github.com/djestrada/Thinking-Machines-Atlas/issues/new/choose">Report it on GitHub</a>, or review the Atlas in depth with the <a href="https://djestrada.github.io/Thinking-Machines-Atlas/review.html">review workbook</a>.</p></footer>
 </div>
 <div id="tip" hidden></div>
 
@@ -332,7 +339,8 @@ function el(tag, attrs = {}, parent) {
   return e;
 }
 function h(tag, attrs = {}, html = "") { const e = document.createElement(tag); Object.assign(e, attrs); if (html) e.innerHTML = html; return e; }
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => { let t = ""; while (/[.,;:)\]]$/.test(u)) { t = u.slice(-1) + t; u = u.slice(0, -1); } return `<a href="${u}" target="_blank" rel="noopener">${u}</a>${t}`; });
 function wrap(text, n) {
   const words = text.split(" "), lines = []; let cur = "";
   for (const w of words) { if ((cur + " " + w).trim().length > n && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
@@ -342,10 +350,6 @@ const tip = document.getElementById("tip");
 function showTip(ev, text) { tip.textContent = text; tip.hidden = false; moveTip(ev); }
 function moveTip(ev) { tip.style.left = Math.min(ev.clientX + 12, innerWidth - 330) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
 function hideTip() { tip.hidden = true; }
-function keyable(node, label) {
-  node.tabIndex = 0; node.setAttribute("role", "button"); node.setAttribute("aria-label", label);
-  node.addEventListener("keydown", ev => { if (ev.target === node && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); ev.stopPropagation(); node.click(); } });
-}
 function hoverable(node, text) {
   node.addEventListener("mouseenter", e => showTip(e, text)); node.addEventListener("mousemove", moveTip); node.addEventListener("mouseleave", hideTip);
 }
@@ -465,7 +469,7 @@ function refresh() {
   const set = lensIds(), sp = document.getElementById("spine");
   if (sp) { sp.classList.toggle("dim", !!set); sp.querySelectorAll(".arg").forEach(a => a.classList.toggle("lit", !!set && set.has(a.dataset.id))); }
   main.querySelectorAll(".arg").forEach(a => a.classList.toggle("sel", a.dataset.id === state.sel));
-  main.querySelectorAll(".move[data-id], .sub[data-id]").forEach(m => m.classList.toggle("sel", m.dataset.id === state.sel));
+  main.querySelectorAll("li.tm[data-row]").forEach(m => m.classList.toggle("sel", m.dataset.row === state.sel));
   renderPanel(); paintCluster();
 }
 
@@ -554,7 +558,7 @@ function drawModel(plate, tabs, m) {
     const c = D.clusters.find(x => x.k === a.k);
     const row = h("div", { className: "aion-row" });
     const cl = h("div", { className: "cl" }, `<span class="k" style="color:${hue(a.k)}">${a.k}</span>${esc(short(c))}${a.q ? `<span class="qq">${esc(a.q)}</span>` : ""}`);
-    const open = h("button", { type: "button", className: "chip", style: "margin-top:6px" }, "Open exchanges"); open.onclick = () => go("c" + a.k); cl.appendChild(open);
+    const open = h("button", { type: "button", className: "chip", style: "margin-top:6px" }, "Open threads"); open.onclick = () => go("c" + a.k); cl.appendChild(open);
     row.appendChild(cl);
     const w = h("div", { className: "weak" }); w.appendChild(pickCol(a.weak, a.weak_note)); row.appendChild(w);
     const ld = h("div", { className: "land" }, esc(a.land)); if (a.conf) ld.appendChild(h("p", { className: "conf" }, `<b>Confidence:</b> ${esc(a.conf)}`)); row.appendChild(ld);
@@ -588,7 +592,7 @@ function drawCompare(plate, tabs) {
     if (!D.models.some(m => m.rows.find(a => a.k === c.k))) return;
     const row = h("div", { className: "cmp-row" }); row.style.gridTemplateColumns = `190px repeat(${n}, minmax(0, 1fr)) minmax(0, 1fr)`;
     const cl = h("div", { className: "cl" }, `<span class="k" style="color:${hue(c.k)}">${c.k}</span>${esc(short(c))}`);
-    const open = h("button", { type: "button", className: "chip", style: "margin-top:6px" }, "Open exchanges"); open.onclick = () => go("c" + c.k); cl.appendChild(open);
+    const open = h("button", { type: "button", className: "chip", style: "margin-top:6px" }, "Open threads"); open.onclick = () => go("c" + c.k); cl.appendChild(open);
     row.appendChild(cl);
     D.models.forEach(m => {
       const a = m.rows.find(x => x.k === c.k); const col = h("div", { className: "cmpcol" }); col.style.setProperty("--mc", mcol(m.key));
@@ -614,20 +618,156 @@ function agreeLine(A, overall) {
   return d;
 }
 
-/* ---------------- exchanges ---------------- */
-function drawExchanges(main, k) {
-  const c = D.clusters.find(x => x.k === k), exs = D.ex[k];
+/* ---------------- threads ---------------- */
+const TH = {};          // thread id -> thread, built when the data loads
+const KIDS = {};        // thread id -> { move id or "claim": [moves answering it] }
+const ROLE_ROOT = { A: "Supports the claim", D: "Against the claim", M: "Reframes the question" };
+function roleOf(m, p) {
+  if (!p) return ROLE_ROOT[m.side];
+  if (m.side === "M") return "Reframes";
+  if (p.side === m.side) return m.side === "A" ? "Builds on it, for the claim" : "Builds on it, against the claim";
+  return m.side === "A" ? "Replies, for the claim" : "Replies, against the claim";
+}
+const mvName = m => m.row ? R[m.row].a : m.label;
+const mvDom = (tid, mid) => "m-" + tid + "--" + mid;
+// every place a row is used: as a move, or as a source at some step
+function appearances(id) {
+  const out = [];
+  D.threads.forEach(t => t.moves.forEach(m => {
+    if (m.row === id) out.push({ t, m, as: "move" });
+    else if ((m.src || []).some(x => x.row === id)) out.push({ t, m, as: "source" });
+  }));
+  return out;
+}
+// where a link goes: a thread and move, or the first move that uses a row
+function resolve(x) {
+  if (x.t) return { t: TH[x.t], m: x.m ? TH[x.t].moves.find(m => m.id === x.m) : null };
+  const r = R[x.row];
+  const home = appearances(x.row).filter(a => a.as === "move");
+  const best = home.find(a => a.t.cl.includes(r.c)) || home[0];
+  return best ? { t: best.t, m: best.m, row: x.row } : { row: x.row };
+}
+function linkLabel(x) {
+  if (x.t) { const t = TH[x.t], m = x.m && t.moves.find(y => y.id === x.m); return { tag: "→", nm: m ? `${t.title}: ${mvName(m)}` : t.title, c: t.cl[0] }; }
+  const r = R[x.row]; return { tag: x.row, nm: r.a, c: r.c };
+}
+function follow(x) { const z = resolve(x); if (z.t) goMove(z.t.id, z.m ? z.m.id : null); else go("c" + R[z.row].c, z.row); }
+function linkBtn(x, cls = "cbtn") {
+  const L = linkLabel(x);
+  const b = h("button", { type: "button", className: cls }, cls === "handoff"
+    ? `<span class="tag" style="border-color:${hue(L.c)};color:${hue(L.c)}">${esc(L.tag)}</span><span><span class="nm">${esc(L.nm)}</span>${x.why ? ` <span class="why">${esc(x.why)}</span>` : ""}</span>`
+    : `→ ${esc(x.row || L.nm)}`);
+  if (cls !== "handoff") { b.style.borderColor = hue(L.c); b.style.color = hue(L.c); hoverable(b, `Continues in ${x.row ? x.row + " " : ""}${L.nm}${x.why ? ": " + x.why : ""}`); }
+  b.onclick = ev => { ev.stopPropagation(); hideTip(); follow(x); };
+  return b;
+}
+function drawThreads(main, k) {
+  const c = D.clusters.find(x => x.k === k), ths = D.tc[k].map(id => TH[id]);
   main.innerHTML = "";
   const plate = h("div", { className: "plate" }); main.appendChild(plate);
   plate.appendChild(h("div", { className: "plate-head" },
     `<h2><span style="color:${hue(k)};font-family:var(--mono);font-weight:500">${k}</span>&nbsp; ${esc(c.name.replace(/^\d+\.\s*/, ""))}</h2>
-     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}${exs.length} exchange${exs.length > 1 ? "s" : ""}. Each starts from a contested claim. Moves that affirm it are on the left and moves that deny it on the right. Moves in the middle (dashed outlines) reframe the question instead of taking a side. Arrows show what each move answers; hover over a move, or tab to it, to trace them.</span>`));
+     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}${ths.length} thread${ths.length > 1 ? "s" : ""}. Each starts from a contested claim; every move sits under the move it answers. Click a move’s headline to fold it, and “Explain this move” for what it answers and the sources at that step.</span>`));
   plate.appendChild(sitsEl(k));
-  exs.forEach((x, xi) => plate.appendChild(exchangeEl(x, xi, k)));
   const lg = h("div", { className: "legend" });
-  lg.innerHTML = `<span><i class="ln" style="border-color:var(--for)"></i>move affirming the claim</span><span><i class="ln" style="border-color:var(--against)"></i>move denying it</span><span><i class="ln" style="border-color:var(--defl)"></i>move reframing it</span><span>Coloured tags lead to other clusters, in that cluster’s colour.</span>`;
+  lg.innerHTML = `<span><i class="dot" style="background:var(--for)"></i>affirms the claim</span><span><i class="dot" style="background:var(--against)"></i>denies it</span><span><i class="dot" style="background:var(--defl)"></i>reframes the question</span>`;
   plate.appendChild(lg);
-  requestAnimationFrame(drawAllArrows);
+  ths.forEach(t => plate.appendChild(threadEl(t, k)));
+}
+function threadEl(t, k) {
+  const sec = h("section", { className: "thread" }); sec.id = "t-" + t.id;
+  const others = t.cl.filter(c => c !== k);
+  sec.appendChild(h("h3", { className: "tt" }, `${esc(t.title)}${others.length ? `<span class="also">also in cluster ${others.join(", ")}</span>` : ""}`));
+  sec.appendChild(h("div", { className: "tclaim" }, `<div class="lab">The contested claim</div><p>${esc(t.claim)}</p>`));
+  const tools = h("div", { className: "ttools" });
+  [["Open everything", "all"], ["Top level only", "top"], ["Headlines only", "none"], ["Show all explanations", "exp"]].forEach(([lab, how]) => {
+    const b = h("button", { type: "button" }, lab); b.onclick = () => foldThread(sec, how, b); tools.appendChild(b); });
+  sec.appendChild(tools);
+  const ul = h("ul", { className: "th top" });
+  (KIDS[t.id].claim || []).forEach(m => ul.appendChild(moveEl(t, m, null, 0)));
+  sec.appendChild(ul);
+  const out = h("div", { className: "outcome" });
+  out.innerHTML = `<div><h4>Where it stands</h4><p>${esc(t.stands)}</p></div>`;
+  if (t.next.length) { const ho = h("div", {}); ho.appendChild(h("h4", {}, "Where the argument goes next"));
+    const list = h("div", { className: "handoffs" }); t.next.forEach(x => list.appendChild(linkBtn(x, "handoff"))); ho.appendChild(list); out.appendChild(ho); }
+  sec.appendChild(out);
+  return sec;
+}
+function moveEl(t, m, p, depth) {
+  const kids = KIDS[t.id][m.id] || [];
+  const li = h("li", { className: "tm " + m.side }); li.id = mvDom(t.id, m.id); if (m.row) li.dataset.row = m.row;
+  const card = h("div", { className: "tcard" }); li.appendChild(card);
+  const open = depth < 3;
+  const hd = h("button", { type: "button", className: "thd" },
+    `<span class="chev" aria-hidden="true"></span><span class="hb"><span class="role">${esc(roleOf(m, p))}</span><span class="ty">${esc(m.type)}</span>
+     <span class="nm">${m.row ? `<span class="aid">${m.row}</span>` : ""}${esc(mvName(m))}${kids.length ? `<span class="cnt">${kids.length} ${kids.length === 1 ? "reply" : "replies"}</span>` : ""}</span></span>`);
+  hd.setAttribute("aria-expanded", open);
+  card.appendChild(hd);
+  const body = h("div", { className: "tbody" }); body.hidden = !open; card.appendChild(body);
+  if (m.gist) body.appendChild(h("p", { className: "gist" }, esc(m.gist)));
+  const foot = h("div", { className: "tfoot" }); body.appendChild(foot);
+  const more = h("button", { type: "button", className: "more" }, "Explain this move"); more.setAttribute("aria-expanded", "false"); foot.appendChild(more);
+  if (m.next) { const nx = h("span", { className: "tnext" }, "Continues in"); m.next.forEach(x => nx.appendChild(linkBtn(x))); foot.appendChild(nx); }
+  const det = h("div", { className: "tdet" }); det.hidden = true; body.appendChild(det);
+  more.onclick = () => { if (!det.dataset.done) { fillExplain(det, t, m, p); det.dataset.done = 1; } det.hidden = !det.hidden; more.setAttribute("aria-expanded", !det.hidden); more.textContent = det.hidden ? "Explain this move" : "Hide the explanation"; };
+  const ul = h("ul", { className: "th" }); ul.hidden = !open;
+  kids.forEach(c => ul.appendChild(moveEl(t, c, m, depth + 1)));
+  if (kids.length) li.appendChild(ul);
+  hd.onclick = () => setFold(li, hd.getAttribute("aria-expanded") !== "true");
+  return li;
+}
+function setFold(li, open) {
+  const hd = li.querySelector(":scope > .tcard > .thd"); hd.setAttribute("aria-expanded", open);
+  li.querySelector(":scope > .tcard > .tbody").hidden = !open;
+  const ul = li.querySelector(":scope > ul.th"); if (ul) ul.hidden = !open;
+}
+function foldThread(sec, how, btn) {
+  if (how === "exp") {
+    const show = btn.dataset.on !== "1"; btn.dataset.on = show ? "1" : ""; btn.textContent = show ? "Hide all explanations" : "Show all explanations";
+    if (show) sec.querySelectorAll("li.tm").forEach(li => setFold(li, true));
+    sec.querySelectorAll(".tfoot .more").forEach(b => { const det = b.closest(".tbody").querySelector(":scope > .tdet"); if (det.hidden === show) b.click(); });
+    return;
+  }
+  sec.querySelectorAll("li.tm").forEach(li => {
+    const depth = li.parentElement.classList.contains("top") ? 0 : 1;
+    setFold(li, how === "all" || (how === "top" && depth === 0));
+  });
+}
+function fillExplain(det, t, m, p) {
+  const parts = [];
+  parts.push(p ? `<p><span class="k">It answers</span>${esc(mvName(p))}${p.gist ? `: “${esc(p.gist)}”` : ""}</p>` : `<p><span class="k">It answers</span>the contested claim directly.</p>`);
+  if (m.explain) parts.push(`<p><span class="k">What this move does</span>${esc(m.explain)}</p>`);
+  if (m.row) { const r = R[m.row];
+    parts.push(`<p><span class="k">The argument</span>${esc(r.sum)}</p><p class="src">${linkify(r.orig)}</p>`); }
+  (m.src || []).forEach(x => {
+    if (x.row) { const r = R[x.row]; parts.push(`<p><span class="k">${esc(x.role || "Source")}</span><button type="button" class="lk" data-sel="${x.row}">${x.row} ${esc(r.a)}</button></p><p class="src">${linkify(r.orig)}</p>`); }
+    else parts.push(`<p><span class="k">${esc(x.role || "Source")}</span><span class="src">${linkify(x.cite)}</span></p>`);
+  });
+  if (m.row) {
+    const elsewhere = appearances(m.row).filter(a => !(a.t.id === t.id && a.m.id === m.id));
+    if (elsewhere.length) parts.push(`<p><span class="k">Also appears in</span>${elsewhere.map(a => `<button type="button" class="lk" data-t="${a.t.id}" data-m="${a.m.id}">${esc(a.t.title)}${a.as === "source" ? " (as a source)" : ""}</button>`).join("; ")}</p>`);
+    parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in the side panel: links and family</button></p>`);
+  }
+  (m.see || []).forEach((x, i) => { const L = linkLabel(x); parts.push(`<p><span class="k">See also</span><button type="button" class="lk" data-see="${i}">${esc(L.nm)}</button>${x.why ? ` <span class="src">${esc(x.why)}</span>` : ""}</p>`); });
+  det.innerHTML = parts.join("");
+  det.querySelectorAll("[data-sel]").forEach(b => b.onclick = () => { if (state.sel !== b.dataset.sel) select(b.dataset.sel); });
+  det.querySelectorAll("[data-t]").forEach(b => b.onclick = () => goMove(b.dataset.t, b.dataset.m));
+  det.querySelectorAll("[data-see]").forEach(b => b.onclick = () => follow(m.see[+b.dataset.see]));
+}
+function revealMove(li) {
+  for (let n = li.parentElement; n; n = n.parentElement) if (n.matches && n.matches("li.tm")) setFold(n, true);
+  setFold(li, true);
+}
+function flashMove(li) { li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); }
+function goMove(tid, mid) {
+  const t = TH[tid]; if (!t) return;
+  const k = state.view.startsWith("c") && t.cl.includes(state.view.slice(1)) ? state.view.slice(1) : t.cl[0];
+  if (state.view !== "c" + k) render("c" + k, null);
+  const target = mid ? document.getElementById(mvDom(tid, mid)) : document.getElementById("t-" + tid);
+  if (!target) return;
+  if (mid) { revealMove(target); flashMove(target); }
+  target.scrollIntoView({ block: mid ? "center" : "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  state.mv = mid ? [tid, mid] : null; setHash(true);
 }
 function sitsEl(k) {
   const qs = D.spine.filter(s => { const ids = [...(s.lanes || []).flatMap(l => l.ids), ...(s.rungs || []).flatMap(r => (r.pro || []).concat(r.yes, r.no)), ...(s.gate ? s.gate.no.concat(s.gate.yes, s.gate.practice || [], s.gate.reply_id ? [s.gate.reply_id] : []) : [])];
@@ -637,152 +777,22 @@ function sitsEl(k) {
     b.onclick = () => { state.clu = k; state.fam = null; go("overview"); }; d.appendChild(b); });
   return d;
 }
-function exchangeEl(x, xi, k) {
-  const sec = h("section", { className: "ex" });
-  sec.appendChild(h("h3", { className: "ext" }, `<span>Exchange ${xi + 1}</span>${esc(x.title)}`));
-  const fs = h("div", { className: "field-scroll" }); const field = h("div", { className: "field" }); fs.appendChild(field); sec.appendChild(fs);
-  const claim = h("div", { className: "claim" }, `<div class="lab">Contested claim</div><p>${esc(x.claim)}</p>`); claim.dataset.key = "claim"; field.appendChild(claim);
-  const heads = h("div", { className: "colheads" });
-  heads.innerHTML = `<div style="border-color:var(--for);color:var(--for)">Affirms the claim</div><div class="reframe" style="border-color:var(--defl);color:var(--defl)">Reframes the question (neither side)</div><div style="border-color:var(--against);color:var(--against)">Denies the claim</div>`;
-  field.appendChild(heads);
-  const grid = h("div", { className: "moves" }); field.appendChild(grid);
-  const cols = { A: h("div", { className: "mcol" }), M: h("div", { className: "mcol reframe" }), D: h("div", { className: "mcol" }) };
-  grid.append(cols.A, cols.M, cols.D);
-  const col = { A: 1, M: 2, D: 3 };
-  x.moves.forEach((m, i) => {
-    const card = h("div", { className: `move ${m.side}` + (m.groups ? " bundle" : "") });
-    card.dataset.key = m.key; card.dataset.to = m.to;
-    const who = m.id ? `<span class="aid">${m.id}</span>${esc(R[m.id].a)}` : esc(m.label || m.title);
-    card.innerHTML = `<div class="mh"><span class="num">${i + 1}</span><span class="type">${esc(m.type)}</span></div><div class="who">${who}</div>` + (m.gist ? `<p class="gist">${esc(m.gist)}</p>` : "");
-    if (m.id) { card.dataset.id = m.id; card.onclick = () => select(m.id); keyable(card, `${m.id} ${R[m.id].a}`); }
-    if (m.groups) {
-      m.groups.forEach(g => {
-        const gd = h("div", { className: "grp" }, `<h5>${esc(g.label)}</h5>`);
-        g.items.forEach(it => {
-          const s = h("div", { className: "sub" }); s.dataset.id = it.id; s.dataset.key = m.key + ":" + it.id;
-          s.innerHTML = `<div class="who"><span class="aid">${it.id}</span>${esc(R[it.id].a)}</div><div class="rep"><b>Reply:</b> ${esc(it.reply)}</div>`;
-          if (it.pass_ && it.pass_.length) { const p = h("span", { className: "passes" }); it.pass_.forEach(pid => p.appendChild(passTag(pid))); s.querySelector(".rep").appendChild(p); }
-          s.onclick = ev => { ev.stopPropagation(); select(it.id); }; keyable(s, `${it.id} ${R[it.id].a}`);
-          gd.appendChild(s);
-        });
-        card.appendChild(gd);
-      });
-    }
-    cols[m.side].appendChild(card);
-  });
-  const svg = el("svg", { class: "arrows", "aria-hidden": "true" }); field.appendChild(svg);
-  // hover tracing
-  field.querySelectorAll(".move, .sub").forEach(n => {
-    n.addEventListener("mouseenter", () => trace(field, n.dataset.key));
-    const untrace = () => { field.classList.remove("hov"); field.querySelectorAll(".hl").forEach(e => e.classList.remove("hl")); };
-    n.addEventListener("mouseleave", untrace);
-    n.addEventListener("focus", ev => { if (ev.target === n) trace(field, n.dataset.key); });
-    n.addEventListener("blur", ev => { if (ev.target === n) untrace(); });
-  });
-  // outcome
-  const out = h("div", { className: "outcome" });
-  out.innerHTML = `<div><h4>Where it stands</h4><p>${esc(x.stands)}</p></div>`;
-  const ho = h("div", {}); ho.appendChild(h("h4", {}, "Where the argument goes next"));
-  const list = h("div", { className: "handoffs" });
-  x.passes.forEach(p => { const r = R[p.id];
-    const b = h("button", { type: "button", className: "handoff" }, `<span class="tag" style="border-color:${hue(r.c)};color:${hue(r.c)}">${p.id}</span><span><span class="nm">${esc(r.a)}</span>${r.a.toLowerCase().replace(/[’']/g, "").includes(p.why.toLowerCase().replace(/^the /, "").replace(/[’']/g, "")) ? "" : ` <span class="why">· ${esc(p.why)}</span>`}</span>`);
-    b.onclick = () => go("c" + r.c, p.id); list.appendChild(b); });
-  ho.appendChild(list); out.appendChild(ho); sec.appendChild(out);
-  return sec;
-}
-function passTag(pid) {
-  const r = R[pid];
-  const b = h("button", { type: "button", className: "cbtn" }, "→ " + pid); b.style.borderColor = hue(r.c); b.style.color = hue(r.c);
-  hoverable(b, `Carried on in ${pid} ${r.a} (cluster ${r.c})`); b.onclick = ev => { ev.stopPropagation(); hideTip(); go("c" + r.c, pid); };
-  return b;
-}
-function trace(field, key) {
-  const top = key.split(":")[0];
-  const keys = new Set([key, top]);
-  // the move it answers and the moves that answer it
-  field.querySelectorAll(".move").forEach(m => { if (m.dataset.key === top) keys.add(m.dataset.to.split(":")[0]); if ((m.dataset.to || "") === key || (m.dataset.to || "").split(":")[0] === top && !key.includes(":")) keys.add(m.dataset.key); if (m.dataset.to === key) keys.add(m.dataset.key); });
-  field.classList.add("hov");
-  field.querySelectorAll(".move").forEach(m => m.classList.toggle("hl", keys.has(m.dataset.key)));
-  field.querySelectorAll(".arrow").forEach(a => a.classList.toggle("hl", keys.has(a.dataset.from) && (keys.has(a.dataset.to.split(":")[0]) || a.dataset.to === "claim")));
-}
-function layoutMoves(field) {
-  const GAP = 12, cursor = { A: 0, M: 0, D: 0 }, count = { A: 0, M: 0, D: 0 }, top = {};
-  const cards = [...field.querySelectorAll(".move")];
-  cards.forEach(c => c.style.marginTop = "0px");
-  cards.forEach(c => {
-    const side = c.classList.contains("A") ? "A" : c.classList.contains("D") ? "D" : "M";
-    const tk = (c.dataset.to || "").split(":")[0];
-    let want = cursor[side] + (count[side] ? GAP : 0);
-    if (tk !== "claim" && top[tk] && top[tk].side !== side) {
-      let t = top[tk].y;
-      if (c.dataset.to.includes(":")) { const sub = field.querySelector(`[data-key="${CSS.escape(c.dataset.to)}"]`), host = field.querySelector(`.move[data-key="${CSS.escape(tk)}"]`);
-        if (sub && host) t += sub.getBoundingClientRect().top - host.getBoundingClientRect().top - 8; }
-      want = Math.max(want, t);
-    }
-    c.style.marginTop = (want - cursor[side]) + "px";
-    top[c.dataset.key] = { y: want, side };
-    cursor[side] = want + c.offsetHeight; count[side]++;
-  });
-}
-function drawAllArrows() { document.querySelectorAll(".field").forEach(f => { layoutMoves(f); drawArrows(f); }); }
-function drawArrows(field) {
-  const svg = field.querySelector(".arrows"); svg.innerHTML = "";
-  const fb = field.getBoundingClientRect();
-  svg.setAttribute("width", fb.width); svg.setAttribute("height", fb.height); svg.setAttribute("viewBox", `0 0 ${fb.width} ${fb.height}`);
-  const defs = el("defs", {}, svg);
-  ["A", "D", "M"].forEach(s => { const m = el("marker", { id: "ah-" + s + field.dataset.n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
-    el("path", { d: "M0,0 L10,5 L0,10 z", fill: SIDEC[s] }, m); });
-  const rect = n => { const b = n.getBoundingClientRect(); return { l: b.left - fb.left, r: b.right - fb.left, t: b.top - fb.top, b: b.bottom - fb.top, cx: (b.left + b.right) / 2 - fb.left }; };
-  const claim = rect(field.querySelector(".claim"));
-  field.querySelectorAll(".move").forEach(m => {
-    const side = m.classList.contains("A") ? "A" : m.classList.contains("D") ? "D" : "M";
-    const s = rect(m), to = m.dataset.to; let d;
-    const sy = s.t + 18;
-    if (to === "claim") {
-      const ex = claim.cx + (side === "A" ? -90 : side === "D" ? 90 : 0), ey = claim.b;
-      if (side === "M") d = `M${s.cx},${s.t} C${s.cx},${s.t - 30} ${ex},${ey + 40} ${ex},${ey + 2}`;
-      else { // run up the gutter beside the column, so the line never crosses another card
-        const sx = side === "A" ? s.r : s.l, xg = side === "A" ? s.r + 30 : s.l - 30;
-        const gx = Math.max(claim.l + 16, Math.min(claim.r - 16, xg));
-        d = `M${sx},${sy} C${xg},${sy} ${xg},${sy} ${xg},${sy - 14} L${xg},${ey + 24} C${xg},${ey + 10} ${gx},${ey + 12} ${gx},${ey + 2}`; }
-    } else {
-      const tn = field.querySelector(`[data-key="${CSS.escape(to)}"]`); if (!tn) return;
-      const t = rect(tn), ty = t.t + 18;
-      const sameCol = Math.abs(s.cx - t.cx) < 30;
-      if (sameCol) { const outer = side === "A" ? s.l : s.r, dir = side === "A" ? -1 : 1, tx = side === "A" ? t.l : t.r;
-        const bulge = 28; d = `M${outer},${sy} C${outer + dir * bulge},${sy} ${tx + dir * bulge},${ty} ${tx + dir * 2},${ty}`; }
-      else if (t.cx < s.cx) { const sx = s.l, tx = t.r, mx = (sx + tx) / 2; d = `M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx + 2},${ty}`; }
-      else { const sx = s.r, tx = t.l, mx = (sx + tx) / 2; d = `M${sx},${sy} C${mx},${sy} ${mx},${ty} ${tx - 2},${ty}`; }
-    }
-    const p = el("path", { d, fill: "none", stroke: SIDEC[side], "stroke-width": 1.8, class: "arrow", "marker-end": `url(#ah-${side}${field.dataset.n})`, "data-from": m.dataset.key, "data-to": to }, svg);
-  });
-}
-let fieldN = 0;
-new MutationObserver(() => document.querySelectorAll(".field:not([data-n])").forEach(f => f.dataset.n = ++fieldN)).observe(document.body, { childList: true, subtree: true });
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAllArrows, 80); });
-document.fonts && document.fonts.ready.then(() => drawAllArrows());
-
 /* ---------------- older cluster map, kept for clusters not yet redrawn ---------------- */
 /*OLDMAP*/
 
 /* ---------------- detail panel ---------------- */
-function inExchange(id) {
-  const r = R[id], exs = D.ex[r.c]; if (!exs) return null;
-  for (let i = 0; i < exs.length; i++) for (const m of exs[i].moves) { if (m.id === id) return [i, m]; for (const g of m.groups || []) for (const it of g.items) if (it.id === id) return [i, m]; }
-  return null;
-}
 function renderPanel() {
   const P = document.getElementById("panel");
   if (state.sel) {
     const r = R[state.sel], f = D.fam.find(x => x.key === r.f);
     const rels = D.rel.filter(e => e.a === r.id || e.b === r.id);
-    const ex = inExchange(r.id);
+    const ap = appearances(r.id);
     P.innerHTML = `<div class="eyebrow"><span class="id" style="color:${hue(r.c)}">${r.id}</span><span class="stance" style="background:${ST[r.s]}">${r.s}</span><span>Cluster ${r.c} · ${esc(r.g)}</span></div>
       <h3>${esc(r.a)}</h3><p>${esc(r.sum)}</p>${r.chk === 0 ? `<p class="src" style="font-style:italic">This summary is a paraphrase not yet checked against the source. Read the source before relying on it.</p>` : ""}
       <p class="src"><b>Target:</b> ${esc(r.t)}. <b>Scope:</b> ${esc(r.sc)}.</p>
       <p class="src"><b>Original source:</b> ${esc(r.orig)}${r.link ? `<br><a href="${esc(r.link)}" target="_blank" rel="noopener">Primary link</a>` : ""}</p>
       ${f ? `<p class="src"><b>Family:</b> ${f.key} ${esc(f.name)}</p>` : ""}
-      ${ex ? `<p class="src"><b>In exchange ${ex[0] + 1}:</b> ${esc(D.ex[r.c][ex[0]].title)} (move type: ${esc(ex[1].type)})</p>` : ""}
+      ${ap.length ? `<h4>Appears in (${ap.length})</h4><ul>${ap.map(x => `<li><button type="button" data-t="${x.t.id}" data-m="${x.m.id}"><span class="rl">${x.as === "move" ? esc(x.m.type) : "source for " + esc(mvName(x.m))}</span> <span class="nm">${esc(x.t.title)}</span></button></li>`).join("")}</ul>` : ""}
       ${rels.length ? `<h4>Links (${rels.length})</h4><ul>${rels.map(e => { const o = e.a === r.id ? e.b : e.a, out = e.a === r.id;
         return `<li><button type="button" data-go="${o}"><span class="rl">${out ? esc(e.r) : "← " + esc(e.r)}</span> <span class="id" style="color:${hue(R[o].c)}">${o}</span> <span class="nm">${esc(R[o].a)}</span></button></li>`; }).join("")}</ul>` : ""}
       ${state.view !== "c" + r.c ? `<button class="open" type="button" data-open="${r.c}">Open cluster ${r.c}</button>` : ""}`;
@@ -808,59 +818,65 @@ function renderPanel() {
       <p class="hint" style="margin-top:12px">Each question’s answers are laid out as lanes, with the arguments that give them. The italic notes between questions say how one answer leads to the next. Q2 is a ladder of proposed conditions, from thinner to thicker. The Guide explains how the rungs connect.</p>
       <p class="hint">Use “Highlight across the questions”, below the map, to see where one cluster, one kind of move, or the AI models’ picks turn up.</p>`;
   } else if (state.view === "guide") {
-    P.innerHTML = `<div class="eyebrow">Guide</div><h3>Reading the Atlas</h3><p class="hint">Start with the overview to see the questions in order, then open a cluster to see its exchanges. Every argument links to its source.</p>`;
+    P.innerHTML = `<div class="eyebrow">Guide</div><h3>Reading the Atlas</h3><p class="hint">Start with the overview to see the questions in order, then open a cluster to read its threads. Every argument links to its source.</p>`;
   } else if (state.view === "claude") {
     P.innerHTML = `<div class="eyebrow" style="color:var(--aion)">AI on AI</div><h3>How AI models weigh the arguments</h3>
       <p class="hint">Each model’s own view, and a comparison. Click any argument for its summary and sources. Ringed chips are a model’s strongest picks; faded, dashed chips its least convincing.</p>`;
   } else {
     const c = D.clusters.find(x => x.k === state.view.slice(1));
     P.innerHTML = `<div class="eyebrow" style="color:${hue(c.k)}">Cluster ${c.k}</div><h3>${esc(c.name.replace(/^\d+\.\s*/, ""))}</h3>
-      <p class="hint">${D.ex[c.k] ? "Click a move for the argument’s summary, source and links. The tags under “Where the argument goes next” open other clusters." : "This cluster is still drawn the older way: columns by stance, bands by group, lines for links inside the cluster."}</p>`;
+      <p class="hint">${(D.tc[c.k] || []).length ? "Each thread starts from a contested claim; every move sits under the move it answers. “Explain this move” shows what it answers and the sources at that step. Arrows (→) and “Where the argument goes next” lead to other threads and clusters." : "This cluster is still drawn the older way: columns by stance, bands by group, lines for links inside the cluster."}</p>`;
   }
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const id = b.dataset.go; if (state.view !== "overview" && R[id].c !== state.view.slice(1)) go("c" + R[id].c, id); else select(id); });
   P.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("c" + b.dataset.open, state.sel));
   P.querySelectorAll("[data-aion]").forEach(b => b.onclick = () => go("claude"));
+  P.querySelectorAll("[data-t]").forEach(b => b.onclick = () => goMove(b.dataset.t, b.dataset.m));
 }
-function select(id) { state.sel = state.sel === id ? null : id; refresh(); setHash(false); }
+function select(id) { state.sel = state.sel === id ? null : id; state.mv = null; refresh(); setHash(false); }
 
 /* ---------------- views and routing ---------------- */
 function nav() {
   const N = document.getElementById("views"); N.innerHTML = "";
   const mk = (key, label, color, later) => { const b = h("button", { type: "button", className: later ? "later" : "" }, `<i class="sw" style="background:${color}"></i>${label}`);
-    b.setAttribute("aria-current", state.view === key); b.onclick = () => go(key); if (later) hoverable(b, "Not yet redrawn as exchanges"); N.appendChild(b); };
+    b.setAttribute("aria-current", state.view === key); b.onclick = () => go(key); if (later) hoverable(b, "Not yet drawn as threads"); N.appendChild(b); };
   mk("overview", "Overview", "var(--accent)");
-  D.clusters.forEach(c => mk("c" + c.k, `${c.k} ${esc(short(c))}`, hue(c.k), !D.ex[c.k]));
+  D.clusters.forEach(c => mk("c" + c.k, `${c.k} ${esc(short(c))}`, hue(c.k), !(D.tc[c.k] || []).length));
   mk("claude", "AI on AI", "var(--aion)");
   mk("guide", "Guide", "var(--muted)");
 }
-const hashFor = (view, sel) => "#" + view + (sel ? "-r" + sel.replace(".", "-") : "");
-function setHash(push) { const hsh = hashFor(state.view, state.sel); if (location.hash === hsh) return; try { history[push ? "pushState" : "replaceState"](null, "", hsh); } catch (e) {} }
+const hashFor = (view, sel, mv) => "#" + view + (mv ? "-mv-" + mv[0] + "--" + mv[1] : sel ? "-r" + sel.replace(".", "-") : "");
+function setHash(push) { const hsh = hashFor(state.view, state.sel, state.mv); if (location.hash === hsh) return; try { history[push ? "pushState" : "replaceState"](null, "", hsh); } catch (e) {} }
 function go(view, sel = null) {
   const push = view !== state.view;
   render(view, sel); setHash(push);
 }
 function render(view, sel = null) {
   hideTip();
-  const prev = state.view; state.view = view; state.sel = sel;
+  const prev = state.view; state.view = view; state.sel = sel; state.mv = null;
   if (view !== "overview") { state.fam = null; state.cla = null; } else if (prev !== "overview" && !state.clu) { state.fam = null; }
   if (view !== "overview" && prev === "overview") state.clu = null;
   nav(); const main = document.getElementById("main");
   if (view === "overview") drawOverview(main);
   else if (view === "claude") drawAion(main);
   else if (view === "guide") drawGuide(main);
-  else if (D.ex[view.slice(1)]) drawExchanges(main, view.slice(1));
+  else if ((D.tc[view.slice(1)] || []).length) drawThreads(main, view.slice(1));
   else { main.innerHTML = ""; const plate = h("div", { className: "plate" }); main.appendChild(plate); drawCluster(plate, view.slice(1)); }
   refresh();
-  if (sel) { const n = main.querySelector(`.move[data-id="${sel}"], .sub[data-id="${sel}"]`) || (CM.nodeEls && CM.nodeEls[sel] && CM.nodeEls[sel].g); n && n.scrollIntoView && n.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  if (sel) { const n = main.querySelector(`li.tm[data-row="${sel}"]`) || (CM.nodeEls && CM.nodeEls[sel] && CM.nodeEls[sel].g); if (n && n.matches && n.matches("li.tm")) revealMove(n); n && n.scrollIntoView && n.scrollIntoView({ block: "center", behavior: "smooth" }); }
   window.scrollTo && !sel && window.scrollTo({ top: 0 });
 }
 const fromHash = () => {
-  const m = (location.hash || "").slice(1).match(/^(overview|claude|guide|c1[01]|c[1-9])(?:-r(\d{1,2})-(\d{2}))?$/);
-  if (!m) return ["overview", null];
+  const h0 = (location.hash || "").slice(1);
+  const mv = h0.match(/^(c1[01]|c[1-9])-mv-([a-z0-9]+(?:-[a-z0-9]+)*)--([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+  if (mv && TH[mv[2]]) return [mv[1], null, [mv[2], mv[3]]];
+  const m = h0.match(/^(overview|claude|guide|c1[01]|c[1-9])(?:-r(\d{1,2})-(\d{2}))?$/);
+  if (!m) return ["overview", null, null];
   const sel = m[2] ? m[2] + "." + m[3] : null;
-  return [m[1], sel && R[sel] ? sel : null];
+  return [m[1], sel && R[sel] ? sel : null, null];
 };
-const fromLocation = () => { const [v, sel] = fromHash(); if (v !== state.view) render(v, sel); else if (sel !== state.sel) { state.sel = sel; refresh(); } };
+const fromLocation = () => { const [v, sel, mv] = fromHash();
+  if (mv) { if (!state.mv || state.mv.join() !== mv.join()) goMove(mv[0], mv[1]); return; }
+  if (v !== state.view) render(v, sel); else if (sel !== state.sel) { state.sel = sel; refresh(); } };
 addEventListener("hashchange", fromLocation);
 addEventListener("popstate", fromLocation);
 
@@ -901,7 +917,8 @@ fetch("data.json").then(r => r.json()).then(data => {
   D = data; D.rows.forEach(r => { R[r.id] = r; (byC[r.c] = byC[r.c] || []).push(r); });
   Object.values(byC).forEach(a => a.sort((x, y) => x.o - y.o));
   const na = document.getElementById("nargs"); if (na) na.textContent = D.rows.length;
-  const [v0, s0] = fromHash(); render(v0, s0);
+  D.threads.forEach(t => { TH[t.id] = t; const k = KIDS[t.id] = {}; t.moves.forEach(m => (k[m.ans] = k[m.ans] || []).push(m)); });
+  const [v0, s0, m0] = fromHash(); if (m0) goMove(m0[0], m0[1]); else render(v0, s0);
 }).catch(err => { console.error(err); document.getElementById("main").innerHTML = `<div class="plate"><div class="plate-head"><h2>The map data didn’t load</h2><span class="sub">Reload the page. If it still fails, the data file (data.json) is missing.</span></div></div>`; });
 </script>
 <script>

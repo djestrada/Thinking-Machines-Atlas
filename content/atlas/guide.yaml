@@ -1,7 +1,7 @@
 # The Guide page: intro, senses of "mind", marks used in the Atlas, glossary terms, notes on dates and scope,
 # the section "Reading the Q2 ladder" (ladder: intro, steps, jumps, close), and the note on the AI on AI page.
 # Pairs are written as [term, explanation].
-intro: 'How to read the Atlas: what its marks mean and the terms it uses. The questions, placements, exchanges and families are interpretations, and the summaries are paraphrases, not quotations.'
+intro: 'How to read the Atlas: what its marks mean and the terms it uses. The questions, placements, threads and families are interpretations, and the summaries are paraphrases, not quotations.'
 senses:
 - - Intelligence
   - solving problems and reaching goals across many situations
@@ -33,10 +33,10 @@ marks:
   - Every summary has been checked against an abstract, an encyclopedia entry or an open copy of the source. That is not a specialist’s review, so read the source before relying on a summary.
 - - Deflationary
   - 'Grey is a second-order stance, not a shared doctrine: it covers views that dissolve the question, views that make it a matter of degree, and views that reject the property-first framing.'
-- - Exchanges
-  - Each cluster view shows exchanges. A contested claim sits at the top. Moves that affirm it are on the left, moves that reframe it in the middle, moves that deny it on the right. Numbers give the order, and arrows show what each move answers; hover over a move to trace its arrows.
-- - Hand-offs
-  - Coloured tags under “Where the argument goes next” lead to arguments in other clusters, in that cluster’s colour.
+- - Threads
+  - 'Each cluster view shows threads. A contested claim sits at the top, and every move is indented under the move it answers, like replies in a discussion. The coloured edge and label give the move’s side: affirming the claim (green), denying it (red) or reframing the question (grey). Its role is relative to what it answers: a reply, or a development of the same side. Click a move’s headline to fold it; “Explain this move” shows what it answers, the argument behind it and the sources at that step.'
+- - Links between threads
+  - 'The same argument can appear in several threads; “Also appears in” lists them. Arrows (→) on a move and the tags under “Where the argument goes next” lead to where a line of argument is taken up, often in another cluster, in that cluster’s colour.'
 - - Families
   - Families group arguments that make the same kind of move in different clusters. Highlight one below the overview.
 - - AI on AI
