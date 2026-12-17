@@ -71,6 +71,15 @@ li.n>.card::before{content:"";position:absolute;left:-7px;top:13px;width:12px;he
 .pass{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .pass li{font-size:15px}
 .pass b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--muted);margin-right:6px}
+.hd{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;cursor:pointer;border-radius:4px}
+.hd:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hd .head{flex:1}
+.chev{flex:none;width:0;height:0;margin-top:7px;border:5px solid transparent;border-top:6px solid var(--muted);transition:transform .15s}
+.hd[aria-expanded=false] .chev{transform:rotate(-90deg) translate(2px,2px)}
+.cnt{font-family:var(--narrow);font-weight:500;font-size:13px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.hd[aria-expanded=true] .cnt{display:none}
+.det p b{font-family:var(--narrow);font-weight:600;color:var(--ink);margin-right:4px}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
 .hidden{display:none}
 .note{font-family:var(--narrow);font-size:13.5px;color:var(--muted);margin-top:22px}
 @media(max-width:600px){.who{font-size:15.5px}.plate{padding:16px 12px 20px}.bar label{flex:1 1 100%}.bar .tools{margin-left:0}.btn{min-height:36px;padding:4px 10px;font-size:13.5px}.intro{font-size:15px}}
@@ -79,14 +88,15 @@ li.n>.card::before{content:"";position:absolute;left:-7px;top:13px;width:12px;he
 <body>
 <div class="wrap">
   <h1>Reading an exchange as a thread</h1>
-  <p class="intro">A prototype for the cluster pages. Each move sits under the move it answers, so you can read down one branch of the debate, or fold branches away. The colour on each move shows which side of the contested claim it takes.</p>
+  <p class="intro">A prototype for the cluster pages. Each move sits under the move it answers, so you can read down one branch of the debate. Click a move’s headline to fold or open it with its replies, and “Explain this move” to see what it answers and the argument behind it. The colour shows which side of the contested claim a move takes.</p>
   <div class="bar">
     <label for="cl">Cluster<select id="cl"></select></label>
     <label for="ex">Exchange<select id="ex"></select></label>
     <div class="tools">
-      <button type="button" class="btn" id="open">Open every branch</button>
+      <button type="button" class="btn" id="open">Open everything</button>
       <button type="button" class="btn" id="fold">Top level only</button>
-      <button type="button" class="btn" id="sums" aria-pressed="false">Show all summaries</button>
+      <button type="button" class="btn" id="fold0">Headlines only</button>
+      <button type="button" class="btn" id="sums" aria-pressed="false">Show all explanations</button>
     </div>
   </div>
   <div class="legend" aria-label="Key">
@@ -120,28 +130,36 @@ function nodeHTML(m, kids, parent, depth) {
   const r = m.id && R[m.id];
   const n = kids[m.key] || [];
   const id = "n-" + m.key.replace(/[^a-z0-9_-]/gi, "_");
-  let det = "";
-  if (r) det = `<div class="det" id="${id}-d" ${allSums ? "" : "hidden"}><p>${esc(r.sum)}</p><p class="src">${linkify(r.orig)}</p>${r.link && !r.orig.includes(r.link) ? `<p class="src">${linkify(r.link)}</p>` : ""}</div>`;
+  const open = depth < 3;
+  // the explanation: what it answers, and the argument behind it
+  const ans = parent ? `<p><b>It answers</b> ${esc(nameOf(parent))}${parent.gist ? `: “${esc(parent.gist)}”` : ""}</p>` : `<p><b>It answers</b> the contested claim directly.</p>`;
+  const refId = !r && (m.label || "").match(/in (\d+\.\d+)\)?$/);
+  const ref = refId && R[refId[1]];
+  let arg = "";
+  if (r) arg = `<p><b>The argument</b> ${esc(r.sum)}</p><p class="src">${linkify(r.orig)}</p>${r.link && !r.orig.includes(r.link) ? `<p class="src">${linkify(r.link)}</p>` : ""}`;
+  else if (ref) arg = `<p><b>Where it comes from</b> ${esc(m.label)}. This move is discussed with ${esc(ref.id)} ${esc(ref.sh)}, whose source is: </p><p class="src">${linkify(ref.orig)}</p>`;
+  const det = `<div class="det" id="${id}-d" ${allSums ? "" : "hidden"}>${ans}${arg}</div>`;
   let groups = "";
   if (m.groups) groups = m.groups.map(g => `<p class="grp">${esc(g.label)}</p><ul class="th">${g.items.map(it => {
       const pseudo = { key: "obj:" + it.id, side: (R[it.id] && R[it.id].s === "For") ? "A" : "D", type: g.label, id: it.id, answer: it.reply, item: true };
       return nodeHTML(pseudo, kids, m, depth + 1);
     }).join("")}</ul>`).join("");
-  const open = depth < 2;
+  const nrep = n.length + (m.groups ? m.groups.reduce((a, g) => a + g.items.length, 0) : 0);
   return `<li class="n ${m.side}" data-depth="${depth}">
     <div class="card">
-      <div class="head"><span class="role">${esc(roleOf(m, parent))}</span><span class="type">${esc(m.type || "")}</span>
-        <span class="who">${r ? `<span class="id">${esc(m.id)}</span>` : ""}${esc(nameOf(m))}</span></div>
-      ${m.gist ? `<p class="gist">${esc(m.gist)}</p>` : ""}
-      ${m.answer ? `<p class="gist"><span class="type">Answer:</span> ${esc(m.answer.charAt(0).toUpperCase() + m.answer.slice(1))}</p>` : ""}
-      <div class="foot">
-        ${r ? `<button type="button" class="more" aria-expanded="${allSums}" aria-controls="${id}-d">${allSums ? "Hide" : "Summary and source"}</button>` : ""}
-        ${n.length ? `<button type="button" class="tg" aria-expanded="${open}" aria-controls="${id}-k">${n.length} ${n.length === 1 ? "reply" : "replies"}</button>` : ""}
+      <button type="button" class="hd" aria-expanded="${open}" aria-controls="${id}-b">
+        <span class="chev" aria-hidden="true"></span>
+        <span class="head"><span class="role">${esc(roleOf(m, parent))}</span><span class="type">${esc(m.type || "")}</span>
+        <span class="who">${r ? `<span class="id">${esc(m.id)}</span>` : ""}${esc(nameOf(m))}${nrep ? `<span class="cnt">${nrep} ${nrep === 1 ? "reply" : "replies"}</span>` : ""}</span></span>
+      </button>
+      <div class="body" id="${id}-b" ${open ? "" : "hidden"}>
+        ${m.gist ? `<p class="gist">${esc(m.gist)}</p>` : ""}
+        ${m.answer ? `<p class="gist"><span class="type">Answer:</span> ${esc(m.answer.charAt(0).toUpperCase() + m.answer.slice(1))}</p>` : ""}
+        <div class="foot"><button type="button" class="more" aria-expanded="${allSums}" aria-controls="${id}-d">${allSums ? "Hide the explanation" : "Explain this move"}</button></div>
+        ${det}
       </div>
-      ${det}
     </div>
-    ${groups}
-    ${n.length ? `<ul class="th" id="${id}-k" ${open ? "" : "hidden"}>${n.map(c => nodeHTML(c, kids, m, depth + 1)).join("")}</ul>` : ""}
+    <div class="kids" id="${id}-k" ${open ? "" : "hidden"}>${groups}${n.length ? `<ul class="th">${n.map(c => nodeHTML(c, kids, m, depth + 1)).join("")}</ul>` : ""}</div>
   </li>`;
 }
 
@@ -162,10 +180,13 @@ function fillEx() { const exs = D.ex[$("cl").value] || []; $("ex").innerHTML = e
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.classList.contains("tg")) { const u = $(b.getAttribute("aria-controls")); const o = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", o); u.hidden = !o; }
-  if (b.classList.contains("more")) { const d = $(b.getAttribute("aria-controls")); const o = d.hidden; d.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "Hide" : "Summary and source"; }
-  if (b.id === "open" || b.id === "fold") { const o = b.id === "open"; document.querySelectorAll(".tg").forEach(t => { t.setAttribute("aria-expanded", o); $(t.getAttribute("aria-controls")).hidden = !o; }); }
-  if (b.id === "sums") { allSums = !allSums; b.setAttribute("aria-pressed", allSums); b.textContent = allSums ? "Hide all summaries" : "Show all summaries"; render(); }
+  const setOpen = (hd, o) => { hd.setAttribute("aria-expanded", o); const li = hd.closest("li.n"); $(hd.getAttribute("aria-controls")).hidden = !o; const k = li.querySelector(":scope > .kids"); if (k) k.hidden = !o; };
+  if (b.classList.contains("hd")) setOpen(b, b.getAttribute("aria-expanded") !== "true");
+  if (b.classList.contains("more")) { const d = $(b.getAttribute("aria-controls")); const o = d.hidden; d.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "Hide the explanation" : "Explain this move"; }
+  if (b.id === "open") document.querySelectorAll(".hd").forEach(h => setOpen(h, true));
+  if (b.id === "fold") document.querySelectorAll(".hd").forEach(h => setOpen(h, h.closest("li.n").dataset.depth === "0" ? true : false));
+  if (b.id === "fold0") document.querySelectorAll(".hd").forEach(h => setOpen(h, false));
+  if (b.id === "sums") { allSums = !allSums; b.setAttribute("aria-pressed", allSums); b.textContent = allSums ? "Hide all explanations" : "Show all explanations"; render(); }
 });
 $("cl").addEventListener("change", () => { fillEx(); render(); });
 $("ex").addEventListener("change", render);
