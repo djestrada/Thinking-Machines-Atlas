@@ -58,7 +58,7 @@
     side: A
     type: Precaution
     id: '9.07'
-    gist: There is a non-negligible chance of conscious AI soon, so developers should assess and prepare for AI welfare now.
+    gist: There is a realistic possibility of conscious or robustly agentic AI soon, so developers should assess and prepare for AI welfare now.
     to: claim
   - key: p2
     side: A
