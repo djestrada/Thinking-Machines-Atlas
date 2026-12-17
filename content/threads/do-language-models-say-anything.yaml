@@ -1,0 +1,29 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: do-language-models-say-anything
+title: Do language models say anything?
+clusters:
+- '7'
+order: 4
+claim: 'A language model’s outputs can be assertions: claims about the world that are true or false.'
+moves:
+- id: ai-outputs-can-have-content
+  answers: claim
+  side: for
+  type: Externalist argument
+  row: '7.16'
+  gist: Content depends on a speaker’s place in a linguistic community and causal history, not on inner understanding, so AI outputs can be held to the standards of assertion.
+- id: language-models-as-bullshitters
+  answers: claim
+  side: against
+  type: Diagnosis
+  row: '7.15'
+  gist: Chatbots produce text with no concern for truth; their falsehoods are bullshit in Frankfurt’s sense, not lies or hallucinations.
+stands: If outputs can be assertions, errors are false claims and questions of reliability become questions of testimony. If they are bullshit, outputs are text to be checked, not claims to be believed. Both views agree that outputs should not be trusted without verification.
+next:
+- row: '7.03'
+  why: stochastic parrots
+- row: '2.12'
+  why: naturalized semantics
+- row: '10.02'
+  why: the critique of anthropomorphism

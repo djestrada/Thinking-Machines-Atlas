@@ -1,0 +1,29 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: possible-but-feasible
+title: Possible, but feasible?
+clusters:
+- '3'
+order: 2
+claim: Computation can, in practice, reach human-level cognition.
+moves:
+- id: frame-problem
+  answers: claim
+  side: against
+  type: Problem
+  row: '3.05'
+  gist: After each action a system must settle what has changed and what is relevant, and no rule set seems to discharge that burden.
+- id: intractability-of-learning
+  answers: claim
+  side: against
+  type: Complexity result
+  row: '3.04'
+  gist: Under their formalization, learning human-level capacities from data is intractable in general, so scaling alone cannot be expected to get there.
+stands: 'Both arguments grant that machine thought is possible and dispute whether it is achievable. Replies come from other clusters: situated robotics for the frame problem; for intractability, doubts that worst-case results apply to the data and tasks actually faced.'
+next:
+- row: '4.06'
+  why: situated robotics as an answer to the frame problem
+- row: '4.02'
+  why: Dreyfus on relevance
+- row: '7.06'
+  why: the scaling bet that intractability targets

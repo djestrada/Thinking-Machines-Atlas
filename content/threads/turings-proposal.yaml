@@ -1,0 +1,178 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: turings-proposal
+title: Turing’s proposal and his nine objections
+clusters:
+- '1'
+order: 1
+claim: If a machine can play the imitation game as well as a person, we should say that it thinks.
+moves:
+- id: turing-test
+  answers: claim
+  side: for
+  type: Proposal
+  row: '1.01'
+  gist: 'Replace “Can machines think?” with a question we can test: can it pass for a person in conversation?'
+- id: nine-objections
+  answers: claim
+  side: against
+  type: Objections
+  label: Turing’s nine objections, sorted by how he answers them
+- id: theological-objection
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.02'
+  gist: Thinking is a function of man’s immortal soul, which God has given to humans and not to animals or machines, so no machine can think.
+- id: theological-objection-answer
+  answers: theological-objection
+  side: for
+  type: Set aside
+  label: Turing’s answer
+  gist: Limits God’s omnipotence; theology has misjudged science before.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: heads-in-the-sand-objection
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.03'
+  gist: The consequences of machines thinking would be too dreadful, so let us hope and believe that they cannot.
+- id: heads-in-the-sand-objection-answer
+  answers: heads-in-the-sand-objection
+  side: for
+  type: Set aside
+  label: Turing’s answer
+  gist: A consolation, not an argument.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: various-disabilities
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.07'
+  gist: The claim takes the form “a machine can never do X”, with X ranging from being kind or having a sense of humor to falling in love, learning from experience, or doing something genuinely new.
+- id: various-disabilities-answer
+  answers: various-disabilities
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: Unsupported inductions from the machines we know; often the consciousness objection in disguise.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: lovelace-objection
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.08'
+  gist: Lovelace observed that the Analytical Engine can do only what we know how to order it to perform.
+- id: lovelace-objection-answer
+  answers: lovelace-objection
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: Machines surprise us; learning machines go beyond their orders.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: continuity-in-the-nervous-system
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.09'
+  gist: The nervous system is continuous while a digital computer is a discrete-state machine, so a digital computer cannot imitate it.
+- id: continuity-in-the-nervous-system-answer
+  answers: continuity-in-the-nervous-system
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: A discrete machine can imitate a continuous one closely enough.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: extrasensory-perception
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.11'
+  gist: If the interrogator or the human foil had telepathic powers, the imitation game would be compromised.
+- id: extrasensory-perception-answer
+  answers: extrasensory-perception
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: 'Taken seriously: use a telepathy-proof room.'
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: mathematical-objection
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.04'
+  gist: Results in mathematical logic (Gödel, Church, Turing) show that any discrete-state machine has questions it cannot answer correctly, so machines are limited in ways minds are said not to be.
+  next:
+  - row: '3.01'
+- id: mathematical-objection-answer
+  answers: mathematical-objection
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: Humans have limits too.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: argument-from-consciousness
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.05'
+  gist: A machine’s output, such as a sonnet or a concerto, would not count as thinking unless the machine produced it because of thoughts and emotions it felt, and knew that it had done so, rather than through a chance fall of symbols.
+  next:
+  - row: '6.04'
+- id: argument-from-consciousness-answer
+  answers: argument-from-consciousness
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: We grant other people minds on the same evidence (see 1.06).
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: informality-of-behavior
+  answers: nine-objections
+  side: against
+  type: Objection
+  row: '1.10'
+  gist: No set of rules could cover every circumstance of human life, so humans are not machines, since machines follow rules.
+  next:
+  - row: '3.05'
+  - row: '4.02'
+- id: informality-of-behavior-answer
+  answers: informality-of-behavior
+  side: for
+  type: Answered
+  label: Turing’s answer
+  gist: Rules of conduct are not laws of behavior.
+  sources:
+  - row: '1.01'
+    role: Turing (1950), §6, answers each objection in turn
+- id: other-minds-polite-convention
+  answers: argument-from-consciousness
+  side: for
+  type: Reply
+  row: '1.06'
+  gist: We have no deeper access to other people. Consistency requires the same courtesy for a machine that behaves as they do.
+stands: Turing’s replies dispose of several objections, but three were passed on rather than settled. The consciousness objection became the hard problem, the mathematical objection the Gödelian arguments, and the informality objection the frame problem and Dreyfus’s critique.
+next:
+- row: '6.04'
+  why: Jefferson’s objection, developed
+- row: '3.01'
+  why: the mathematical objection, developed
+- row: '3.05'
+  why: informality becomes the frame problem
+- row: '4.02'
+  why: and Dreyfus’s critique

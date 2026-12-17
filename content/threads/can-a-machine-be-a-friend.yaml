@@ -1,0 +1,29 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: can-a-machine-be-a-friend
+title: Can a machine be a friend?
+clusters:
+- '9'
+order: 3
+claim: A relationship with a machine can be a genuine friendship.
+moves:
+- id: case-for-robot-friendship
+  answers: claim
+  side: for
+  type: Argument from performance
+  row: '9.10'
+  gist: The conditions of Aristotelian friendship are either met well enough on the evidence of behavior, or set so high that many human friendships fail them too.
+- id: companion-machines-and-deception
+  answers: claim
+  side: against
+  type: Deception objection
+  row: '9.11'
+  gist: The comfort companion machines give depends on people being deceived, or deceiving themselves, about what the machine is, and it can displace human contact.
+stands: 'The question has moved from care robots to AI companion apps used by millions. It turns on the same disputes as moral status: whether behavior is enough evidence, and whether a one-sided relationship can still be good for the person in it.'
+next:
+- row: '9.04'
+  why: ethical behaviourism
+- row: '10.02'
+  why: anthropomorphism
+- row: '1.15'
+  why: the ELIZA effect

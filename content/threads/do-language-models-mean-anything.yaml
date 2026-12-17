@@ -1,0 +1,47 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: do-language-models-mean-anything
+title: Do language models mean anything?
+clusters:
+- '7'
+order: 1
+claim: A model trained only on text can acquire meaning.
+moves:
+- id: octopus-test
+  answers: claim
+  side: against
+  type: Thought experiment
+  row: '7.02'
+  gist: An octopus tapping a cable learns the form of the messages, not their link to intentions and the world, and fails where that link matters.
+- id: stochastic-parrots
+  answers: claim
+  side: against
+  type: Diagnosis
+  row: '7.03'
+  gist: Models stitch forms together by probability without reference to meaning; fluency invites us to project understanding.
+- id: distributional-semantics
+  answers: octopus-test
+  side: for
+  type: Reply
+  row: '7.01'
+  gist: Much of meaning is recoverable from patterns of use (Harris’s distributional hypothesis, defended for LLMs by Piantadosi and Hill), so text can supply substantial semantic competence.
+- id: world-models-in-llms
+  answers: stochastic-parrots
+  side: for
+  type: Evidence
+  row: '7.12'
+  gist: Probes and interventions find internal models of the structure behind the text, such as a game’s board state.
+- id: mechanistic-interpretability
+  answers: world-models-in-llms
+  side: reframe
+  type: Method
+  row: '7.13'
+  gist: Settle it by reverse-engineering the model’s circuits rather than by watching its behavior.
+stands: Many researchers read interpretability results as telling against the strongest form of the parrot claim. Whether internal structure amounts to meaning is still disputed, and training on images and actions blurs the text-only premise.
+next:
+- row: '2.13'
+  why: the symbol grounding problem
+- row: '2.01'
+  why: the Chinese Room
+- row: '10.02'
+  why: the critique of anthropomorphism

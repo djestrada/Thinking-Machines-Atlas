@@ -1,0 +1,47 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: does-organization-suffice
+title: Does organization suffice?
+clusters:
+- '5'
+order: 1
+claim: The right functional organization is enough for a mind, whatever it is made of.
+moves:
+- id: multiple-realizability
+  answers: claim
+  side: for
+  type: Proposal
+  row: '5.01'
+  gist: Mental states are defined by functional role, and the same organization can be realized in many substrates.
+- id: absent-and-inverted-qualia
+  answers: multiple-realizability
+  side: against
+  type: Counterexample
+  row: '5.02'
+  gist: A functional duplicate could lack experience, or have its experiences inverted.
+- id: china-brain
+  answers: multiple-realizability
+  side: against
+  type: Counterexample
+  row: '5.03'
+  gist: A nation linked by radio to implement a brain’s organization would seem to have no experience.
+- id: fading-and-dancing-qualia
+  answers: absent-and-inverted-qualia
+  side: for
+  type: Reductio
+  row: '5.04'
+  gist: Replace neurons one by one. If experience faded while behavior stayed the same, the subject would be wrong about their own experience without noticing.
+- id: universal-realizability
+  answers: multiple-realizability
+  side: against
+  type: Triviality
+  row: '5.07'
+  gist: Almost any physical system implements almost any computation, so “implements the right program” explains nothing.
+stands: Functionalism is still the working assumption of most research on AI consciousness, but its critics push the problem down to the substrate or up to experience itself.
+next:
+- row: '6.09'
+  why: the method that assumes it
+- row: '2.01'
+  why: the Chinese Room has the same shape
+- row: '6.02'
+  why: zombies

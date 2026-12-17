@@ -1,0 +1,41 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: what-is-a-language-model
+title: What kind of thing is a language model?
+clusters:
+- '7'
+order: 3
+claim: Mental terms apply to language models themselves.
+moves:
+- id: chomskys-critique
+  answers: claim
+  side: against
+  type: Critique
+  row: '7.04'
+  gist: 'Chomsky and colleagues claim models would learn impossible languages as readily as human ones, so they explain nothing about language and are tools, not thinkers. (Contested experimentally: Kallini et al. 2024.)'
+- id: simulators-and-role-play
+  answers: claim
+  side: reframe
+  type: Reframe
+  row: '7.14'
+  gist: A model simulates text-producing processes. Mental terms apply, if at all, to the characters it plays.
+- id: llms-understand-us
+  answers: claim
+  side: for
+  type: Affirmation
+  row: '7.18'
+  gist: Statistics at scale can amount to understanding; the models’ dialogue shows a real, if partial, grasp of concepts and other minds.
+- id: cultural-and-social-technologies
+  answers: claim
+  side: reframe
+  type: Reframe
+  row: '7.17'
+  gist: Treat large models as cultural and social technologies, like print or markets, not as agents; ask how they reshape institutions.
+stands: 'One side applies mental terms to the models themselves, as partial understanders; Chomsky treats them as tools that show nothing about minds. The simulator and cultural-technology views both move the question: mental terms apply, if at all, to the characters a model plays, or the models are better understood as institutions than as minds.'
+next:
+- row: '2.11'
+  why: the intentional stance
+- row: '2.03'
+  why: the virtual mind reply
+- row: '9.09'
+  why: counterfeit people

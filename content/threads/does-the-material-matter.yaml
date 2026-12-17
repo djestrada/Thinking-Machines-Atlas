@@ -1,0 +1,41 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: does-the-material-matter
+title: Does the material matter?
+clusters:
+- '5'
+order: 2
+claim: A conventional digital computer could be conscious in virtue of the software it runs.
+moves:
+- id: biological-naturalism
+  answers: claim
+  side: against
+  type: Analogy
+  row: '5.05'
+  gist: Brains cause consciousness as stomachs cause digestion. Simulating either does not reproduce it; only a system with equivalent causal powers, which need not be biological, could be conscious.
+- id: iits-verdict-on-digital-hardware
+  answers: claim
+  side: against
+  type: Theory
+  row: '5.06'
+  gist: On IIT, consciousness is intrinsic cause–effect structure, and conventional digital hardware has very little of it, whatever software it runs.
+- id: fading-and-dancing-qualia
+  answers: biological-naturalism
+  side: for
+  type: Reply
+  row: '5.04'
+  gist: If gradual replacement with functional duplicates preserves experience, organization is what matters, so the right software could suffice.
+- id: harder-problem-block
+  answers: fading-and-dancing-qualia
+  side: reframe
+  type: Epistemic limit
+  row: '5.11'
+  gist: If consciousness is physical, nothing we could observe would tell whether a functionally identical but physically different system shares it.
+stands: The dispute turns on whether consciousness depends on what a system does or on what it is made of. Critics of IIT note that it also implies some simple but highly integrated systems would be conscious.
+next:
+- row: '4.09'
+  why: consciousness tied to living bodies
+- row: '3.02'
+  why: non-computable physics
+- row: '9.01'
+  why: why it matters for moral status

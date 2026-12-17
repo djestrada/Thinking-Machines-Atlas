@@ -1,0 +1,41 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: godel-and-the-mind
+title: Gödel and the mind
+clusters:
+- '3'
+order: 1
+claim: Computation can, in principle, do whatever a mind does.
+moves:
+- id: godelian-argument
+  answers: claim
+  side: against
+  type: Formal argument
+  row: '3.01'
+  gist: For any consistent formal system strong enough for arithmetic there is a truth it cannot prove but we can see to be true.
+- id: standard-reply
+  answers: godelian-argument
+  side: for
+  type: Rejoinder
+  row: '3.06'
+  gist: We can see the Gödel sentence is true only if we know the system is consistent, and nothing shows we can know that of the system that models us.
+- id: penrose-godel-and-quantum-mind
+  answers: godelian-argument
+  side: against
+  type: Extension
+  row: '3.02'
+  gist: Mathematical understanding is non-algorithmic, and consciousness may rest on non-computable physics in the brain.
+- id: churchturing-universality
+  answers: claim
+  side: for
+  type: Universality
+  row: '3.03'
+  gist: Any effective procedure can be run by a universal machine. If cognition is a computable physical process, a program could carry it out.
+stands: The Gödelian arguments are widely rejected, chiefly on the consistency point, and Penrose’s physics remains a minority conjecture. Universality shows only that computation could do whatever is computable, so the real question moves to what a mind needs.
+next:
+- row: '1.04'
+  why: Turing’s version of the objection, and his answer
+- row: '5.01'
+  why: if cognition is computable, functionalism becomes a live option
+- row: '6.04'
+  why: Penrose’s target is consciousness
