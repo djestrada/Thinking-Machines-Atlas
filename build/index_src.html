@@ -271,7 +271,7 @@ body.inner .search { margin-bottom: 10px; }
 .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 18px; }
 .meta .sits, .meta .legend { padding-bottom: 8px; padding-top: 0; }
 /* guided routes */
-.starts { padding: 4px 16px 14px; }
+.starts { padding: 16px 16px 18px; border-top: 1px solid var(--line); }
 .starts h3 { margin: 0 0 8px; font-family: var(--narrow); font-weight: 600; font-size: 14px; color: var(--muted); }
 .starts .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
 .starts button { all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--bg); font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1.3; }
@@ -441,7 +441,6 @@ function drawOverview(main) {
     b.onclick = () => { state.cla = state.cla === k ? null : k; state.fam = null; state.clu = null; state.sel = null; refresh(); }; lc.appendChild(b); });
   r3.appendChild(lc); lens.appendChild(r3);
 
-  plate.appendChild(startsEl());
   const spine = h("div", { className: "spine", id: "spine" }); plate.appendChild(spine);
   D.spine.forEach((s, si) => {
     const q = h("section", { className: "q" });
@@ -489,7 +488,7 @@ function drawOverview(main) {
       spine.appendChild(n);
     }
   });
-  plate.appendChild(lens);
+  plate.appendChild(startsEl()); plate.appendChild(lens);
   refresh();
 }
 function lensIds() {
@@ -837,7 +836,7 @@ function drawTrail() {
   mk(rt.i < n - 1 ? "Leave" : "Finish", () => { const done = rt.i === n - 1; leaveRoute(); if (done) go("overview"); }, rt.i < n - 1 ? "" : "go");
 }
 function startsEl() {
-  const d = h("div", { className: "starts" }, "<h3>New here? Follow a question through the arguments</h3>"), w = h("div", { className: "row" }); d.appendChild(w);
+  const d = h("div", { className: "starts" }, "<h3>Tours: follow one question through the arguments</h3>"), w = h("div", { className: "row" }); d.appendChild(w);
   D.routes.forEach(q => { const b = h("button", { type: "button" }, `${esc(q.title)}<span>${q.steps.length} steps</span>`); b.onclick = () => startRoute(q.id); w.appendChild(b); });
   return d;
 }
