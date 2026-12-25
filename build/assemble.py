@@ -12,6 +12,9 @@ if len(ids) != len(set(ids)): errors.append("duplicate row IDs")
 for p in glob.glob("content/rows/*/*.yaml"):
     r = load(p); folder = p.split(os.sep)[-2]; stem = os.path.basename(p)[:-5]
     if r["id"] != stem or r["cluster"] != folder: errors.append(f"{p}: id/cluster do not match the file name and folder")
+    for k in ("further", "resp"):
+        for i, x in enumerate(r.get(k) or [], 1):
+            if not isinstance(x, str): errors.append(f"{p}: item {i} of '{k}' contains a colon and a space, so it needs quotation marks around it")
     if r["stance"] not in ("For", "Against", "Deflationary"): errors.append(f"{p}: stance must be For, Against or Deflationary")
 rels = load("content/relations.yaml")
 for x in rels:

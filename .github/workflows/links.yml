@@ -21,11 +21,13 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          # 403 and 429 are accepted because many publishers refuse automated requests
-          # to pages that work in a browser; those links still need checking by hand.
+          # 403, 429 and 503 are accepted because many publishers refuse automated requests
+          # to pages that work in a browser (Springer and Nature answer 503). A DOI that
+          # does not exist still fails, because doi.org itself answers 404. What this check
+          # cannot show is that an accepted link opens the right work: check that by hand.
           args: >-
             --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
-            --accept 200..=299,403,429
+            --accept 200..=299,403,429,503
             "content/**/*.yaml" README.md CONTRIBUTING.md
           output: link-report.md
           fail: false
@@ -43,3 +45,11 @@ jobs:
             gh label create links --color c5def5 --description "Broken or moved links" --force || true
             gh issue create --title "Broken links found by the weekly link check" --label links --body-file body.md
           fi
+      - name: Close the issue when every link passes
+        if: steps.lychee.outputs.exit_code == 0 && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          n=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue close "$n" --comment "Every link passed the latest check."; fi
