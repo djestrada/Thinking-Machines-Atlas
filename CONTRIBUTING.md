@@ -43,6 +43,7 @@ Every argument is one file, `content/rows/<cluster>/<id>.yaml`. On GitHub you ca
 
 - **Threads** (`content/threads/`): one file per thread, a contested claim and its moves, each under the move it answers. [docs/threads.md](docs/threads.md) explains the fields, how to give a step several sources, and how to link threads across clusters.
 - **The overview** (`content/atlas/overview.yaml`): the five questions. Each lane lists the row IDs shown under it; the Q2 ladder lists, for each rung, the rows that propose the condition, say machines can meet it, or say it is not enough.
+- **Guided routes** (`content/atlas/routes.yaml`): the short tours offered on the overview. Each step names a thread and a move, with a line saying why it comes next.
 - **The Guide** (`content/atlas/guide.yaml`), including "Reading the Q2 ladder", and the names on chips (`content/atlas/short_names.yaml`).
 
 These files carry the Atlas's interpretation of the debate, so changes to them deserve more discussion than a fix to one row: open an issue first unless the change is small. The build checks that every ID exists, that every move answers something, and that every row appears in a thread.

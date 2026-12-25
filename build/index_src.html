@@ -256,6 +256,39 @@ li.tm.flash > .tcard { animation: tflash 1.4s ease-out; }
 aside { min-width: 0; }
 .panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; max-height: calc(100vh - 24px); overflow: auto; }
 .panel .shut { display: none; }
+.panel details { border-top: 1px solid var(--line); padding: 8px 0; }
+.panel summary { cursor: pointer; font-family: var(--narrow); font-weight: 600; font-size: 14px; }
+.panel details ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.panel details li { font-size: 14px; line-height: 1.45; padding: 5px 0; color: var(--ink); }
+.panel details p { margin: 6px 0 0; }
+.panel .idl { all: unset; cursor: pointer; font-family: var(--mono); font-size: .92em; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+/* pages after the overview get a small masthead */
+body.inner header p { display: none; }
+body.inner header h1 { font-size: 21px; margin: 0; }
+body.inner .wrap { padding-top: 14px; }
+body.inner nav.views { margin: 10px 0 10px; }
+body.inner .search { margin-bottom: 10px; }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 18px; }
+.meta .sits, .meta .legend { padding-bottom: 8px; padding-top: 0; }
+/* guided routes */
+.starts { padding: 4px 16px 14px; }
+.starts h3 { margin: 0 0 8px; font-family: var(--narrow); font-weight: 600; font-size: 14px; color: var(--muted); }
+.starts .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 8px; }
+.starts button { all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--bg); font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1.3; }
+.starts button span { display: block; margin-top: 4px; font-family: var(--narrow); font-weight: 500; font-size: 13px; color: var(--muted); }
+.starts button:hover { border-color: var(--ink); }
+.starts button:focus-visible, .trail button:focus-visible, .panel summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trail { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; margin: 0 0 12px; padding: 10px 14px; background: var(--ink); color: var(--bg); border-radius: 6px; }
+.trail[hidden] { display: none; }
+body.onroute li.tm, body.onroute .thread { scroll-margin-top: 150px; }
+@media (min-width: 1240px) { body.onroute .panel { top: 92px; max-height: calc(100vh - 104px); } }
+.trail .tx { flex: 1 1 320px; min-width: 0; }
+.trail b { display: block; font-family: var(--narrow); font-weight: 600; font-size: 13px; opacity: .8; }
+.trail p { margin: 0; font-size: 15px; line-height: 1.4; }
+.trail .bt { display: flex; gap: 6px; }
+.trail button { all: unset; cursor: pointer; font-family: var(--narrow); font-weight: 600; font-size: 14px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 16px; }
+.trail button.go { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+.trail button[disabled] { opacity: .4; cursor: default; }
 /* below the two-column width the panel would sit under the whole page, so a chosen argument opens as a sheet at the foot of the screen */
 @media (max-width: 1239px) {
   .panel.sheet { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 15; max-height: 62vh; border-radius: 12px 12px 0 0; border-width: 2px 0 0; border-top-color: var(--ink); padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 28px rgba(0,0,0,.22); }
@@ -320,7 +353,8 @@ nav.views button[aria-current="true"] .sw { box-shadow: 0 0 0 1.5px var(--surfac
     <p>A companion to the workbook <a href="https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx"><i>Arguments for and against thinking machines</i></a> (download, .xlsx); row IDs match. Sources, corrections and suggestions: <a href="https://github.com/djestrada/Thinking-Machines-Atlas">GitHub</a>.</p>
   </header>
   <nav class="views" id="views" aria-label="Views"></nav>
-  <div class="search" role="search"><label for="find" class="sr">Search the arguments</label><input type="search" id="find" placeholder="Search arguments: a name, author or idea" autocomplete="off" aria-controls="found"><div id="found" class="found" hidden></div></div>
+  <div class="search" role="search"><label for="find" class="sr">Search the arguments</label><input type="search" id="find" placeholder="Search a name, an idea or a question" autocomplete="off" aria-controls="found"><div id="found" class="found" hidden></div></div>
+  <div class="trail" id="trail" role="region" aria-label="Guided route" aria-live="polite" hidden></div>
   <div class="layout">
     <main id="main"></main>
     <aside><div class="panel" id="panel" aria-live="polite"></div></aside>
@@ -407,6 +441,7 @@ function drawOverview(main) {
     b.onclick = () => { state.cla = state.cla === k ? null : k; state.fam = null; state.clu = null; state.sel = null; refresh(); }; lc.appendChild(b); });
   r3.appendChild(lc); lens.appendChild(r3);
 
+  plate.appendChild(startsEl());
   const spine = h("div", { className: "spine", id: "spine" }); plate.appendChild(spine);
   D.spine.forEach((s, si) => {
     const q = h("section", { className: "q" });
@@ -674,11 +709,11 @@ function drawThreads(main, k) {
   const plate = h("div", { className: "plate" }); main.appendChild(plate);
   plate.appendChild(h("div", { className: "plate-head" },
     `<h2><span style="color:${hue(k)};font-family:var(--mono);font-weight:500">${k}</span>&nbsp; ${esc(c.name.replace(/^\d+\.\s*/, ""))}</h2>
-     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}${ths.length} thread${ths.length > 1 ? "s" : ""}. Each starts from a contested claim; every move sits under the move it answers. Click a move’s headline to fold it, and “Explain this move” for what it answers and the sources at that step.</span>`));
-  plate.appendChild(sitsEl(k));
+     <span class="sub">${c.q ? `<b style="color:var(--ink)">The cluster’s question: ${esc(c.q)}</b> Stances are relative to it. ` : ""}Click a move’s headline to fold it.</span>`));
+  const meta = h("div", { className: "meta" }); plate.appendChild(meta); meta.appendChild(sitsEl(k));
   const lg = h("div", { className: "legend" });
   lg.innerHTML = `<span><i class="dot" style="background:var(--for)"></i>affirms the claim</span><span><i class="dot" style="background:var(--against)"></i>denies it</span><span><i class="dot" style="background:var(--defl)"></i>reframes the question</span>`;
-  plate.appendChild(lg);
+  meta.appendChild(lg);
   ths.forEach(t => plate.appendChild(threadEl(t, k)));
 }
 function threadEl(t, k) {
@@ -753,7 +788,7 @@ function fillExplain(det, t, m, p) {
   if (m.row) {
     const elsewhere = appearances(m.row).filter(a => !(a.t.id === t.id && a.m.id === m.id));
     if (elsewhere.length) parts.push(`<p><span class="k">Also appears in</span>${elsewhere.map(a => `<button type="button" class="lk" data-t="${a.t.id}" data-m="${a.m.id}">${esc(a.t.title)}${a.as === "source" ? " (as a source)" : ""}</button>`).join("; ")}</p>`);
-    parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in full: links and family</button></p>`);
+    parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in full: responses, further reading and links</button></p>`);
   }
   (m.see || []).forEach((x, i) => { const L = linkLabel(x); parts.push(`<p><span class="k">See also</span><button type="button" class="lk" data-see="${i}">${esc(L.nm)}</button>${x.why ? ` <span class="src">${esc(x.why)}</span>` : ""}</p>`); });
   det.innerHTML = parts.join("");
@@ -773,7 +808,7 @@ function goMove(tid, mid) {
   const target = mid ? document.getElementById(mvDom(tid, mid)) : document.getElementById("t-" + tid);
   if (!target) return;
   if (mid) { revealMove(target); flashMove(target); }
-  target.scrollIntoView({ block: mid ? "center" : "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  target.scrollIntoView({ block: mid && !state.route ? "center" : "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   state.mv = mid ? [tid, mid] : null; setHash(true);
 }
 function sitsEl(k) {
@@ -786,6 +821,28 @@ function sitsEl(k) {
 }
 /* ---------------- older cluster map, kept for clusters not yet redrawn ---------------- */
 /*OLDMAP*/
+
+/* ---------------- guided routes ---------------- */
+function startRoute(id, i = 0) { const q = D.routes.find(x => x.id === id); if (!q) return; state.route = { q, i }; showStep(); }
+function leaveRoute() { state.route = null; drawTrail(); }
+function showStep() { const { q, i } = state.route, x = q.steps[i]; drawTrail(); goMove(x.t, x.m || null); }
+function drawTrail() {
+  const T = document.getElementById("trail"), rt = state.route; T.hidden = !rt; T.innerHTML = ""; document.body.classList.toggle("onroute", !!rt); if (!rt) return;
+  const n = rt.q.steps.length;
+  T.appendChild(h("div", { className: "tx" }, `<b>${esc(rt.q.title)} · step ${rt.i + 1} of ${n}</b><p>${esc(rt.q.steps[rt.i].why || "")}</p>`));
+  const bt = h("div", { className: "bt" }); T.appendChild(bt);
+  const mk = (lab, fn, cls, off) => { const b = h("button", { type: "button", className: cls || "" }, lab); b.disabled = !!off; b.onclick = fn; bt.appendChild(b); };
+  mk("Back", () => { state.route.i--; showStep(); }, "", rt.i === 0);
+  if (rt.i < n - 1) mk("Next", () => { state.route.i++; showStep(); }, "go");
+  mk(rt.i < n - 1 ? "Leave" : "Finish", () => { const done = rt.i === n - 1; leaveRoute(); if (done) go("overview"); }, rt.i < n - 1 ? "" : "go");
+}
+function startsEl() {
+  const d = h("div", { className: "starts" }, "<h3>New here? Follow a question through the arguments</h3>"), w = h("div", { className: "row" }); d.appendChild(w);
+  D.routes.forEach(q => { const b = h("button", { type: "button" }, `${esc(q.title)}<span>${q.steps.length} steps</span>`); b.onclick = () => startRoute(q.id); w.appendChild(b); });
+  return d;
+}
+// links in a text, and row IDs as buttons
+const idlink = t => linkify(t).split(/(<a [^>]*>.*?<\/a>)/).map(p => p.startsWith("<a ") ? p : p.replace(/(^|[^\d.:–-])(\d{1,2}\.\d{2})(?![\d.]|:)/g, (m, a, id) => R[id] ? `${a}<button type="button" class="idl" data-go="${id}" title="${esc(R[id].a)}">${id}</button>` : m)).join("");
 
 /* ---------------- detail panel ---------------- */
 function renderPanel() {
@@ -800,6 +857,9 @@ function renderPanel() {
       <h3>${esc(r.a)}</h3><p>${esc(r.sum)}</p>${r.chk === 0 ? `<p class="src" style="font-style:italic">This summary is a paraphrase not yet checked against the source. Read the source before relying on it.</p>` : ""}
       <p class="src"><b>Target:</b> ${esc(r.t)}. <b>Scope:</b> ${esc(r.sc)}.</p>
       <p class="src"><b>Original source:</b> ${linkify(r.orig)}${r.link && !r.orig.includes(r.link) ? `<br><a href="${esc(r.link)}" target="_blank" rel="noopener">Primary link</a>` : ""}</p>
+      ${r.resp.length ? `<details open><summary>Responses in the literature (${r.resp.length})</summary><ul>${r.resp.map(x => `<li>${idlink(x)}</li>`).join("")}</ul></details>` : ""}
+      ${r.fur.length ? `<details><summary>Further reading (${r.fur.length})</summary><ul>${r.fur.map(x => `<li>${idlink(x)}</li>`).join("")}</ul></details>` : ""}
+      ${r.note ? `<details open><summary>For discussion</summary><p>${idlink(r.note)}</p></details>` : ""}
       ${f ? `<p class="src"><b>Family:</b> ${f.key} ${esc(f.name)}</p>` : ""}
       ${ap.length ? `<h4>Appears in (${ap.length})</h4><ul>${ap.map(x => `<li><button type="button" data-t="${x.t.id}" data-m="${x.m.id}"><span class="rl">${x.as === "move" ? esc(x.m.type) : "source for " + esc(mvName(x.m))}</span> <span class="nm">${esc(x.t.title)}</span></button></li>`).join("")}</ul>` : ""}
       ${rels.length ? `<h4>Links (${rels.length})</h4><ul>${rels.map(e => { const o = e.a === r.id ? e.b : e.a, out = e.a === r.id;
@@ -865,6 +925,7 @@ function render(view, sel = null) {
   const prev = state.view; state.view = view; state.sel = sel; state.mv = null;
   if (view !== "overview") { state.fam = null; state.cla = null; } else if (prev !== "overview" && !state.clu) { state.fam = null; }
   if (view !== "overview" && prev === "overview") state.clu = null;
+  document.body.classList.toggle("inner", view !== "overview");
   nav(); const main = document.getElementById("main");
   if (view === "overview") drawOverview(main);
   else if (view === "claude") drawAion(main);
@@ -896,18 +957,24 @@ addEventListener("popstate", fromLocation);
   const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   let hits = [], on = -1;
   const close = () => { out.hidden = true; on = -1; };
-  const pick = r => { close(); inp.value = ""; inp.blur(); go("c" + r.c, r.id); };
+  const pick = r => { close(); inp.value = ""; inp.blur(); if (r.route) startRoute(r.route.id); else go("c" + r.c, r.id); };
+  const STOP = new Set("a an the is are was be can could do does did has have it its of to in on for and or what who how why when with about if really ever".split(" "));
+  const SYN = { chatgpt: ["language model", "llm"], claude: ["language model", "llm"], gemini: ["language model", "llm"], chatbot: ["language model", "companion"], chatbots: ["language model", "companion"], llms: ["llm", "language model"], sentient: ["sentien", "conscious"], feelings: ["feel"], alive: ["life", "living"], ai: ["ai ", "machine", "artificial"], computer: ["machine", "comput"], computers: ["machine", "comput"], machines: ["machine"], robots: ["robot"], consciousness: ["conscious"], think: ["think", "thought"] };
   const show = () => {
     const q = norm(inp.value).trim();
     if (q.length < 2 || !D) { close(); return; }
-    const words = q.split(/\s+/);
-    hits = D.rows.map(r => { const name = norm(r.id + " " + r.a + " " + r.sh), rest = norm(r.sum + " " + r.orig + " " + r.g + " " + r.t);
-        if (!words.every(w => name.includes(w) || rest.includes(w))) return null;
-        return [words.every(w => name.includes(w)) ? 0 : 1, r]; })
-      .filter(Boolean).sort((a, b) => a[0] - b[0] || a[1].c - b[1].c || a[1].o - b[1].o).slice(0, 12).map(x => x[1]);
+    const all = q.split(/[^a-z0-9.]+/).filter(Boolean), some = all.filter(w => !STOP.has(w)), words = some.length ? some : all;
+    const hit = (t, w) => t.includes(w) || (SYN[w] || []).some(x => t.includes(x));
+    const scored = D.rows.map(r => { const name = norm(r.id + " " + r.a + " " + r.sh), rest = norm([r.sum, r.orig, r.g, r.t, ...r.resp, ...r.fur].join(" "));
+      const n = words.filter(w => hit(name, w)).length, m = words.filter(w => hit(name, w) || hit(rest, w)).length;
+      return { r, n, m }; }).filter(x => x.m);
+    const full = scored.filter(x => x.m === words.length), pool = full.length ? full : scored.filter(x => x.m >= Math.ceil(words.length / 2));
+    const rts = D.routes.filter(q2 => { const t = norm(q2.title + " " + q2.words); return words.every(w => hit(t, w)); }).map(q2 => ({ route: q2 }));
+    hits = rts.concat(pool.sort((a, b) => b.m - a.m || b.n - a.n || a.r.c - b.r.c || a.r.o - b.r.o).slice(0, 12 - rts.length).map(x => x.r));
     on = -1;
     out.innerHTML = hits.length ? "" : `<p class="none">No argument matches “${esc(inp.value.trim())}”.</p>`;
-    hits.forEach((r, i) => { const b = h("button", { type: "button" }, `<span class="aid">${esc(r.id)}</span>${esc(r.a)}<span class="where">Cluster ${esc(r.c)}: ${esc(short(D.clusters.find(c => c.k === r.c)))} · ${esc(r.s)}</span>`);
+    hits.forEach((r, i) => { if (r.route) { const b = h("button", { type: "button" }, `${esc(r.route.title)}<span class="where">Guided route · ${r.route.steps.length} steps</span>`); b.onclick = () => pick(r); out.appendChild(b); return; }
+      const b = h("button", { type: "button" }, `<span class="aid">${esc(r.id)}</span>${esc(r.a)}<span class="where">Cluster ${esc(r.c)}: ${esc(short(D.clusters.find(c => c.k === r.c)))} · ${esc(r.s)}</span>`);
       b.onclick = () => pick(r); out.appendChild(b); });
     out.hidden = false;
   };

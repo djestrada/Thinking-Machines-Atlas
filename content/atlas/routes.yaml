@@ -1,0 +1,51 @@
+# Guided routes offered on the overview. Each step names a thread and a move (or only a thread), with a line saying why it comes next.
+- id: can-machines-think
+  title: Can machines think?
+  words: machine computer think thinking turing test intelligence intelligent
+  steps:
+  - {thread: turings-proposal, move: turing-test, why: 'Turing swaps the question for one we can test.'}
+  - {thread: is-behavior-enough, move: blockhead, why: 'The simplest objection: the right behavior with nothing behind it.'}
+  - {thread: does-organization-suffice, move: multiple-realizability, why: 'If behavior is not enough, perhaps the right organization is, in any material.'}
+  - {thread: chinese-room-and-the-replies, move: chinese-room-argument, why: 'Searle: a program can run with no understanding anywhere.'}
+  - {thread: embodied-understanding, move: dreyfuss-critique, why: 'Dreyfus: the mistake was to think that intelligence follows rules.'}
+  - {thread: what-fixes-meaning, move: wittgenstein-on-machines-think, why: 'Is this a question about machines, or about our word “think”?'}
+- id: does-chatgpt-understand
+  title: Does ChatGPT understand what it says?
+  words: chatgpt claude gemini llm language model understand meaning
+  steps:
+  - {thread: chinese-room-and-the-replies, move: chinese-room-argument, why: 'Start with the classic case: following rules for a language without understanding it.'}
+  - {thread: chinese-room-and-the-replies, move: systems-reply, why: 'The best-known reply. Is the whole system the thing that understands?'}
+  - {thread: what-fixes-meaning, move: symbol-grounding-problem, why: 'If symbols alone are not enough, what would connect them to the world?'}
+  - {thread: do-language-models-mean-anything, move: octopus-test, why: 'The same worry, aimed at systems that learn only from text.'}
+  - {thread: do-language-models-mean-anything, move: distributional-semantics, why: 'The reply: much of meaning may be in the patterns of use.'}
+  - {thread: do-language-models-say-anything, move: language-models-as-bullshitters, why: 'A different question: does it care whether what it says is true?'}
+- id: could-a-machine-be-conscious
+  title: Could a machine be conscious?
+  words: conscious consciousness sentient feel feelings chatgpt aware
+  steps:
+  - {thread: turings-proposal, move: argument-from-consciousness, why: 'An objection Turing had to answer: behavior without feeling is not thought.'}
+  - {thread: hard-problem, move: hard-problem, why: 'Its modern form. Why should any process feel like anything?'}
+  - {thread: hard-problem, move: illusionism, why: 'Or is the mystery something our own minds make up?'}
+  - {thread: does-organization-suffice, move: fading-and-dancing-qualia, why: 'An argument that the right organization would be conscious in any material.'}
+  - {thread: does-the-material-matter, move: biological-naturalism, why: 'And the case that the material matters after all.'}
+  - {thread: testing-machines-for-consciousness, move: gaming-problem, why: 'Why asking a chatbot will not settle it.'}
+  - {thread: who-builds-the-machines, move: consciousness-washing, why: 'Last, who gains when we suspect that it is.'}
+- id: is-it-my-friend
+  title: Can a chatbot be a friend?
+  words: friend friendship companion relationship love loneliness replika
+  steps:
+  - {thread: is-behavior-enough, move: eliza-effect, why: 'We see minds in very simple programs. This was known in 1966.'}
+  - {thread: can-a-machine-be-a-friend, move: case-for-robot-friendship, why: 'The case that a machine could be a friend.'}
+  - {thread: can-a-machine-be-a-friend, move: companion-machines-and-deception, why: 'The worry that the comfort depends on being deceived.'}
+  - {thread: can-a-machine-be-a-friend, move: engineered-attachment, why: 'What some companion apps do when you try to leave.'}
+  - {thread: what-grounds-moral-status, move: social-relational-status, why: 'A wider question: do relationships make something matter, or only reveal that it does?'}
+- id: who-is-asking
+  title: Who benefits from asking whether machines think?
+  words: harm harms power company companies hype labor environment bias politics
+  steps:
+  - {thread: who-builds-the-machines, move: weizenbaum-on-computer-reason, why: 'A pioneer of the field asks what machines should never be given to do.'}
+  - {thread: who-builds-the-machines, move: ai-as-ideology, why: 'What the word “intelligence” covers up.'}
+  - {thread: who-builds-the-machines, move: built-without-consent, why: 'The record: copying, energy and political money.'}
+  - {thread: who-builds-the-machines, move: hype-as-distraction, why: 'Where attention goes when we talk about future minds.'}
+  - {thread: person-and-thing, move: debunking-robot-rights, why: 'An argument that rights for machines would serve their owners.'}
+  - {thread: person-and-thing, move: indigenous-kinship-and-ubuntu, why: 'Other traditions start from relations. Do they lead to the same place?'}
