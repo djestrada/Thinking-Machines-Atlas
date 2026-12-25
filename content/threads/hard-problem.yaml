@@ -7,6 +7,12 @@ clusters:
 order: 1
 claim: Explaining what a system does could explain its consciousness.
 moves:
+- id: leibnizs-mill
+  answers: claim
+  side: against
+  type: Forerunner
+  row: '6.13'
+  gist: Walk around inside a thinking machine and you find parts pushing parts, and nothing that explains a perception.
 - id: what-it-is-like-to-be-a-bat
   answers: claim
   side: against
@@ -70,12 +76,6 @@ moves:
   type: Rejoinder
   row: '6.05'
   gist: 'Searle, against Dennett’s earlier version of this view: it explains consciousness away by denying its first-person existence.'
-- id: leibnizs-mill
-  answers: claim
-  side: against
-  type: Forerunner
-  row: '6.13'
-  gist: Walk around inside a thinking machine and you find parts pushing parts, and nothing that explains a perception.
 stands: There is no consensus. Each thought experiment has a standard reply, and philosophers still divide over whether the replies work. For AI, the hard problem means that functional success would leave consciousness an open question; illusionism turns it into a question about whether a system models itself in the right way.
 next:
 - row: '1.05'

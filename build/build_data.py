@@ -107,6 +107,9 @@ for t in THREADS:
 for r in D["rows"]:
     if not any(r["cluster"] in [str(c) for c in t["clusters"]] and any(m.get("row") == r["id"] for m in t["moves"]) for t in THREADS):
         err(f"row {r['id']}", f"is not a move in any thread of cluster {r['cluster']}")
+ROUTES = load("content/atlas/routes.yaml")
+for q in ROUTES:
+    for i, x in enumerate(q["steps"], 1): check_link(f"content/atlas/routes.yaml, {q['id']}, step {i}", x)
 if ERR:
     raise SystemExit("Problems in the threads:\n  " + "\n  ".join(ERR))
 def out_link(x):
@@ -135,9 +138,9 @@ for s in SPINE:
 out = dict(
  clusters=[dict(k=c["key"], tab=c["tab"], name=c["name"], q=c.get("question", "")) for c in D["clusters"]],
  rows=[dict(id=r["id"], c=r["cluster"], g=r["thread"], o=r.get("order", 99), s=r["stance"], a=r["arg"], sh=short(r["arg"], r["id"]), t=r["target"], sc=r["scope"],
-            sum=r["summary"], orig=r["orig"], link=r["link"], f=r["family"], chk=0 if r["ver_status"][1].startswith("Paraphrase") else 1) for r in D["rows"]],
+            sum=r["summary"], resp=r.get("resp") or [], fur=r.get("further") or [], note=r.get("note") or "", orig=r["orig"], link=r["link"], f=r["family"], chk=0 if r["ver_status"][1].startswith("Paraphrase") else 1) for r in D["rows"]],
  rel=[dict(a=r[0], r=r[2], b=r[3], n=r[5]) for r in D["relations"][1:]],
- fam=D["family_defs"], kernel=D["kernel_defs"], spine=SPINE, threads=OUT_THREADS, tc=TC, aion=AION, aion_intro=AION_INTRO, models=MODELS, guide=GUIDE)
+ fam=D["family_defs"], kernel=D["kernel_defs"], spine=SPINE, threads=OUT_THREADS, tc=TC, routes=[dict(id=q["id"], title=q["title"], words=q.get("words", ""), steps=[out_link(x) for x in q["steps"]]) for q in ROUTES], aion=AION, aion_intro=AION_INTRO, models=MODELS, guide=GUIDE)
 s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 open("_out/data_blind.json" if BLIND else "site/data.json", "w").write(s)
 print("data.json", len(s), "bytes")

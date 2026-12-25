@@ -7,6 +7,13 @@ clusters:
 order: 2
 claim: Behavior that matches a thinker’s is enough to show thought.
 moves:
+- id: descartes-language-test
+  answers: claim
+  side: for
+  type: Forerunner
+  row: '1.19'
+  gist: Open-ended conversation is the sure sign of reason. Descartes was confident that no machine could manage it.
+  explain: 'Descartes agrees with Turing about the test and disagrees about the result. That separates two questions: is behavior good evidence, and can machines produce it?'
 - id: blockhead
   answers: claim
   side: against
@@ -59,13 +66,6 @@ moves:
   type: Diagnosis
   row: '1.16'
   gist: Each time a test is passed, critics may redefine intelligence. If so, the denial is unfalsifiable, which takes away the skeptic’s reason for saying that behavior is not enough.
-- id: descartes-language-test
-  answers: claim
-  side: for
-  type: Forerunner
-  row: '1.19'
-  gist: Open-ended conversation is the sure sign of reason. Descartes was confident that no machine could manage it.
-  explain: 'Descartes agrees with Turing about the test and disagrees about the result. That separates two questions: is behavior good evidence, and can machines produce it?'
 stands: Behavior is now treated as evidence whose weight depends on how hard it is to fake, not as proof either way. The fight moves to how we could tell.
 next:
 - row: '2.01'
