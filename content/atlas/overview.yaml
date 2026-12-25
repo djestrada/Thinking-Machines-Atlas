@@ -72,7 +72,7 @@
     'yes':
     - '3.03'
     note: Two kinds of limit. Formal limits say computation cannot, in principle, do what a mind does. Practical limits grant that machine thought is possible, and ask whether it is feasible.
-    reply: 'The standard reply: these limits apply to human minds too.'
+    reply: 'The standard reply: no one has shown that human minds escape these limits.'
     reply_id: '3.06'
   rungs:
   - label: Behavior

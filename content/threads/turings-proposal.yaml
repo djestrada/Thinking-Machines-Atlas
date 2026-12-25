@@ -121,7 +121,7 @@ moves:
   side: for
   type: Answered
   label: Turing’s answer
-  gist: Humans have limits too.
+  gist: No one has shown that the human intellect is free of such limits, and people often answer wrongly too.
   sources:
   - row: '1.01'
     role: Turing (1950), §6, answers each objection in turn

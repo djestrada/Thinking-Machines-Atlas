@@ -11,7 +11,7 @@ summary: 'Turing proposes replacing the vague question “Can machines think?”
 orig: Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433–460. https://doi.org/10.1093/mind/LIX.236.433
 link: https://doi.org/10.1093/mind/LIX.236.433
 further:
-- Jones & Bergen (2025), “Large language models pass the Turing test,” arXiv:2503.23674. GPT-4.5 with a persona prompt was judged human more often than the real human participants. https://arxiv.org/abs/2503.23674
+- Jones & Bergen (2025), “Large language models pass the Turing test,” arXiv:2503.23674; published in PNAS, May 2026. GPT-4.5 with a persona prompt was judged human more often than the real human participants. https://arxiv.org/abs/2503.23674
 - 'Copeland (2000), “The Turing test,” Minds and Machines 10(4): 519–539. https://doi.org/10.1023/A:1011285919106'
 - 'Moor (2001), “The status and future of the Turing test,” Minds and Machines 11(1): 77–93. https://doi.org/10.1023/A:1011218925467'
 - 'Saygin, Cicekli & Akman (2000), “Turing test: 50 years later,” Minds and Machines 10(4): 463–518.'
@@ -27,8 +27,8 @@ note: 'LLMs now plausibly pass short, text-only versions. The live question shif
 see_also:
 - '1.06'
 todo: ''
-ver: 'Turing, Jones & Bergen, Hayes & Ford, Copeland, Moor, Searle (existence) checked via search. French 1990 and Saygin 2000 checked only as bibliographic listings. Gunderson 1964 and French 2000 [unchecked]. Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added.'
-ver_detail: 'Turing, Jones & Bergen, Hayes & Ford, Copeland, Moor, Searle (existence) checked via search. French 1990 and Saygin 2000 checked only as bibliographic listings. Gunderson 1964 and French 2000 [unchecked]. Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added.'
+ver: 'Turing, Jones & Bergen, Hayes & Ford, Copeland, Moor, Searle (existence) checked via search. French 1990 and Saygin 2000 checked only as bibliographic listings. Gunderson 1964 and French 2000 [unchecked]. Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added. Review (25 Dec 2026): PNAS publication of Jones & Bergen confirmed from the UC San Diego announcement; DOI still to add.'
+ver_detail: 'Turing, Jones & Bergen, Hayes & Ford, Copeland, Moor, Searle (existence) checked via search. French 1990 and Saygin 2000 checked only as bibliographic listings. Gunderson 1964 and French 2000 [unchecked]. Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added. Review (25 Dec 2026): PNAS publication of Jones & Bergen confirmed from the UC San Diego announcement; DOI still to add.'
 ver_status:
 - Bibliographic record confirmed
 - Checked against an abstract, encyclopedia entry or open copy

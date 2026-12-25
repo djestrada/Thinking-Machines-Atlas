@@ -14,7 +14,7 @@ further: []
 resp:
 - 'Piantadosi & Hill (2022), arXiv:2208.02957: the octopus test assumes that reference determines meaning, which they dispute. https://arxiv.org/abs/2208.02957'
 - 'Søgaard, A. (2023). Grounding the vector space of an octopus: Word meaning from raw text. Minds and Machines (published online January 2023). Takes aim at the view that computers cannot learn reference from raw text alone.'
-- Mollo, D. C., & Millière, R. (forthcoming). The vector grounding problem. Philosophy and the Mind Sciences; arXiv:2304.01481. https://arxiv.org/abs/2304.01481 (see 2.13).
+- 'Mollo, D. C., & Millière, R. (2026). The vector grounding problem. Philosophy and the Mind Sciences 7(1): 1–28; arXiv:2304.01481. https://arxiv.org/abs/2304.01481 (see 2.13).'
 note: ''
 see_also: []
 todo: Confirm Søgaard’s volume, pages and DOI. Look for later empirical tests of the octopus scenario.
