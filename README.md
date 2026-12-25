@@ -1,10 +1,12 @@
-# Thinking Machines Atlas
+# Atlas of Machine Minds
 
 A teaching map of the debate over whether machines can think, understand, feel, act or matter morally: 134 arguments for and against, in 11 clusters, with sources, responses and the relations between them.
 
+*Formerly the Thinking Machines Atlas; renamed in December 2026 to avoid confusion with Thinking Machines Lab, an AI company. The site address will change when the repository is renamed.*
+
 - **The Atlas** (interactive): https://djestrada.github.io/Thinking-Machines-Atlas/
 - **The workbook** (spreadsheet, same row IDs): [AI_arguments_table.xlsx](https://djestrada.github.io/Thinking-Machines-Atlas/AI_arguments_table.xlsx)
-- **Single-file copy** of the Atlas, for offline use: [Thinking_Machines_Atlas.html](https://djestrada.github.io/Thinking-Machines-Atlas/Thinking_Machines_Atlas.html)
+- **Single-file copy** of the Atlas, for offline use: [Atlas_of_Machine_Minds.html](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_of_Machine_Minds.html)
 - **Review workbook**, for checking the Atlas by hand: [review.html](https://djestrada.github.io/Thinking-Machines-Atlas/review.html)
 - **Text version**, for screen readers and AI models: [Atlas_as_text.md](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_as_text.md)
 

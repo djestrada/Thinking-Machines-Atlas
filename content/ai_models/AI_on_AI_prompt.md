@@ -26,7 +26,7 @@ If you have web access, do not visit the live online version of the Atlas. It co
    - the exchanges shown in the diagram;
    - verification;
    - a changelog.
-2. **Thinking_Machines_Atlas_review_copy.html.** An interactive diagram of the same material. Open it in a browser. The overview follows the five questions, and each cluster view shows its exchanges. In this copy, the AI on AI page shows only an empty template.
+2. **Atlas_of_Machine_Minds_review_copy.html.** An interactive diagram of the same material. Open it in a browser. The overview follows the five questions, and each cluster view shows its exchanges. In this copy, the AI on AI page shows only an empty template.
 3. **Atlas_diagram_as_text.md.** The same diagram as plain text: the overview with every argument's placement, the Q2 ladder and gate, and every exchange with its moves. Use this file to review the diagram if you cannot open or fully read the HTML file.
 
 Check that you can read each attached file in full. If your file reader cuts any file short, say which file and where it stops, and do not report the cut as an error in the documents.

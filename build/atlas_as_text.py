@@ -3,7 +3,7 @@ import json, sys
 D = json.load(open(sys.argv[1])); out = sys.argv[2]
 R = {r["id"]: r for r in D["rows"]}
 nm = lambda i: f"{i} {R[i]['a']} [{R[i]['s']}]"
-L = ["# Thinking Machines Atlas: the diagram as text", "",
+L = ["# Atlas of Machine Minds: the diagram as text", "",
      "Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anthropic). This file reproduces the structure of the interactive Atlas: "
      "the overview (five questions, Q0 to Q4, with each argument placed under the answer it gives) and the exchanges for each cluster. "
      "Argument IDs match the workbook, which has the summaries and sources. Stance in brackets is relative to the cluster's question: For, Against or Deflationary.", "",
