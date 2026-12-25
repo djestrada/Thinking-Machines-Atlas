@@ -664,7 +664,7 @@ const TH = {};          // thread id -> thread, built when the data loads
 const KIDS = {};        // thread id -> { move id or "claim": [moves answering it] }
 const ROLE_ROOT = { A: "Supports the claim", D: "Against the claim", M: "Reframes the question" };
 function roleOf(m, p) {
-  if (!p || p.type === "Objections") return ROLE_ROOT[m.side]; // a heading move groups its children; they do not build on it
+  if (!p) return ROLE_ROOT[m.side];
   if (m.side === "M") return "Reframes";
   if (p.side === m.side) return m.side === "A" ? "Builds on it, for the claim" : "Builds on it, against the claim";
   return m.side === "A" ? "Replies, for the claim" : "Replies, against the claim";
@@ -673,11 +673,12 @@ const mvName = m => m.row ? R[m.row].a : m.label;
 const mvDom = (tid, mid) => "m-" + tid + "--" + mid;
 // every place a row is used: as a move, or as a source at some step
 function appearances(id) {
+  // one entry per thread, however often it is used there: as a move if it is one, otherwise as a source
   const out = [];
-  D.threads.forEach(t => t.moves.forEach(m => {
-    if (m.row === id) out.push({ t, m, as: "move" });
-    else if ((m.src || []).some(x => x.row === id)) out.push({ t, m, as: "source" });
-  }));
+  D.threads.forEach(t => {
+    const mv = t.moves.find(m => m.row === id), src = mv || t.moves.find(m => (m.src || []).some(x => x.row === id));
+    if (src) out.push({ t, m: src, as: mv ? "move" : "source" });
+  });
   return out;
 }
 // where a link goes: a thread and move, or the first move that uses a row
@@ -785,7 +786,7 @@ function fillExplain(det, t, m, p) {
     else parts.push(`<p><span class="k">${esc(x.role || "Source")}</span><span class="src">${linkify(x.cite)}</span></p>`);
   });
   if (m.row) {
-    const elsewhere = appearances(m.row).filter(a => !(a.t.id === t.id && a.m.id === m.id));
+    const elsewhere = appearances(m.row).filter(a => a.t.id !== t.id);
     if (elsewhere.length) parts.push(`<p><span class="k">Also appears in</span>${elsewhere.map(a => `<button type="button" class="lk" data-t="${a.t.id}" data-m="${a.m.id}">${esc(a.t.title)}${a.as === "source" ? " (as a source)" : ""}</button>`).join("; ")}</p>`);
     parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in full: responses, further reading and links</button></p>`);
   }
