@@ -43,6 +43,12 @@ moves:
   type: Moratorium
   row: '9.12'
   gist: We may create suffering minds before we can recognize them, so pause research aimed at artificial consciousness until we understand it.
+- id: debunking-robot-rights
+  answers: ai-welfare-and-precaution
+  side: against
+  type: Objection
+  row: '9.16'
+  gist: Put limits on machines, not protections for them. Rights for machines would work like rights for corporations.
 stands: Two errors are possible, over- and under-attribution, and proposals differ on which to fear more. Several converge on avoiding systems whose status is genuinely debatable.
 next:
 - row: '6.09'

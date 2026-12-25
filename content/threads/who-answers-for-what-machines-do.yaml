@@ -34,7 +34,16 @@ moves:
   - row: '8.04'
     role: Discussed in
   gist: There are four gaps, in culpability, moral and public accountability and active responsibility; designing for meaningful human control can close them.
-stands: The gap widens as models act through tools and long chains of steps. Common proposals assign responsibility in advance to developers and deployers, or spread it across the system.
+- id: tigard-2021
+  answers: responsibility-gap
+  side: for
+  type: Denial
+  label: Tigard (2021)
+  gist: There is no gap. Our ordinary ways of holding people responsible are flexible enough to reach the people behind the machine.
+  sources:
+  - cite: 'Tigard, D. W. (2021). There is no techno-responsibility gap. Philosophy & Technology 34: 589–607.'
+    role: Source
+stands: Whether there is a gap at all is disputed. If there is one, it widens as models act through tools and long chains of steps. Common proposals assign responsibility in advance to developers and deployers, or spread it across the system.
 next:
 - row: '10.01'
   why: decisions that should not be delegated

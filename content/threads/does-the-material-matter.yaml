@@ -19,6 +19,12 @@ moves:
   type: Theory
   row: '5.06'
   gist: On IIT, consciousness is intrinsic cause–effect structure, and conventional digital hardware has very little of it, whatever software it runs.
+- id: unfolding-argument
+  answers: iits-verdict-on-digital-hardware
+  side: for
+  type: Objection
+  row: '5.12'
+  gist: A network with feedback can be matched, output for output, by one without. No test could show that only one of them is conscious, so a theory that says so is false or not science.
 - id: fading-and-dancing-qualia
   answers: biological-naturalism
   side: for
@@ -31,6 +37,15 @@ moves:
   type: Epistemic limit
   row: '5.11'
   gist: If consciousness is physical, nothing we could observe would tell whether a functionally identical but physically different system shares it.
+- id: godfrey-smith-2016
+  answers: fading-and-dancing-qualia
+  side: against
+  type: Reply
+  label: Godfrey-Smith (2016)
+  gist: What neurons do as living cells, down to their fine-grained activity, may matter to mind. If so, a silicon part would not be a functional duplicate.
+  sources:
+  - cite: 'Godfrey-Smith, P. (2016). Mind, matter, and metabolism. Journal of Philosophy 113(10): 481–506. Argues that the fine-grained physical activity of living cells matters for mind. Preprint: https://petergodfreysmith.com/metazoan.net/Mind_Matter_Metabolism_PGS_2015_preprint.htm'
+    role: Source
 stands: The dispute turns on whether consciousness depends on what a system does or on what it is made of. Critics of IIT note that it also implies some simple but highly integrated systems would be conscious.
 next:
 - row: '4.09'

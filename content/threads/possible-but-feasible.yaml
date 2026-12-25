@@ -13,13 +13,28 @@ moves:
   type: Problem
   row: '3.05'
   gist: After each action a system must settle what has changed and what is relevant, and no rule set seems to discharge that burden.
+- id: situated-robotics
+  answers: frame-problem
+  side: for
+  type: Change of approach
+  row: '4.06'
+  gist: The problem comes from keeping an inner model up to date. Let the robot check the world instead.
 - id: intractability-of-learning
   answers: claim
   side: against
   type: Complexity result
   row: '3.04'
   gist: Under their formalization, learning human-level capacities from data is intractable in general, so scaling alone cannot be expected to get there.
-stands: 'Both arguments grant that machine thought is possible and dispute whether it is achievable. Replies come from other clusters: situated robotics for the frame problem; for intractability, doubts that worst-case results apply to the data and tasks actually faced.'
+- id: guerzhoy-2024
+  answers: intractability-of-learning
+  side: for
+  type: Objection to the proof
+  label: Guerzhoy (2024)
+  gist: The proof assumes too much about how the data are distributed, and leaves out the built-in leanings that make real learning systems work.
+  sources:
+  - cite: Guerzhoy, M. (2024). Barriers to complexity-theoretic proofs that achieving AGI using machine learning is intractable. arXiv:2411.06498. Argues that the proof depends on an unjustified assumption about how the data are distributed, and that a repaired proof would need a precise definition of “human-like” and an account of learning systems’ inductive biases. https://arxiv.org/abs/2411.06498
+    role: Source
+stands: Both arguments grant that machine thought is possible and dispute whether it is achievable. The frame problem has had both logical and robotic answers, though the general question of relevance is open. The intractability proof has been challenged, and showing that a proof fails does not show that the goal can be reached.
 next:
 - row: '4.06'
   why: situated robotics as an answer to the frame problem

@@ -55,19 +55,38 @@ moves:
   type: Stress test
   row: '7.11'
   gist: Performance drops under irrelevant changes and added complexity, which looks like pattern matching rather than reasoning.
+- id: lawsen-2025
+  answers: reasoning-or-pattern-matching
+  side: for
+  type: Objection
+  label: Lawsen (2025)
+  gist: 'Part of the later evidence may come from the test itself: output limits, and puzzles with no solution scored as failures.'
+  explain: This answers the follow-up study on hard puzzles, not the original finding about altered math problems.
+  sources:
+  - cite: Lawsen, A. (2025). Comment on “The illusion of thinking…”. arXiv:2506.09250. Argues the reported collapse reflects experimental design (output-token limits, unsolvable River Crossing instances, scoring that cannot tell failure from truncation). The first version circulated as “The illusion of the illusion of thinking” with Claude Opus credited as first author; the current arXiv version lists Lawsen alone, in line with arXiv policy. https://arxiv.org/abs/2506.09250
+    role: Source
 - id: limits-of-transformers
   answers: claim
   side: against
   type: Formal limit
   row: '7.10'
   gist: Fixed-depth transformers cannot compute some functions without growing, though chain-of-thought relaxes some limits.
+- id: merrill-sabharwal-2024
+  answers: limits-of-transformers
+  side: for
+  type: Reply
+  label: Merrill & Sabharwal (2024)
+  gist: Letting the model write out intermediate steps extends what it can compute.
+  sources:
+  - cite: Merrill, W., & Sabharwal, A. (2024). The expressive power of transformers with chain of thought. ICLR 2024. Chain-of-thought steps extend what transformers can compute. https://arxiv.org/abs/2310.07923
+    role: Source
 - id: formal-vs-functional-competence
   answers: sparks-of-agi
   side: reframe
   type: Distinction
   row: '7.05'
   gist: Separate formal competence (strong) from functional competence (uneven); running them together causes over- and under-attribution.
-stands: The capabilities are real but uneven and sensitive to how a task is posed. Whether scale yields general reasoning is partly an empirical question and partly a question about what counts as reasoning and whether the tasks measure it.
+stands: Several of the studies on both sides come from companies that build or compete with these models. The capabilities are real but uneven and sensitive to how a task is posed. Whether scale yields general reasoning is partly an empirical question and partly a question about what counts as reasoning and whether the tasks measure it.
 next:
 - row: '3.04'
   why: intractability

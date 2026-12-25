@@ -19,24 +19,38 @@ moves:
   type: Dissolution
   row: '2.11'
   gist: There is no further fact. Having beliefs is being well predicted by the intentional stance.
+  explain: It rejects the distinction behind the objection. If all meaning depends on interpretation, machines are not a special case.
 - id: symbol-grounding-problem
   answers: claim
   side: against
   type: Problem
   row: '2.13'
   gist: Meanings in a pure symbol system are parasitic on ours, like a Chinese–Chinese dictionary. Only symbols grounded in sensorimotor categories, which a robot could have, mean something to the system.
+  explain: 'It turns Searle’s complaint into a research question: what would connect symbols to the world, so that their meaning does not depend on us?'
 - id: naturalized-semantics
   answers: original-vs-derived-content
   side: for
   type: Naturalization
   row: '2.12'
   gist: Causal and historical relations to the world fix content, and a machine could stand in them.
+- id: swampman
+  answers: naturalized-semantics
+  side: reframe
+  type: Test case
+  row: '2.15'
+  gist: An exact copy of a person, made by chance, has no history. Does it mean anything by its words? If you say yes, history is not what fixes meaning.
 - id: wittgenstein-on-machines-think
   answers: claim
   side: reframe
   type: Conceptual remark
   row: '2.14'
   gist: '“A machine cannot think” is not an empirical claim: we say “thinks” of human beings and what resembles them, so the question concerns our concepts.'
+- id: putnams-ant
+  answers: claim
+  side: against
+  type: Thought experiment
+  row: '2.16'
+  gist: An ant’s trail that looks like Churchill does not depict him. Words that fit a conversation do not refer to anything without contact with the world.
 stands: 'Grounding is the question that language models revived: can text alone ground meaning? Naturalized semantics and the intentional stance offer different routes to yes.'
 next:
 - row: '7.02'

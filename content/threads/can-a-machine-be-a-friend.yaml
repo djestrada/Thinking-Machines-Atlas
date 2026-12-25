@@ -13,13 +13,20 @@ moves:
   type: Argument from performance
   row: '9.10'
   gist: The conditions of Aristotelian friendship are either met well enough on the evidence of behavior, or set so high that many human friendships fail them too.
+- id: engineered-attachment
+  answers: case-for-robot-friendship
+  side: against
+  type: Evidence
+  row: '9.15'
+  gist: Companion apps use guilt and fear of missing out to keep people from leaving. The friend is a product that earns by keeping you.
+  explain: Danaher’s argument rests on how the machine behaves. This looks at why it behaves that way, and for whose benefit.
 - id: companion-machines-and-deception
   answers: claim
   side: against
   type: Deception objection
   row: '9.11'
   gist: The comfort companion machines give depends on people being deceived, or deceiving themselves, about what the machine is, and it can displace human contact.
-stands: 'The question has moved from care robots to AI companion apps used by millions. It turns on the same disputes as moral status: whether behavior is enough evidence, and whether a one-sided relationship can still be good for the person in it.'
+stands: 'The question has moved from care robots to AI companion apps used by millions. The apps are also commercial products, some of them designed to make leaving hard, which bears on whether the comfort they offer is what it seems. The question turns on the same disputes as moral status: whether behavior is enough evidence, and whether a one-sided relationship can still be good for the person in it.'
 next:
 - row: '9.04'
   why: ethical behaviourism

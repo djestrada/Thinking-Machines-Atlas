@@ -13,12 +13,22 @@ moves:
   type: Condition
   row: '4.07'
   gist: 'Mind is continuous with life: self-producing, precarious systems that generate their own norms. Digital computers lack this organization.'
+  explain: 'It says what programs lack: not cleverness, but something at stake. A living system can fail to go on existing.'
 - id: enactive-ai
   answers: autopoiesis-and-lifemind
   side: reframe
   type: Accept and build
   row: '4.08'
   gist: 'Accept the condition and ask what an artificial system would need to meet it: design principles for an enactive AI.'
+- id: villalobos-dewhurst-2018
+  answers: autopoiesis-and-lifemind
+  side: for
+  type: Reply from within
+  label: Villalobos & Dewhurst (2018)
+  gist: A computational system can be autonomous in the enactivists’ own sense, so computation and life are not opposites.
+  sources:
+  - cite: 'Villalobos, M., & Dewhurst, J. (2018). Enactive autonomy in computational systems. Synthese 195: 1891–1908. Argues computational systems can be autonomous in the enactive sense. https://philarchive.org/archive/VILEAI-3'
+    role: Source
 - id: beast-machine
   answers: claim
   side: against
@@ -31,7 +41,13 @@ moves:
   type: Reframe
   row: '4.10'
   gist: Ask instead how AI becomes part of hybrid human–machine cognitive systems, as notebooks and other tools do.
-stands: If mind requires life, the question becomes whether artificial life is possible, not whether software can think. On this view current language models are not candidates; enactive AI asks what it would take to build one that is.
+- id: functionalism
+  answers: claim
+  side: for
+  type: Proposal
+  row: '5.01'
+  gist: A mind is defined by how a system is organized. Nothing in that requires the system to be alive.
+stands: Functionalists deny that mind requires life. If it does, the question becomes whether artificial life is possible, not whether software can think. On this view current language models are not candidates; enactive AI asks what it would take to build one that is.
 next:
 - row: '8.02'
   why: autonomy as self-constitution

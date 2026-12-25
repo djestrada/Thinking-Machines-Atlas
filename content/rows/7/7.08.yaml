@@ -7,7 +7,7 @@ arg: Sparks of AGI
 target: General intelligence
 scope: LLMs
 family: F16
-summary: Bubeck and colleagues report early experiments (March 2023) with a pre-release version of GPT-4 across diverse tasks, and argue that its breadth and depth of capability justify viewing it as an early, incomplete form of general intelligence. The report is an informal set of examples, not a controlled evaluation.
+summary: Bubeck and colleagues at Microsoft, a major investor in GPT-4’s maker OpenAI, report early experiments (March 2023) with a pre-release version of GPT-4 across diverse tasks, and argue that its breadth and depth of capability justify viewing it as an early, incomplete form of general intelligence. The report is an informal set of examples, not a controlled evaluation.
 orig: 'Bubeck, S., Chandrasekaran, V., Eldan, R., Gehrke, J., Horvitz, E., Kamar, E., Lee, P., Lee, Y. T., Li, Y., Lundberg, S., Nori, H., Palangi, H., Ribeiro, M. T., & Zhang, Y. (2023). Sparks of artificial general intelligence: Early experiments with GPT-4. arXiv:2303.12712. https://arxiv.org/abs/2303.12712'
 link: https://arxiv.org/abs/2303.12712
 further: []

@@ -37,7 +37,13 @@ moves:
   type: Other starting point
   row: '10.11'
   gist: Shinto cosmograms give non-human entities, machines included, real roles in collective life.
-stands: These traditions move the question from what a machine has to how it is related to others, which converges with the relational views of moral status.
+- id: debunking-robot-rights
+  answers: claim
+  side: against
+  type: Refusal
+  row: '9.16'
+  gist: Machines come out of human life and are part of it, but they are not candidates for personhood. Asking whether they are hides what they are used to do to people.
+stands: 'These traditions move the question from what a machine has to how it is related to others, which converges with the relational views of moral status. Birhane and colleagues start from a similar picture of mind and reach the opposite conclusion: machines have no place among persons.'
 next:
 - row: '9.03'
   why: social-relational approaches

@@ -1,0 +1,28 @@
+id: '1.19'
+cluster: '1'
+thread: Before Turing
+order: 0
+stance: Against
+arg: Descartes’s language test
+target: Reason; thought
+scope: Machines generally
+family: F01
+summary: Descartes says that a machine built to look and act like us could still be told apart in two ways. It could not arrange words in answer to whatever is said to it, as even the least able person can, and it would fail at some of the tasks that reason lets us turn to. Reason is a universal instrument, while a machine needs a particular arrangement for each task. So he thinks no machine could do this, but he also treats open-ended conversation as the sign of a mind, which is the idea Turing’s test builds on.
+orig: 'Descartes, R. (1637). Discourse on the Method, Part Five. Passage and discussion in Oppy & Dowe, The Turing Test, Stanford Encyclopedia of Philosophy: https://plato.stanford.edu/archives/fall2021/entries/turing-test/'
+link: https://plato.stanford.edu/archives/fall2021/entries/turing-test/
+further:
+- 'Gunderson, K. (1964). The imitation game. Mind 73: 234–245. An early comparison of Turing and Descartes, according to the Stanford Encyclopedia entry.'
+resp:
+- Turing (1.01) accepts that open conversation is a good test and predicts that machines will come to pass it.
+- The Stanford Encyclopedia entry reports archival evidence that Turing knew of Descartes’s language test when he wrote his 1950 paper. https://plato.stanford.edu/archives/fall2021/entries/turing-test/
+note: 'Ask students what Descartes should say if a machine did pass: that it thinks, or that conversation was never a sure sign?'
+see_also:
+- '1.01'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the Stanford Encyclopedia entry, which quotes the passage.
+ver_detail: Added 25 Dec 2026. Checked against the Stanford Encyclopedia entry, which quotes the passage.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

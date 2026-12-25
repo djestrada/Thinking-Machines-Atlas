@@ -13,6 +13,7 @@ moves:
   type: Proposal
   row: '5.01'
   gist: Mental states are defined by functional role, and the same organization can be realized in many substrates.
+  explain: This is the main philosophical support for machine minds. If organization is what matters, carbon has no privilege.
 - id: absent-and-inverted-qualia
   answers: multiple-realizability
   side: against
@@ -31,12 +32,31 @@ moves:
   type: Reductio
   row: '5.04'
   gist: Replace neurons one by one. If experience faded while behavior stayed the same, the subject would be wrong about their own experience without noticing.
+  explain: It asks the critic to say when experience goes. Any answer has the subject badly wrong about their own mind.
+- id: shoemaker-on-absent-qualia
+  answers: absent-and-inverted-qualia
+  side: for
+  type: Reply
+  label: Shoemaker (1975, 1981)
+  gist: If a state played the whole role of pain, including making you believe that you are in pain, it would be pain. Absent qualia are impossible, though inverted ones may not be.
+  sources:
+  - cite: 'Shoemaker, S. (1975). Functionalism and qualia. Philosophical Studies 27: 291–315; and (1981) Absent qualia are impossible—a reply to Block, Philosophical Review 90(4): 581–599. Argues that absent qualia are impossible, while allowing that inverted qualia may be compatible with functionalism.'
+    role: Source
 - id: universal-realizability
   answers: multiple-realizability
   side: against
   type: Triviality
   row: '5.07'
   gist: Almost any physical system implements almost any computation, so “implements the right program” explains nothing.
+- id: chalmers-on-implementation
+  answers: universal-realizability
+  side: for
+  type: Reply
+  label: Chalmers (1996)
+  gist: 'The mapping Putnam uses is too cheap. Implementing a program also requires the right counterfactuals: what the system would do in other states.'
+  sources:
+  - cite: 'Chalmers, D. J. (1996). Does a rock implement every finite-state automaton? Synthese 108(3): 309–333. Answers Putnam with a stricter, counterfactual account of implementation. https://consc.net/papers/rock.html'
+    role: Source
 stands: Functionalism is still the working assumption of most research on AI consciousness, but its critics push the problem down to the substrate or up to experience itself.
 next:
 - row: '6.09'

@@ -1,0 +1,27 @@
+id: '6.13'
+cluster: '6'
+thread: The hard problem
+order: 0
+stance: Against
+arg: Leibniz’s mill
+target: Perception; consciousness
+scope: Machines generally
+family: F03
+summary: Imagine a machine that could think and perceive, enlarged until you could walk inside it like a mill. You would find parts pushing one another and nothing that explains a perception. Leibniz concludes that perception cannot be explained mechanically and must be sought in a simple substance, not in a composite or a machine.
+orig: 'Leibniz, G. W. (1714). Monadology, §17. Passage and discussion in Leibniz’s Philosophy of Mind, Stanford Encyclopedia of Philosophy: https://plato.stanford.edu/entries/leibniz-mind/'
+link: https://plato.stanford.edu/entries/leibniz-mind/
+further: []
+resp:
+- 'The systems reply (2.02) applies here too: not finding understanding in any part does not show that the whole lacks it.'
+note: 'Compare the Chinese Room (2.01): both ask you to look inside and report what you find.'
+see_also:
+- '2.01'
+- '6.04'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the Stanford Encyclopedia entry, which quotes the passage.
+ver_detail: Added 25 Dec 2026. Checked against the Stanford Encyclopedia entry, which quotes the passage.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

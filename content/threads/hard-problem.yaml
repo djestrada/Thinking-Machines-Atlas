@@ -19,18 +19,38 @@ moves:
   type: Thought experiment
   row: '6.02'
   gist: A physical or functional duplicate with no experience seems conceivable, so organization does not entail experience.
+- id: dennett-on-zombies
+  answers: zombie-argument
+  side: for
+  type: Reply
+  label: Dennett (1995)
+  gist: People who say they can conceive of a zombie have not imagined it fully. Give it everything we do, think and say, and nothing is left to take away.
+  sources:
+  - cite: 'Dennett, D. C. (1995). The unimagined preposterousness of zombies. Journal of Consciousness Studies 2(4): 322–326.'
+    role: Source
 - id: knowledge-argument
   answers: claim
   side: against
   type: Thought experiment
   row: '6.03'
   gist: Mary knows every physical fact about colour vision yet learns something on first seeing red.
+- id: ability-hypothesis
+  answers: knowledge-argument
+  side: for
+  type: Reply
+  label: The ability hypothesis (Lewis, Nemirow)
+  gist: Mary gains an ability, to recognize, remember and imagine red. She does not learn a new fact.
+  explain: If Mary learns no new fact, there is no fact that physics left out. Jackson later gave up the argument himself.
+  sources:
+  - cite: 'Lewis (1988), What experience teaches; Nemirow (1990): the ability hypothesis.'
+    role: Source
 - id: hard-problem
   answers: claim
   side: against
   type: Diagnosis
   row: '6.04'
   gist: Explaining every function leaves open why there is experience at all. Functional success in AI would leave consciousness open.
+  explain: It separates explaining what a system does from explaining why there is anything it is like to be that system. Progress on the first may not touch the second.
 - id: heterophenomenology
   answers: hard-problem
   side: reframe
@@ -43,13 +63,20 @@ moves:
   type: Explain the illusion
   row: '6.06'
   gist: 'Experience as we describe it is an introspective illusion (on Graziano’s version, the brain’s model of its own attention). Explain the illusion, and the functional explanation is complete: nothing is left over.'
+  explain: 'It answers the hard problem by changing the question: why are we so sure there is something further to explain?'
 - id: searle-against-dennett
   answers: illusionism
   side: against
   type: Rejoinder
   row: '6.05'
   gist: 'Searle, against Dennett’s earlier version of this view: it explains consciousness away by denying its first-person existence.'
-stands: There is no consensus. For AI, the hard problem means that functional success would leave consciousness an open question; illusionism turns it into a question about whether a system models itself in the right way.
+- id: leibnizs-mill
+  answers: claim
+  side: against
+  type: Forerunner
+  row: '6.13'
+  gist: Walk around inside a thinking machine and you find parts pushing parts, and nothing that explains a perception.
+stands: There is no consensus. Each thought experiment has a standard reply, and philosophers still divide over whether the replies work. For AI, the hard problem means that functional success would leave consciousness an open question; illusionism turns it into a question about whether a system models itself in the right way.
 next:
 - row: '1.05'
   why: Jefferson’s objection to Turing

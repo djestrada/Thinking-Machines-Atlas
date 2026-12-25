@@ -13,12 +13,14 @@ moves:
   type: Counterexample
   row: '2.01'
   gist: Searle follows the program for Chinese by hand. Fluent answers come out; he understands none of it.
+  explain: Searle takes the place of the computer. If he can run the program without understanding, then running the program is not what understanding consists in.
 - id: systems-reply
   answers: chinese-room-argument
   side: for
   type: Redescription
   row: '2.02'
   gist: Searle in the room is one part of a system. The whole system understands.
+  explain: It accepts that the man understands nothing and denies that this matters, because he is only a part.
 - id: searles-rejoinder-to-systems-reply
   answers: systems-reply
   side: against
@@ -40,6 +42,7 @@ moves:
   type: Added condition
   row: '2.04'
   gist: Concede the room, but connect the program to cameras and motors.
+  explain: It gives up the claim that a program alone is enough. What is added is contact with the world.
 - id: searles-rejoinder-to-robot-reply
   answers: robot-reply
   side: against
@@ -82,12 +85,31 @@ moves:
   type: Formalization
   row: '2.08'
   gist: Programs are syntax, minds have semantics, and syntax is not sufficient for semantics.
+  explain: This is the argument without the story. Critics can no longer blame the thought experiment; they have to reject a premise.
 - id: computation-is-observer-relative
   answers: syntax-is-not-semantics
   side: against
   type: Generalization
   row: '2.09'
   gist: Nothing is a computer intrinsically; computation is relative to an observer.
+- id: chalmers-on-implementation
+  answers: computation-is-observer-relative
+  side: for
+  type: Reply
+  label: Chalmers (1996)
+  gist: To run a program, a system must have states that would have changed in the right ways on other inputs. A wall does not.
+  sources:
+  - cite: 'Chalmers, D. J. (1996). Does a rock implement every finite-state automaton? Synthese, 108(3), 309–333. https://doi.org/10.1007/BF00413692 (author’s copy: https://consc.net/papers/rock.html)'
+    role: Source
+- id: luminous-room
+  answers: syntax-is-not-semantics
+  side: for
+  type: Parallel case
+  label: The Churchlands’ luminous room
+  gist: Waving a magnet in a dark room makes no visible light, yet light is electromagnetic waves. That we can’t see how syntax could yield meaning doesn’t show that it can’t.
+  sources:
+  - cite: Churchland, P. M., & Churchland, P. S. (1990). Could a machine think? Scientific American 262(1). They argue that Searle’s third axiom, that syntax is not sufficient for semantics, is not known to be true and that the room gives no independent reason to believe it (the “luminous room” analogy).
+    role: Source
 stands: 'There is no agreed verdict on which reply works. The fight moves from programs to meaning: what would connect a system’s symbols to the world?'
 next:
 - row: '5.03'

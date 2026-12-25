@@ -1,0 +1,29 @@
+id: '10.16'
+cluster: '10'
+thread: Power and political economy
+order: 97
+stance: Against
+arg: 'Built without consent: the record of the rollout'
+target: Political economy; harms
+scope: Current AI
+family: F23
+summary: Large AI systems have been built by taking first and settling later. Anthropic agreed to pay $1.5 billion over books it had downloaded from pirate libraries, and similar suits against other companies continue. The International Energy Agency expects data centers to use about twice as much electricity by 2030, and warns that new contracts for gas power could lock in higher emissions for decades. Industry money has gone into US elections to replace state AI laws with a single federal rule. The people who bear these costs were mostly not asked, and describing the systems as emerging minds draws attention away from the decisions of the companies that built them.
+orig: JURIST (2026). Judge approves record $1.5 billion AI copyright settlement involving Anthropic. https://www.jurist.org/news/2026/07/judge-approves-record-1-5-billion-settlement-involving-anthropic/ S&P Global (2026), on the IEA’s World Energy Outlook 2026. https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea The Next Web (2026). What AI companies want for their midterm millions. https://thenextweb.com/news/ai-companies-super-pac-election-spending-midterms
+link: https://www.jurist.org/news/2026/07/judge-approves-record-1-5-billion-settlement-involving-anthropic/
+further:
+- International Energy Agency (2025). Energy and AI. https://www.iea.org/reports/energy-and-ai/executive-summary
+- In the Anthropic case the court treated training on lawfully bought books as fair use, and building a library from pirated copies as not. Anthropic makes Claude, which helped to build this Atlas.
+resp: []
+note: These are facts about conduct, not about machine minds. What do they imply about who should decide how such systems are used?
+see_also:
+- '10.03'
+- '10.12'
+- '10.13'
+todo: ''
+ver: Added 25 Dec 2026. News and agency reports, December 2026. This row will date quickly.
+ver_detail: Added 25 Dec 2026. News and agency reports, December 2026. This row will date quickly.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''
