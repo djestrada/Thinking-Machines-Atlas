@@ -1,0 +1,49 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: what-fixes-meaning
+title: What fixes meaning?
+clusters:
+- '2'
+order: 2
+claim: A machine’s symbols could mean something to the machine itself, not only to us.
+moves:
+- id: original-vs-derived-content
+  answers: claim
+  side: against
+  type: Distinction
+  row: '2.10'
+  gist: Artifacts’ meanings are derived from ours. Only minds have original intentionality.
+- id: intentional-stance
+  answers: original-vs-derived-content
+  side: reframe
+  type: Dissolution
+  row: '2.11'
+  gist: There is no further fact. Having beliefs is being well predicted by the intentional stance.
+- id: symbol-grounding-problem
+  answers: claim
+  side: against
+  type: Problem
+  row: '2.13'
+  gist: Meanings in a pure symbol system are parasitic on ours, like a Chinese–Chinese dictionary. Only symbols grounded in sensorimotor categories, which a robot could have, mean something to the system.
+- id: naturalized-semantics
+  answers: original-vs-derived-content
+  side: for
+  type: Naturalization
+  row: '2.12'
+  gist: Causal and historical relations to the world fix content, and a machine could stand in them.
+- id: wittgenstein-on-machines-think
+  answers: claim
+  side: reframe
+  type: Conceptual remark
+  row: '2.14'
+  gist: '“A machine cannot think” is not an empirical claim: we say “thinks” of human beings and what resembles them, so the question concerns our concepts.'
+stands: 'Grounding is the question that language models revived: can text alone ground meaning? Naturalized semantics and the intentional stance offer different routes to yes.'
+next:
+- row: '7.02'
+  why: the octopus test
+- row: '7.01'
+  why: meaning from patterns of use
+- row: '1.13'
+  why: Harnad’s robotic test
+- row: '9.03'
+  why: the relational route, for moral status

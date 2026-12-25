@@ -1,0 +1,47 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: testing-machines-for-consciousness
+title: Testing machines for consciousness
+clusters:
+- '6'
+order: 2
+claim: Scientific theories of consciousness can tell us whether an AI system is conscious.
+moves:
+- id: indicator-properties-method
+  answers: claim
+  side: for
+  type: Method
+  row: '6.09'
+  gist: Assume computational functionalism, derive indicators from leading theories, and check systems against them. No current system was a strong candidate.
+- id: global-workspace-theory-and-ai
+  answers: indicator-properties-method
+  side: for
+  type: Theory
+  row: '6.07'
+  gist: Consciousness as global broadcast in a limited workspace, which some say language agents partly approximate.
+- id: higher-order-theories-and-ai
+  answers: indicator-properties-method
+  side: for
+  type: Theory
+  row: '6.08'
+  gist: Consciousness as a system representing its own states, which could be built.
+- id: could-an-llm-be-conscious
+  answers: claim
+  side: for
+  type: Application
+  row: '6.10'
+  gist: 'Weighing the evidence: current LLMs are unlikely candidates, but their successors are serious ones.'
+- id: gaming-problem
+  answers: could-an-llm-be-conscious
+  side: against
+  type: Objection
+  row: '6.11'
+  gist: Systems trained on human data can reproduce the behavioral markers we rely on without the thing they mark.
+stands: The method is the field’s main tool, but it inherits the contested assumption of functionalism and needs markers, such as deep computational ones, that training cannot fake.
+next:
+- row: '5.01'
+  why: the assumption it inherits
+- row: '9.07'
+  why: the welfare policy built on it
+- row: '1.15'
+  why: how easily the markers are produced

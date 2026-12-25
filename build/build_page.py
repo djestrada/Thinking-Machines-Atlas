@@ -3,7 +3,7 @@ Writes _out/index_fragment.html (the page body, used for the single-file copy) a
 site/index.html (a complete document, with doctype and viewport, for GitHub Pages)."""
 s = open("build/index_src.html").read()
 old = open("build/oldmap.js").read().replace('  drawLocator(svg, k, CM.right + 6, 16, 270, others);\n', '').replace('const CM = { W: 1290,', 'const CM = { W: 1020,') \
-    .replace('if (state.view === "overview" || !CM.nodeEls) return;', 'if (state.view === "overview" || !CM.nodeEls || D.ex[state.view.slice(1)]) return;')
+    .replace('if (state.view === "overview" || !CM.nodeEls) return;', 'if (state.view === "overview" || !CM.nodeEls || (D.tc[state.view.slice(1)] || []).length) return;')
 frag = s.replace('/*OLDMAP*/', old)
 import json, re
 n_rows = len(json.load(open("site/data.json"))["rows"])

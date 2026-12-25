@@ -1,0 +1,53 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: embodied-understanding
+title: Can artificial systems have embodied intelligence?
+clusters:
+- '4'
+order: 1
+claim: Artificial systems can have the embodied, situated intelligence that phenomenology describes.
+moves:
+- id: phenomenology-of-embodiment
+  answers: claim
+  side: reframe
+  type: Background (applied by Dreyfus)
+  row: '4.01'
+  gist: Perception and skill come from a lived body engaged with a world, not from internal representations.
+- id: dreyfuss-critique
+  answers: claim
+  side: against
+  type: Critique
+  row: '4.02'
+  gist: Expertise rests on know-how and background practices that rules and facts cannot capture, so rule-based AI cannot be generally intelligent.
+- id: heideggerian-critiques
+  answers: claim
+  side: against
+  type: Critique from within
+  row: '4.03'
+  gist: 'Winograd and Flores: design built on the representational view misunderstands understanding, which is grounded in being-in-the-world.'
+- id: situated-non-representational-ai
+  answers: dreyfuss-critique
+  side: for
+  type: Change of approach
+  row: '4.06'
+  gist: Drop the central world model. Layered reactive systems coupled to their surroundings can behave intelligently; the world is its own best model.
+- id: heideggerian-ai-is-possible
+  answers: dreyfuss-critique
+  side: for
+  type: Turn the critique
+  row: '4.04'
+  gist: Embodied, embedded robotics carries out Heidegger’s critique of classical AI. A properly Heideggerian AI is possible.
+- id: fuchs-no-living-partner
+  answers: claim
+  side: against
+  type: Deeper condition
+  row: '4.05'
+  gist: Understanding someone needs a living, feeling partner who shares a bodily form of life. Assembled systems can only simulate it.
+stands: Much of Dreyfus’s critique of rule-based AI is now widely granted. The dispute is whether embodied and learning systems answer it, or whether understanding needs life itself.
+next:
+- row: '3.05'
+  why: the frame problem
+- row: '2.04'
+  why: the robot reply
+- row: '10.06'
+  why: feminist epistemology draws on this critique

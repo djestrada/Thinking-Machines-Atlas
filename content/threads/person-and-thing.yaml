@@ -1,0 +1,47 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: person-and-thing
+title: Where is the line between person and thing?
+clusters:
+- '10'
+order: 2
+claim: Machines could have a place among persons.
+moves:
+- id: critique-of-anthropocentrism
+  answers: claim
+  side: reframe
+  type: Critique of the test
+  row: '10.08'
+  gist: Property-based criteria admit only human-like beings, so the answer is fixed before the machine is considered.
+- id: cyborg-and-posthumanist-critiques
+  answers: claim
+  side: reframe
+  type: Reframe
+  row: '10.07'
+  gist: The human/machine boundary is a political construction, and minds are not individual possessions.
+- id: indigenous-kinship-and-ubuntu
+  answers: claim
+  side: reframe
+  type: Other starting point
+  row: '10.09'
+  gist: Indigenous kinship and Ubuntu locate personhood in relations, not individual capacities.
+- id: robots-have-buddha-nature
+  answers: claim
+  side: for
+  type: Affirmation
+  row: '10.10'
+  gist: Buddha-nature is present in all things, the machines people build included.
+- id: techno-animism-in-japan
+  answers: claim
+  side: reframe
+  type: Other starting point
+  row: '10.11'
+  gist: Shinto cosmograms give non-human entities, machines included, real roles in collective life.
+stands: These traditions move the question from what a machine has to how it is related to others, which converges with the relational views of moral status.
+next:
+- row: '9.03'
+  why: social-relational approaches
+- row: '8.05'
+  why: distributed agency
+- row: '2.11'
+  why: the intentional stance

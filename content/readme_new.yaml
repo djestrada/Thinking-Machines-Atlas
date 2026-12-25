@@ -64,7 +64,7 @@
 - - text
   - 'Kernel and Families: an interpretation of the debate’s structure, drafted by Claude. The Kernel names the five questions (Q0 to Q4) that the clusters answer; each Family groups arguments that make the same move in different clusters. Both match the Atlas overview.'
 - - text
-  - 'Exchanges: the Atlas exchanges as a table. Each has a contested claim and a series of moves that affirm, reframe or deny it. A row’s stance is relative to its cluster’s question, but its side in an exchange is relative to that exchange’s claim, so the two can differ: connectionism is For machine minds but denies that thinking is symbol manipulation.'
+  - 'Threads: the Atlas threads as a table, one row per move. Each thread has a contested claim; every move answers the claim or an earlier move (the Answers column), and is indented under it. A row’s stance is relative to its cluster’s question, but its side in a thread is relative to that thread’s claim, so the two can differ: connectionism is For machine minds but denies that thinking is symbol manipulation.'
 - - text
   - 'AI on AI: each AI model’s own assessment, in the same template: the arguments it finds strongest and least convincing, where it lands, and what follows. Models are listed alphabetically, and each entry says how it was collected. Each model is an interested party, and models agreeing does not make them right. Claude built the table and the Atlas, so its picks are the least independent.'
 - - text

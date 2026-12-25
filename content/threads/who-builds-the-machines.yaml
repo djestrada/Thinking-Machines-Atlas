@@ -1,0 +1,71 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: who-builds-the-machines
+title: Can the question be asked apart from who builds the machines?
+clusters:
+- '10'
+order: 1
+claim: Whether machines think can be studied apart from who builds them, and why.
+moves:
+- id: weizenbaum-on-computer-reason
+  answers: claim
+  side: against
+  type: Limits of delegation
+  row: '10.01'
+  gist: What a machine can do does not settle what it should be allowed to do. Some decisions call for judgment, not calculation.
+- id: critique-of-anthropomorphism
+  answers: claim
+  side: against
+  type: Loaded vocabulary
+  row: '10.02'
+  gist: Calling AI systems intelligent, or saying they think and know, shapes what the public and researchers believe they are.
+- id: gendered-knowing-in-ai
+  answers: claim
+  side: against
+  type: Gendered knower
+  row: '10.06'
+  gist: AI builds in a model of the knower, of knowledge and of reason that is masculine, so bias is part of the design.
+- id: ai-as-ideology
+  answers: claim
+  side: against
+  type: Hidden labor and power
+  row: '10.03'
+  gist: Talk of intelligence hides the extraction, labor and power that produce AI systems.
+- id: critique-of-agi-discourse
+  answers: claim
+  side: against
+  type: Ideological roots
+  row: '10.04'
+  gist: The idea of AGI carries ideologies rooted in eugenics and techno-utopianism, and these steer research.
+- id: decolonial-critiques-of-ai
+  answers: claim
+  side: against
+  type: Colonial pattern
+  row: '10.05'
+  gist: Who defines intelligence, and who benefits from it, follows colonial patterns of extraction.
+- id: hype-as-distraction
+  answers: claim
+  side: against
+  type: Distraction
+  row: '10.12'
+  gist: 'Talk of thinking machines and superintelligence draws attention from documented harms of systems in use now: exploited labor, data taken without consent, concentrated power, discrimination.'
+- id: hidden-costs
+  answers: claim
+  side: against
+  type: Hidden costs
+  row: '10.13'
+  gist: Systems built from data and energy encode bias, extend surveillance and carry large environmental costs, which framing them as minds can hide.
+- id: whiteness-of-ai
+  answers: claim
+  side: against
+  type: Racialized imagery
+  row: '10.14'
+  gist: AI is mostly imagined as white, which ties machine intelligence to old racial hierarchies of intelligence and power.
+stands: Clusters 1 to 6 mostly proceed on this assumption without defending it, and these critiques deny it. They are not mainly about whether machines think, though some also deny it. What they share is the denial that the question can be answered neutrally. The concept of intelligence, the words used for machines and the decision to build them all serve interests, so examining those interests is part of answering it.
+next:
+- row: '11.08'
+  why: existential-risk discourse
+- row: '1.15'
+  why: the ELIZA effect
+- row: '4.02'
+  why: Dreyfus, on whom Adam draws

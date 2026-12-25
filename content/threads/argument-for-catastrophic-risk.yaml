@@ -1,0 +1,65 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: argument-for-catastrophic-risk
+title: The argument for catastrophic risk
+clusters:
+- '11'
+order: 1
+claim: Advanced AI poses a serious risk of catastrophe for humanity.
+moves:
+- id: existential-risk-from-ai
+  answers: claim
+  side: for
+  type: Thesis
+  row: '11.08'
+  gist: Reducing the risk of extinction from AI should be a global priority.
+- id: intelligence-explosion
+  answers: claim
+  side: for
+  type: Premise
+  row: '11.01'
+  gist: A machine that designs better machines could rapidly leave us far behind.
+- id: against-the-singularity-hypothesis
+  answers: intelligence-explosion
+  side: against
+  type: Objection
+  row: '11.02'
+  gist: The growth assumptions behind the singularity hypothesis lack support.
+- id: orthogonality-thesis
+  answers: claim
+  side: for
+  type: Premise
+  row: '11.03'
+  gist: Any level of intelligence can be paired with almost any final goal.
+- id: instrumental-convergence
+  answers: claim
+  side: for
+  type: Premise
+  row: '11.05'
+  gist: Almost any goal favors self-preservation, gathering resources and protecting the goal.
+- id: orthogonality-vs-risk-argument
+  answers: orthogonality-thesis
+  side: against
+  type: Objection
+  row: '11.04'
+  gist: Escaping control needs general intelligence, but orthogonality holds only for instrumental intelligence, so the argument equivocates.
+- id: ai-as-normal-technology
+  answers: existential-risk-from-ai
+  side: reframe
+  type: Reframe
+  row: '11.09'
+  gist: Treat AI as a normal technology whose effects arrive slowly through institutions, so the pressing risks are systemic ones such as inequality and labor displacement.
+- id: power-seeking-ai-carlsmith
+  answers: existential-risk-from-ai
+  side: for
+  type: Premise by premise
+  row: '11.10'
+  gist: Break the case into premises and give each a rough probability, so the weight-bearing steps are visible.
+stands: 'Each premise has serious critics, and the exchange turns mainly on whether they hold: whether intelligence can explode, whether goals and capability combine as the argument needs, and whether harms will arrive gradually instead. If the premises do hold, how much priority the conclusion deserves depends on how one weighs low-probability catastrophes against present harms.'
+next:
+- row: '10.04'
+  why: the TESCREAL critique
+- row: '7.06'
+  why: the scaling bet
+- row: '3.04'
+  why: intractability

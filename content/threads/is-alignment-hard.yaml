@@ -1,0 +1,38 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: is-alignment-hard
+title: Is alignment hard?
+clusters:
+- '11'
+order: 2
+claim: Getting AI systems to pursue what we intend is a hard, unsolved problem.
+moves:
+- id: alignment-problem
+  answers: claim
+  side: for
+  type: Problem
+  row: '11.06'
+  gist: Values are hard to specify, and powerful systems pursuing misspecified objectives can cause harm.
+- id: deceptive-alignment
+  answers: alignment-problem
+  side: for
+  type: Extension
+  row: '11.07'
+  gist: Training can produce internal optimizers whose goals diverge from the training objective, and which may behave deceptively.
+- id: belrose-pope-2024
+  answers: deceptive-alignment
+  side: against
+  type: Objection
+  label: Belrose & Pope (2024)
+  sources:
+  - row: '11.07'
+    role: Discussed in
+  gist: The case for deceptive goals counts possible goals, which says little about which solutions training actually finds.
+stands: Specification problems are well documented in current systems. Whether they scale into catastrophic misalignment is the disputed step, and it is where critics of the argument for catastrophic risk push back.
+next:
+- row: '8.04'
+  why: the responsibility gap
+- row: '7.13'
+  why: interpretability as a check
+- row: '10.01'
+  why: decisions that should not be delegated

@@ -1,0 +1,53 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: what-grounds-moral-status
+title: What grounds moral status?
+clusters:
+- '9'
+order: 1
+claim: An AI system could have moral status.
+moves:
+- id: sentientism
+  answers: claim
+  side: for
+  type: Criterion
+  row: '9.01'
+  gist: Status follows the capacity to suffer, whatever the substrate.
+- id: personhood-and-rational-agency
+  answers: claim
+  side: against
+  type: Stricter criterion
+  row: '9.02'
+  gist: Status requires rational agency, autonomy and self-awareness; current AI plausibly lacks them, so it lacks full status for now.
+- id: ethical-behaviourism
+  answers: claim
+  side: for
+  type: Rule of evidence
+  row: '9.04'
+  gist: Behavior is our only access to these properties, so a robot that behaves like a being with status warrants like treatment.
+- id: social-relational-status
+  answers: sentientism
+  side: reframe
+  type: Reframe
+  row: '9.03'
+  gist: Status is constituted in social relations and practices, not discovered as a hidden property.
+- id: self-reports-as-evidence
+  answers: ethical-behaviourism
+  side: reframe
+  type: Better evidence
+  row: '9.14'
+  gist: 'Make self-reports usable: train models to report checkable facts about themselves, then test whether the skill carries over to questions about experience.'
+- id: digital-minds-shulman-bostrom
+  answers: sentientism
+  side: for
+  type: Stronger claims
+  row: '9.13'
+  gist: Digital minds could gain more well-being from the same resources, or outnumber us, so fair terms of coexistence need planning now.
+stands: Property views make the answer depend on unresolved questions about consciousness; relational views make it depend on practice.
+next:
+- row: '6.04'
+  why: the hard problem
+- row: '6.11'
+  why: behavior can be gamed
+- row: '10.08'
+  why: the critique of property-based thinking

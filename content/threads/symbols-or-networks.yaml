@@ -1,0 +1,53 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: symbols-or-networks
+title: Symbols or networks?
+clusters:
+- '5'
+order: 3
+claim: Thinking is computation over structured symbols.
+moves:
+- id: computationalism
+  answers: claim
+  side: for
+  type: Proposal
+  row: '5.08'
+  gist: A physical symbol system has the necessary and sufficient means for general intelligence; thinking is computation in a language of thought.
+- id: connectionism
+  answers: claim
+  side: against
+  type: Rival architecture
+  row: '5.09'
+  gist: Cognition is the parallel activity of simple units with learned connection weights; knowledge is distributed, not stored as symbols.
+- id: systematicity-challenge
+  answers: connectionism
+  side: for
+  type: Objection to the rival
+  row: '5.10'
+  gist: Thought is systematic, and only representations with constituent structure explain that; networks either fail or merely implement symbols.
+- id: smolensky-1988
+  answers: systematicity-challenge
+  side: against
+  type: Reply
+  label: Smolensky (1988)
+  sources:
+  - row: '5.10'
+    role: Discussed in
+  gist: Networks can support structure-sensitive processing at a subsymbolic level without becoming classical.
+- id: lake-baroni-2023
+  answers: systematicity-challenge
+  side: against
+  type: Empirical reply
+  label: Lake & Baroni (2023)
+  sources:
+  - row: '5.10'
+    role: Discussed in
+  gist: A meta-learning network matches human systematic generalization on a novel task.
+stands: The debate shaped cognitive science for decades and returned with deep learning. Whether large neural networks generalize systematically, or need symbolic structure added, is still disputed.
+next:
+- row: '2.01'
+  why: the Chinese Room’s target
+- row: '4.02'
+  why: Dreyfus against symbolic AI
+- row: '7.11'
+  why: reasoning or pattern matching in LLMs

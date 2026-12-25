@@ -1,0 +1,41 @@
+# A thread: a contested claim and the moves that answer it, each indented under the move it answers.
+# Fields are explained in docs/threads.md. Thread and move ids are permanent once published: links use them.
+id: must-a-mind-be-alive
+title: Must a mind be alive?
+clusters:
+- '4'
+order: 2
+claim: Mind does not require life.
+moves:
+- id: autopoiesis-and-lifemind
+  answers: claim
+  side: against
+  type: Condition
+  row: '4.07'
+  gist: 'Mind is continuous with life: self-producing, precarious systems that generate their own norms. Digital computers lack this organization.'
+- id: enactive-ai
+  answers: autopoiesis-and-lifemind
+  side: reframe
+  type: Accept and build
+  row: '4.08'
+  gist: 'Accept the condition and ask what an artificial system would need to meet it: design principles for an enactive AI.'
+- id: beast-machine
+  answers: claim
+  side: against
+  type: Condition for consciousness
+  row: '4.09'
+  gist: Experience may depend on the predictive regulation of a living body. If so, conscious AI is unlikely along current trajectories, though more plausible as systems become more brain-like or life-like.
+- id: extended-mind-applied-to-ai
+  answers: claim
+  side: reframe
+  type: Reframe
+  row: '4.10'
+  gist: Ask instead how AI becomes part of hybrid human–machine cognitive systems, as notebooks and other tools do.
+stands: If mind requires life, the question becomes whether artificial life is possible, not whether software can think. On this view current language models are not candidates; enactive AI asks what it would take to build one that is.
+next:
+- row: '8.02'
+  why: autonomy as self-constitution
+- row: '5.05'
+  why: biological naturalism
+- row: '6.09'
+  why: the method the beast-machine view rejects

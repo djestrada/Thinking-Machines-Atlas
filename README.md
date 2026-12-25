@@ -10,7 +10,7 @@ A teaching map of the debate over whether machines can think, understand, feel, 
 - **Review workbook**, for checking the Atlas by hand: [review.html](https://djestrada.github.io/Thinking-Machines-Atlas/review.html)
 - **Text version**, for screen readers and AI models: [Atlas_as_text.md](https://djestrada.github.io/Thinking-Machines-Atlas/Atlas_as_text.md)
 
-The Atlas's overview follows five questions in order: Q0 who asks, and why; Q1 is there a fact of the matter; Q2 what would it take, and can computation supply it; Q3 how could we tell; Q4 what follows. Each cluster has a view of its exchanges: the claim in dispute, and the moves on each side. An AI on AI page compares how several AI models judge the arguments.
+The Atlas's overview follows five questions in order: Q0 who asks, and why; Q1 is there a fact of the matter; Q2 what would it take, and can computation supply it; Q3 how could we tell; Q4 what follows. Each cluster is a set of threads: the claim in dispute, then every move indented under the move it answers, with links where an argument continues in another thread or cluster. An AI on AI page compares how several AI models judge the arguments.
 
 ## Who made it
 
@@ -25,7 +25,8 @@ Created and edited by Daniel Estrada (NJIT). Drafted and built with Claude (Anth
 | `content/project.yaml` | Clusters and their questions, families of arguments, the five kernel questions |
 | `content/ai_models/` | Each AI model's AI on AI entry, the prompt used to collect them, and withdrawn entries |
 | `content/*.yaml` | The workbook README, the Kernel, Families and Existing surveys tabs, the changelog |
-| `content/atlas/` | The Atlas's own text: the overview (`overview.yaml`), the exchanges for each cluster (`exchanges/`), the Guide and the short names on chips |
+| `content/threads/` | One file per thread: a contested claim and its moves, each under the move it answers, with sources at each step. See [docs/threads.md](docs/threads.md) |
+| `content/atlas/` | The Atlas's own text: the overview (`overview.yaml`), the Guide and the short names on chips |
 | `build/` | The scripts that check `content/` and build the Atlas and the workbook |
 
 `content/` is the single source. Nothing in `site/` is edited by hand: every change to `main` rebuilds the site and publishes it.
