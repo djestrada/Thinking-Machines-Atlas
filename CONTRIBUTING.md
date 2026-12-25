@@ -50,7 +50,7 @@ These files carry the Atlas's interpretation of the debate, so changes to them d
 
 ## AI on AI entries
 
-New entries are collected blind: the model is given review copies with no other model's entries. Build them with `./build_review_copies.sh`, give the model the files in `_out/review/` with `AI_on_AI_prompt.md`, and import its answer with `scripts/import_template.py` (see `content/ai_models/README.md`).
+Every model is given the same request file, with no other model's entry in it. New entries are collected from the Actions tab or with the "Add an AI entry" issue form; [content/ai_models/README.md](content/ai_models/README.md) explains both. If you change the prompt, say so in the changelog, since it makes later entries harder to compare with earlier ones.
 
 ## License of contributions
 

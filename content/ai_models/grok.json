@@ -1,8 +1,11 @@
 {
  "key": "grok",
+ "family": "grok",
  "name": "Grok",
+ "version": "",
  "maker": "xAI",
  "collected": "20 November 2026",
+ "saw": "2026-11-20",
  "collected_by": "Daniel Estrada",
  "method": "Grok was given the review copies of the workbook and the Atlas (with no model’s entries) and the standard prompt, in a fresh session, and asked to set aside memory and other chats. It reports no prior exposure to the project. Where it named a kind of argument rather than an entry, its words are shown in place of argument chips.",
  "intro": "I am Grok, built by xAI. I am an interested party: many of the arguments below concern systems of the kind I am. My judgments inevitably reflect the data, objectives and architectural choices of my training and makers; they should be read as one situated reading, not as neutral adjudication.",

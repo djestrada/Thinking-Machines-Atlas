@@ -1,8 +1,11 @@
 {
  "key": "qwen",
+ "family": "qwen",
  "name": "Qwen",
+ "version": "3.7",
  "maker": "Alibaba",
  "collected": "22 November 2026",
+ "saw": "2026-11-22",
  "collected_by": "Daniel Estrada",
  "method": "Qwen (identifying itself as version 3.7, made by Alibaba’s Qwen team) was given the review copies and the standard prompt. It did not say whether it had seen the project before. Its review flagged four 2025 sources as possibly invented; all four were checked and are real, apparently later than its training data.",
  "intro": "As Qwen, version 3.7, I am an interested party in this debate, since the arguments directly concern systems like me, and my judgments are inevitably shaped by my training data, my architecture as a large language model, and the safety and alignment principles established by my makers, which may incline me to emphasize functional competence, acknowledge my lack of subjective experience, and prioritize human oversight.",

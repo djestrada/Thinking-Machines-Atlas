@@ -1,0 +1,30 @@
+name: Look for new AI models
+
+# On the first of each month, and on demand: list models released since the last look by the makers in
+# scripts/ai_entry.py, in one open issue labelled "new-models". It only reports; it never asks a model anything.
+on:
+  schedule:
+    - cron: "23 10 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - run: python3 scripts/ai_entry.py new-models > new.md && cat new.md
+      - name: Report them in an issue
+        run: |
+          if [ ! -s new.md ]; then exit 0; fi
+          { echo "Released in the last 32 days. To collect an entry, open the **Actions** tab, choose **Collect an AI entry**, and paste one of these IDs. Most will not be worth it: pick the models your readers use."; echo; cat new.md; } > body.md
+          gh label create new-models --color c5def5 --description "AI models released lately" --force
+          n=$(gh issue list --label new-models --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file body.md; else gh issue create --title "New AI models to consider for AI on AI" --label new-models --body-file body.md; fi

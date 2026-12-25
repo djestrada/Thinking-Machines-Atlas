@@ -9,29 +9,18 @@ Please treat this as a new, standalone task.
 - If your interface has memory or chat history turned on and you cannot set it aside, say so at the top of your reply.
 - If you have seen this project before, say so too.
 
-If you have web access, do not visit the live online version of the Atlas. It contains other models' entries. Work only from the attached files.
+If you have web access, do not visit the live online version of the Atlas. It contains other models' entries. Work only from this file.
 
-## What is attached
+## What this file contains
 
-1. **AI_arguments_table_review_copy.xlsx.** A workbook of more than 140 arguments for and against "thinking machines", in 11 clusters. Each argument has:
-   - a summary;
-   - sources and links;
-   - responses;
-   - a verification status.
+Everything you need is in this one file, below these instructions.
 
-   There are also tabs for:
-   - relations between arguments;
-   - the Kernel: five questions, Q0 to Q4, that organize the debate;
-   - families of arguments that make the same move;
-   - the threads shown in the Atlas, one row per move;
-   - verification;
-   - a changelog.
-2. **Atlas_of_Machine_Minds_review_copy.html.** An interactive diagram of the same material. Open it in a browser. The overview follows the five questions, and each cluster view shows its threads. In this copy, the AI on AI page shows only an empty template.
-3. **Atlas_diagram_as_text.md.** The same diagram as plain text: the overview with every argument's placement, the Q2 ladder and gate, and every thread with its moves. Use this file to review the diagram if you cannot open or fully read the HTML file.
+- **Document 1, the arguments.** More than 140 arguments for and against "thinking machines", in 11 clusters. Each has an ID, a stance on its cluster's question, a summary, its source, and responses and further reading where there are any.
+- **Document 2, the Atlas as text.** How the arguments are arranged: five questions, Q0 to Q4, with each argument placed under the answer it gives; the Q2 ladder and gate; and the threads, where each move is indented under the move it answers.
 
-Check that you can read each attached file in full. If your file reader cuts any file short, say which file and where it stops, and do not report the cut as an error in the documents.
+The file ends with the words "END OF FILE". If you cannot see them, say where the text stops, and do not report the cut as an error in the documents.
 
-The resource was compiled by Daniel Estrada, who teaches philosophy of AI at NJIT, with Claude (Anthropic). It is meant for students. Claude drafted most of the summaries and all of the diagram's structure, so treat both as one interpretation of the debate, open to criticism.
+The resource was compiled by Daniel Estrada, who teaches philosophy of AI at NJIT, with Claude (Anthropic). It is meant for students. Claude drafted most of the summaries and all of the structure, so treat both as one interpretation of the debate, open to criticism.
 
 ## Part 1: Review the documents
 
@@ -42,7 +31,7 @@ Before giving your own assessment, review the materials for **clarity, accuracy 
   - Misattributions, and wrong dates, titles or authors.
   - Links that point to the wrong work.
   - Placement errors: an argument filed under the wrong question, answer or side.
-- **Clarity.** Anything a student would find confusing in the workbook or the diagram, including labels, question wording and layout.
+- **Clarity.** Anything a student would find confusing, including labels, question wording and the order of the threads.
 - **Substance.**
   - Important arguments or responses that are missing.
   - Lopsided treatment of one side.

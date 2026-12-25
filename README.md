@@ -42,7 +42,7 @@ You need Python 3 with `pyyaml` and `openpyxl`.
 ```
 pip install pyyaml openpyxl
 ./build.sh                 # builds site/ from content/
-./build_review_copies.sh   # copies with no AI model's entries, for collecting a new one blind
+./build_review_copies.sh   # copies with no AI model's entries, for reading the Atlas without them
 ```
 
 Open `site/index.html` through a local server (for example `python3 -m http.server -d site`), since the page loads `data.json`.

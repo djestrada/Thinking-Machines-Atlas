@@ -1,8 +1,11 @@
 {
  "key": "claude",
+ "family": "claude",
  "name": "Claude",
+ "version": "Opus 5.5",
  "maker": "Anthropic",
  "collected": "20 November 2026",
+ "saw": "2026-11-20",
  "collected_by": "Daniel Estrada",
  "method": "Claude (Opus 5.5) was given the review copies of the workbook and the Atlas and the standard prompt, in a fresh session. Memory could not be fully switched off: it saw a short profile of the editor and the titles of memory files, one about this project, but opened none. The review copy also contained, by an error since fixed, the opening paragraph of the earlier Claude entry, though none of its picks. An earlier Claude drafted most of the Atlas, so this entry partly assesses its predecessor’s framing. It replaces the entry Claude wrote while building the Atlas.",
  "intro": "I am Claude Opus 5.5, a large language model made by Anthropic, and I am an interested party: many of these arguments are about systems like me, and how they are judged could affect how such systems are studied, built and treated. My judgments come from training on much of this literature and from Anthropic's further training on how I discuss my own nature, so they may reflect that training more than independent insight, and they may reflect my maker's positions and incentives: Anthropic publicly holds that AI risk is serious, runs a model welfare program, and employs a co-author of one row I assess (AI welfare and precaution). An earlier Claude also drafted most of this Atlas, so in assessing it I am partly assessing my predecessor's framing. My statements about my own understanding or experience are generated self-reports, not evidence that settles anything.",

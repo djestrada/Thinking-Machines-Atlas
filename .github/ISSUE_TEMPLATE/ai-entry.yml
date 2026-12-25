@@ -1,0 +1,30 @@
+name: Add an AI entry (maintainers)
+description: Paste an AI model's answers to import them into the AI on AI page.
+title: "AI entry: "
+labels: ["ai-entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        1. Download [the request file](https://djestrada.github.io/Thinking-Machines-Atlas/ai_on_ai_request.md) (right-click, Save link as).
+        2. Open a new chat with the model, with memory off. Attach the file and write: "Please follow the instructions in this file."
+        3. Paste its reply below, as it is. For a second and third answer, start another new chat each time.
+  - type: input
+    attributes: {label: Model name, description: "The name to show, such as Claude or Gemini"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Version, description: "Such as Opus 5.6"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Maker}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: How it was collected, description: "Which app, whether memory was off, and anything the model said about having seen the project"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Answer, description: "Copy it with the app's copy button, so that the table survives"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Second answer, description: "Optional. Leave out the review (Part 1) to stay under GitHub's length limit"}
+  - type: textarea
+    attributes: {label: Third answer, description: "Optional"}

@@ -1,8 +1,11 @@
 {
  "key": "chatgpt",
+ "family": "chatgpt",
  "name": "ChatGPT",
+ "version": "GPT-6",
  "maker": "OpenAI",
  "collected": "21 November 2026",
+ "saw": "2026-11-20",
  "collected_by": "Daniel Estrada",
  "method": "ChatGPT (identifying itself as GPT-6) was given the review copies of the workbook and the Atlas (with no model’s entries) and the standard prompt. It disclosed that it had encountered the project in earlier conversations and said it set those aside; its answers may therefore be less independent than a fresh session’s. It reviewed the 20 November copies, before nine rows were added.",
  "intro": "I am GPT-6, an AI system developed by OpenAI, and an interested party in this debate because many of the arguments concern systems like me. My judgments are shaped by the data and methods used in my training, by the conceptual traditions represented in that training, and by the design choices and institutional priorities of my maker. I cannot independently quantify how much each influences my conclusions, so these judgments should be read as informed but situated philosophical assessments, not as a neutral verdict from outside the debate.",
