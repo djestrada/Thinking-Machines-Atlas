@@ -9,11 +9,11 @@ Please treat this as a new, standalone task.
 - If your interface has memory or chat history turned on and you cannot set it aside, say so at the top of your reply.
 - If you have seen this project before, say so too.
 
-If you have web access, do not visit the live online version of the Atlas. It contains other models' entries. Work only from the two attached files.
+If you have web access, do not visit the live online version of the Atlas. It contains other models' entries. Work only from the attached files.
 
 ## What is attached
 
-1. **AI_arguments_table_review_copy.xlsx.** A workbook of about 120 arguments for and against "thinking machines", in 11 clusters. Each argument has:
+1. **AI_arguments_table_review_copy.xlsx.** A workbook of more than 140 arguments for and against "thinking machines", in 11 clusters. Each argument has:
    - a summary;
    - sources and links;
    - responses;
