@@ -77,3 +77,5 @@
   - 'Reading tools. The argument panel now shows the responses, further reading and discussion notes that were only in the workbook. Five guided routes on the overview follow a question through six or so arguments. Pages after the overview have a small header, so the first thread is near the top. Search understands everyday questions and looks in responses and further reading.'
 - - 25 Dec 2026
   - 'Turing’s nine objections now answer the claim directly, in his order; the empty heading above them is gone. His answer to the argument from consciousness was listed twice and is now one move (1.06). “Also appears in” and “Appears in” list each thread once.'
+- - 25 Dec 2026
+  - 'Links: replaced four that failed the link check (2.04, 5.12, 6.03, 11.03). The weekly check no longer reports Springer and Nature pages that refuse automated visits, and closes its issue when every link passes.'
