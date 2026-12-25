@@ -255,6 +255,13 @@ li.tm.flash > .tcard { animation: tflash 1.4s ease-out; }
 /* panel */
 aside { min-width: 0; }
 .panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; max-height: calc(100vh - 24px); overflow: auto; }
+.panel .shut { display: none; }
+/* below the two-column width the panel would sit under the whole page, so a chosen argument opens as a sheet at the foot of the screen */
+@media (max-width: 1239px) {
+  .panel.sheet { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 15; max-height: 62vh; border-radius: 12px 12px 0 0; border-width: 2px 0 0; border-top-color: var(--ink); padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 28px rgba(0,0,0,.22); }
+  .panel.sheet .shut { display: block; position: sticky; top: 0; float: right; min-height: 36px; padding: 4px 14px; font-family: var(--narrow); font-weight: 600; font-size: 14px; border: 1px solid var(--ink); border-radius: 18px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  body:has(.panel.sheet) { padding-bottom: 62vh; }
+}
 .panel .eyebrow { font-family: var(--narrow); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .panel h3 { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.25; margin: 6px 0 8px; text-wrap: balance; }
 .panel p { margin: 0 0 10px; font-size: 14.5px; }
@@ -623,7 +630,7 @@ const TH = {};          // thread id -> thread, built when the data loads
 const KIDS = {};        // thread id -> { move id or "claim": [moves answering it] }
 const ROLE_ROOT = { A: "Supports the claim", D: "Against the claim", M: "Reframes the question" };
 function roleOf(m, p) {
-  if (!p) return ROLE_ROOT[m.side];
+  if (!p || p.type === "Objections") return ROLE_ROOT[m.side]; // a heading move groups its children; they do not build on it
   if (m.side === "M") return "Reframes";
   if (p.side === m.side) return m.side === "A" ? "Builds on it, for the claim" : "Builds on it, against the claim";
   return m.side === "A" ? "Replies, for the claim" : "Replies, against the claim";
@@ -746,7 +753,7 @@ function fillExplain(det, t, m, p) {
   if (m.row) {
     const elsewhere = appearances(m.row).filter(a => !(a.t.id === t.id && a.m.id === m.id));
     if (elsewhere.length) parts.push(`<p><span class="k">Also appears in</span>${elsewhere.map(a => `<button type="button" class="lk" data-t="${a.t.id}" data-m="${a.m.id}">${esc(a.t.title)}${a.as === "source" ? " (as a source)" : ""}</button>`).join("; ")}</p>`);
-    parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in the side panel: links and family</button></p>`);
+    parts.push(`<p><button type="button" class="lk" data-sel="${m.row}">Open ${m.row} in full: links and family</button></p>`);
   }
   (m.see || []).forEach((x, i) => { const L = linkLabel(x); parts.push(`<p><span class="k">See also</span><button type="button" class="lk" data-see="${i}">${esc(L.nm)}</button>${x.why ? ` <span class="src">${esc(x.why)}</span>` : ""}</p>`); });
   det.innerHTML = parts.join("");
@@ -783,14 +790,16 @@ function sitsEl(k) {
 /* ---------------- detail panel ---------------- */
 function renderPanel() {
   const P = document.getElementById("panel");
+  P.classList.toggle("sheet", !!state.sel);
   if (state.sel) {
     const r = R[state.sel], f = D.fam.find(x => x.key === r.f);
     const rels = D.rel.filter(e => e.a === r.id || e.b === r.id);
     const ap = appearances(r.id);
-    P.innerHTML = `<div class="eyebrow"><span class="id" style="color:${hue(r.c)}">${r.id}</span><span class="stance" style="background:${ST[r.s]}">${r.s}</span><span>Cluster ${r.c} · ${esc(r.g)}</span></div>
+    P.scrollTop = 0;
+    P.innerHTML = `<button type="button" class="shut">Close</button><div class="eyebrow"><span class="id" style="color:${hue(r.c)}">${r.id}</span><span class="stance" style="background:${ST[r.s]}">${r.s}</span><span>Cluster ${r.c} · ${esc(r.g)}</span></div>
       <h3>${esc(r.a)}</h3><p>${esc(r.sum)}</p>${r.chk === 0 ? `<p class="src" style="font-style:italic">This summary is a paraphrase not yet checked against the source. Read the source before relying on it.</p>` : ""}
       <p class="src"><b>Target:</b> ${esc(r.t)}. <b>Scope:</b> ${esc(r.sc)}.</p>
-      <p class="src"><b>Original source:</b> ${esc(r.orig)}${r.link ? `<br><a href="${esc(r.link)}" target="_blank" rel="noopener">Primary link</a>` : ""}</p>
+      <p class="src"><b>Original source:</b> ${linkify(r.orig)}${r.link && !r.orig.includes(r.link) ? `<br><a href="${esc(r.link)}" target="_blank" rel="noopener">Primary link</a>` : ""}</p>
       ${f ? `<p class="src"><b>Family:</b> ${f.key} ${esc(f.name)}</p>` : ""}
       ${ap.length ? `<h4>Appears in (${ap.length})</h4><ul>${ap.map(x => `<li><button type="button" data-t="${x.t.id}" data-m="${x.m.id}"><span class="rl">${x.as === "move" ? esc(x.m.type) : "source for " + esc(mvName(x.m))}</span> <span class="nm">${esc(x.t.title)}</span></button></li>`).join("")}</ul>` : ""}
       ${rels.length ? `<h4>Links (${rels.length})</h4><ul>${rels.map(e => { const o = e.a === r.id ? e.b : e.a, out = e.a === r.id;
@@ -827,6 +836,7 @@ function renderPanel() {
     P.innerHTML = `<div class="eyebrow" style="color:${hue(c.k)}">Cluster ${c.k}</div><h3>${esc(c.name.replace(/^\d+\.\s*/, ""))}</h3>
       <p class="hint">${(D.tc[c.k] || []).length ? "Each thread starts from a contested claim; every move sits under the move it answers. “Explain this move” shows what it answers and the sources at that step. Arrows (→) and “Where the argument goes next” lead to other threads and clusters." : "This cluster is still drawn the older way: columns by stance, bands by group, lines for links inside the cluster."}</p>`;
   }
+  P.querySelectorAll(".shut").forEach(b => b.onclick = () => { if (state.sel) select(state.sel); });
   P.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const id = b.dataset.go; if (state.view !== "overview" && R[id].c !== state.view.slice(1)) go("c" + R[id].c, id); else select(id); });
   P.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("c" + b.dataset.open, state.sel));
   P.querySelectorAll("[data-aion]").forEach(b => b.onclick = () => go("claude"));

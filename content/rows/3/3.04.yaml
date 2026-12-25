@@ -12,12 +12,13 @@ orig: 'van Rooij, I. (2008). The tractable cognition thesis. Cognitive Science 3
 link: https://doi.org/10.1080/03640210801897856
 further: []
 resp:
+- 'Guerzhoy, M. (2024). Barriers to complexity-theoretic proofs that achieving AGI using machine learning is intractable. arXiv:2411.06498. Argues that the proof depends on an unjustified assumption about how the data are distributed, and that a repaired proof would need a precise definition of “human-like” and an account of learning systems’ inductive biases. https://arxiv.org/abs/2411.06498'
 - 'Complexity-based points about Blockhead: Aaronson (2013), see 1.12.'
 note: ''
 see_also: []
-todo: Find replies to van Rooij et al. (2024).
-ver: 'Pass 2 (checked via search): van Rooij (2008, DOI) and van Rooij et al. (2024, university repositories) confirmed. Cherniak from memory. Renumbered 19 Nov 2026 (previously 3.05). Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added.'
-ver_detail: 'Pass 2 (checked via search): van Rooij (2008, DOI) and van Rooij et al. (2024, university repositories) confirmed. Cherniak from memory. Renumbered 19 Nov 2026 (previously 3.05). Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added.'
+todo: 'Guerzhoy’s reply is reported as published in Computational Brain & Behavior (2026); confirm and add the DOI.'
+ver: 'Pass 2 (checked via search): van Rooij (2008, DOI) and van Rooij et al. (2024, university repositories) confirmed. Cherniak from memory. Renumbered 19 Nov 2026 (previously 3.05). Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added. Review (25 Dec 2026): Guerzhoy (2024) checked against the arXiv abstract and text.'
+ver_detail: 'Pass 2 (checked via search): van Rooij (2008, DOI) and van Rooij et al. (2024, university repositories) confirmed. Cherniak from memory. Renumbered 19 Nov 2026 (previously 3.05). Final citation pass (19 Nov 2026): remaining further-reading and response citations checked against publisher, repository or catalogue records where marked; links added. Review (25 Dec 2026): Guerzhoy (2024) checked against the arXiv abstract and text.'
 ver_status:
 - Bibliographic record confirmed
 - Checked against an abstract, encyclopedia entry or open copy

@@ -12,7 +12,7 @@ moves:
   side: against
   type: Challenge
   row: '6.01'
-  gist: Experience has a subjective point of view that objective accounts leave out, so we cannot know what it is like to be a bat, or a machine.
+  gist: Experience has a subjective point of view that objective accounts leave out, so it is unclear how we could know what it is like to be a bat, or a machine.
 - id: zombie-argument
   answers: claim
   side: against

@@ -11,12 +11,14 @@ summary: Self-reports are our main evidence about other minds, but a model’s r
 orig: Perez, E., & Long, R. (2023). Towards evaluating AI systems for moral status using self-reports. arXiv:2311.08576. https://arxiv.org/abs/2311.08576
 link: https://arxiv.org/abs/2311.08576
 further: []
-resp: []
+resp:
+- 'Lindsey, J. (2025). Emergent introspective awareness in large language models. Transformer Circuits; arXiv:2601.01828. Reports a limited, unreliable functional awareness of internal states in Claude models. The author works at Anthropic, which makes Claude. https://transformer-circuits.pub/2025/introspection/index.html'
+- 'Lederman, H., & Mahowald, K. (2026). Emergent introspection in AI is content-agnostic. arXiv:2603.05414. Replicates the effect in open models, but finds that models can detect that something was changed without reliably identifying what. https://arxiv.org/abs/2603.05414'
 note: ''
 see_also: []
 todo: ''
-ver: ''
-ver_detail: ''
+ver: 'Review (25 Dec 2026): Lindsey (2025) and Lederman & Mahowald (2026) checked against abstracts.'
+ver_detail: 'Review (25 Dec 2026): Lindsey (2025) and Lederman & Mahowald (2026) checked against abstracts.'
 ver_status:
 - Bibliographic record confirmed
 - Checked against an abstract, encyclopedia entry or open copy
