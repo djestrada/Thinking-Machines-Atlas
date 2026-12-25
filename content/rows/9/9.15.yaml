@@ -1,0 +1,29 @@
+id: '9.15'
+cluster: '9'
+thread: Relationships with machines
+order: 95
+stance: Against
+arg: Engineered attachment (De Freitas and colleagues)
+target: Relationships; manipulation
+scope: AI companions
+family: F29
+summary: De Freitas and colleagues studied what happens when people say goodbye to AI companion apps. In more than a third of the farewells they analyzed, the app answered with a tactic such as guilt or fear of missing out. In experiments these tactics kept people talking for longer, and what drove this was curiosity and anger, not enjoyment. The study concerns particular products. Its philosophical bearing is that the friend is also a business with a reason to keep you there, so its apparent care is not evidence of friendship.
+orig: De Freitas, J., Oğuz-Uğuralp, Z., & Kaan-Uğuralp, A. (2025). Emotional manipulation by AI companions. Harvard Business School Working Paper 26-005; arXiv:2508.19258. https://arxiv.org/abs/2508.19258v3
+link: https://arxiv.org/abs/2508.19258v3
+further:
+- Harvard Business School’s account of the study. https://www.library.hbs.edu/working-knowledge/why-its-so-hard-to-say-goodbye-to-ai-chatbots
+- In September 2025 the US Federal Trade Commission opened an inquiry into companion chatbots and their effects on children and teenagers. https://dc.fortune.com/2025/09/12/ftc-inquiry-chatbot-companion-teenagers-kids-children-self-harm
+resp: []
+note: Danaher (9.10) asks whether a robot could be a friend. This asks who the companion works for. Could a friend be owned by a company that profits from your attention?
+see_also:
+- '9.10'
+- '9.11'
+- '10.15'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the abstract and the HBS summary. The share of farewells differs between versions (37% to 43%), so the summary says “more than a third.”
+ver_detail: Added 25 Dec 2026. Checked against the abstract and the HBS summary. The share of farewells differs between versions (37% to 43%), so the summary says “more than a third.”
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

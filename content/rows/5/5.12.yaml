@@ -1,0 +1,28 @@
+id: '5.12'
+cluster: '5'
+thread: Integrated information theory
+order: 65
+stance: For
+arg: The unfolding argument (Doerig and colleagues)
+target: Consciousness
+scope: Machines generally
+family: F06
+summary: Any network with feedback can be “unfolded” into one without feedback that gives the same outputs for the same inputs. Theories such as IIT say the first may be conscious and the second is not, though no experiment on behavior or reports could tell them apart. Doerig and colleagues conclude that theories tying consciousness to causal structure are either false or outside science. If they are right, IIT’s verdict against digital computers loses its support. That does not show that computers are conscious.
+orig: 'Doerig, A., Schurger, A., Hess, K., & Herzog, M. H. (2019). The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. Consciousness and Cognition 72: 49–59. https://doi.org/10.1016/j.concog.2019.04.002'
+link: https://doi.org/10.1016/j.concog.2019.04.002
+further:
+- Herzog, M. H., Schurger, A., & Doerig, A. (2022). First-person experience cannot rescue causal structure theories from the unfolding argument. Consciousness and Cognition. Their answer to critics. https://infoscience.epfl.ch/record/291881
+resp:
+- Defenders of IIT appeal to first-person experience as evidence for their starting points; the 2022 paper above answers them.
+note: Marked For because it removes an argument against conscious computers, not because it argues that there are any.
+see_also:
+- '5.06'
+- '6.14'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the abstract and repository record.
+ver_detail: Added 25 Dec 2026. Checked against the abstract and repository record.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

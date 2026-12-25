@@ -13,6 +13,7 @@ moves:
   type: Proposal
   row: '1.01'
   gist: 'Replace “Can machines think?” with a question we can test: can it pass for a person in conversation?'
+  explain: Turing does not define thinking. He offers a question that can be settled in place of one he thinks cannot be.
 - id: nine-objections
   answers: claim
   side: against
@@ -131,6 +132,7 @@ moves:
   type: Objection
   row: '1.05'
   gist: A machine’s output, such as a sonnet or a concerto, would not count as thinking unless the machine produced it because of thoughts and emotions it felt, and knew that it had done so, rather than through a chance fall of symbols.
+  explain: 'This is the objection that lasted. It says the test looks in the wrong place: at what a machine produces, not at whether it feels anything.'
   next:
   - row: '6.04'
 - id: argument-from-consciousness-answer
@@ -166,6 +168,7 @@ moves:
   type: Reply
   row: '1.06'
   gist: We have no deeper access to other people. Consistency requires the same courtesy for a machine that behaves as they do.
+  explain: It turns the demand for proof back on the critic. If behavior is not enough for machines, why is it enough for other people?
 stands: Turing’s replies dispose of several objections, but three were passed on rather than settled. The consciousness objection became the hard problem, the mathematical objection the Gödelian arguments, and the informality objection the frame problem and Dreyfus’s critique.
 next:
 - row: '6.04'

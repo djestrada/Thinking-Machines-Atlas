@@ -7,10 +7,10 @@ arg: Reasoning or pattern matching?
 target: Reasoning
 scope: LLMs
 family: F02
-summary: 'Mirzadeh and colleagues find that models’ accuracy on grade-school math problems drops when names or numbers are changed, when an irrelevant clause is added, or as problems get longer. They read this as pattern matching rather than formal reasoning, though the two need not be exclusive: reasoning may itself be carried out by learned patterns. A follow-up by Shojaee and colleagues (2025) reported that reasoning models collapse on harder puzzles; Lawsen’s reply, listed under responses, targets that follow-up.'
-orig: |-
-  Mirzadeh, I., Alizadeh, K., Shahrokhi, H., Tuzel, O., Bengio, S., & Farajtabar, M. (2025). GSM-Symbolic: Understanding the limitations of mathematical reasoning in large language models. ICLR 2025. arXiv:2410.05229. https://arxiv.org/abs/2410.05229
-  Shojaee, P., Mirzadeh, I., Alizadeh, K., Horton, M., Bengio, S., & Farajtabar, M. (2025). The illusion of thinking: Understanding the strengths and limitations of reasoning models via the lens of problem complexity. NeurIPS 2025. arXiv:2506.06941. https://arxiv.org/abs/2506.06941
+summary: 'Mirzadeh and colleagues at Apple find that models’ accuracy on grade-school math problems drops when names or numbers are changed, when an irrelevant clause is added, or as problems get longer. They read this as pattern matching rather than formal reasoning, though the two need not be exclusive: reasoning may itself be carried out by learned patterns. A follow-up by Shojaee and colleagues (2025) reported that reasoning models collapse on harder puzzles; Lawsen’s reply, listed under responses, targets that follow-up.'
+orig: 'Mirzadeh, I., Alizadeh, K., Shahrokhi, H., Tuzel, O., Bengio, S., & Farajtabar, M. (2025). GSM-Symbolic: Understanding the limitations of mathematical reasoning in large language models. ICLR 2025. arXiv:2410.05229. https://arxiv.org/abs/2410.05229
+
+  Shojaee, P., Mirzadeh, I., Alizadeh, K., Horton, M., Bengio, S., & Farajtabar, M. (2025). The illusion of thinking: Understanding the strengths and limitations of reasoning models via the lens of problem complexity. NeurIPS 2025. arXiv:2506.06941. https://arxiv.org/abs/2506.06941'
 link: https://arxiv.org/abs/2410.05229
 further: []
 resp:

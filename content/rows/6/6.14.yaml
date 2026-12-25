@@ -1,0 +1,29 @@
+id: '6.14'
+cluster: '6'
+thread: Theories of consciousness applied to AI
+order: 75
+stance: For
+arg: Recurrent processing theory and AI
+target: Consciousness
+scope: Current AI (some architectures)
+family: F10
+summary: Lamme holds that seeing becomes conscious when activity in sensory areas is fed back and processed again, not when it only sweeps forward, and that this can happen without any report. On this theory a purely feedforward network is not conscious, however capable it is, while an artificial system with the right feedback might be. Chalmers lists the lack of recurrence among the main reasons to doubt that current language models are conscious.
+orig: 'Lamme, V. A. F. (2006). Towards a true neural stance on consciousness. Trends in Cognitive Sciences 10(11): 494–501. https://doi.org/10.1016/j.tics.2006.09.001'
+link: https://doi.org/10.1016/j.tics.2006.09.001
+further:
+- Chalmers, D. J. (2023). Could a large language model be conscious? Discusses recurrence as an objection. https://arxiv.org/abs/2303.07103
+resp:
+- The unfolding argument (5.12) is aimed at this theory as well as IIT.
+- Whether a language model that reads its own earlier output counts as recurrent is disputed.
+note: Marked For, like the other theories here, because it allows conscious machines in principle. It counts against most current ones.
+see_also:
+- '5.12'
+- '6.10'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the paper’s opening pages and Chalmers (2023).
+ver_detail: Added 25 Dec 2026. Checked against the paper’s opening pages and Chalmers (2023).
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

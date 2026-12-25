@@ -25,6 +25,21 @@ moves:
   type: Theory
   row: '6.08'
   gist: Consciousness as a system representing its own states, which could be built.
+- id: block-2011
+  answers: higher-order-theories-and-ai
+  side: against
+  type: Objection
+  label: Block (2011)
+  gist: A higher-order thought can occur with no first-order state for it to be about. The theory then has no good account of what the experience is.
+  sources:
+  - cite: Block, N. (2011). The higher order approach to consciousness is defunct. Analysis 71(3).
+    role: Source
+- id: recurrent-processing-theory
+  answers: indicator-properties-method
+  side: for
+  type: Theory
+  row: '6.14'
+  gist: Consciousness needs feedback, not just a forward sweep. That would rule out purely feedforward networks and leave others open.
 - id: could-an-llm-be-conscious
   answers: claim
   side: for
@@ -37,6 +52,7 @@ moves:
   type: Objection
   row: '6.11'
   gist: Systems trained on human data can reproduce the behavioral markers we rely on without the thing they mark.
+  explain: It undermines the most natural evidence. A system trained on what people say about their feelings will say those things whether or not it has any.
 stands: The method is the field’s main tool, but it inherits the contested assumption of functionalism and needs markers, such as deep computational ones, that training cannot fake.
 next:
 - row: '5.01'

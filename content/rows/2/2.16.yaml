@@ -1,0 +1,28 @@
+id: '2.16'
+cluster: '2'
+thread: What fixes meaning?
+order: 45
+stance: Against
+arg: Putnam’s ant and the Turing test for reference
+target: Reference; meaning
+scope: Machines generally
+family: F07
+summary: 'An ant’s trail in the sand happens to look like Winston Churchill, but the ant has not drawn Churchill: looking like something is not representing it. Putnam applies the point to words. Two machines that could keep up a conversation would not be talking about apples if they had no way to recognize, handle or otherwise deal with apples. Passing a conversational test does not show that a system’s words refer to anything; that takes the right causal contact with the world.'
+orig: 'Putnam, H. (1981). Brains in a vat. In Reason, Truth and History, ch. 1. Cambridge University Press. https://www.cambridge.org/core/books/abs/reason-truth-and-history/brains-in-a-vat/4301D7FCC5869697D0110E89CAA1A47B (open copy: https://philosophy.as.uky.edu/sites/default/files/Brains%20in%20a%20Vat%20-%20Hilary%20Putnam.pdf)'
+link: https://www.cambridge.org/core/books/abs/reason-truth-and-history/brains-in-a-vat/4301D7FCC5869697D0110E89CAA1A47B
+further: []
+resp:
+- 'Cappelen and Dever (7.16) use the same externalism to reach the opposite result: a system can get reference from its place in a human linguistic community.'
+note: The octopus test (7.02) makes a similar point about language models forty years later.
+see_also:
+- '7.02'
+- '7.16'
+- '2.13'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the open copy and course notes on the chapter.
+ver_detail: Added 25 Dec 2026. Checked against the open copy and course notes on the chapter.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

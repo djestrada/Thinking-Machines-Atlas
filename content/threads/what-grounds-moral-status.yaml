@@ -19,6 +19,15 @@ moves:
   type: Stricter criterion
   row: '9.02'
   gist: Status requires rational agency, autonomy and self-awareness; current AI plausibly lacks them, so it lacks full status for now.
+- id: korsgaard-2018
+  answers: personhood-and-rational-agency
+  side: for
+  type: Reply from within
+  label: Korsgaard (2018)
+  gist: Even on Kantian grounds, beings for whom things can go well or badly are ends in themselves. Rational agency is not required.
+  sources:
+  - cite: 'Korsgaard, C. M. (2018). Fellow Creatures: Our Obligations to the Other Animals. Oxford UP. A Kantian who argues that animals, not only rational agents, are ends in themselves.'
+    role: Source
 - id: ethical-behaviourism
   answers: claim
   side: for
@@ -31,12 +40,31 @@ moves:
   type: Reframe
   row: '9.03'
   gist: Status is constituted in social relations and practices, not discovered as a hidden property.
+  explain: It rejects the order of questions. We do not first find out what a thing is and then decide how to treat it.
+- id: mosakas-2021
+  answers: social-relational-status
+  side: against
+  type: Objection
+  label: Mosakas (2021)
+  gist: How we relate to a thing does not give it moral status. Consciousness does, and social robots lack it.
+  sources:
+  - cite: 'Mosakas (2021), On the moral status of social robots: Considering the consciousness criterion, AI & Society 36: 429–443.'
+    role: Source
 - id: self-reports-as-evidence
   answers: ethical-behaviourism
   side: reframe
   type: Better evidence
   row: '9.14'
   gist: 'Make self-reports usable: train models to report checkable facts about themselves, then test whether the skill carries over to questions about experience.'
+- id: smids-2020
+  answers: ethical-behaviourism
+  side: against
+  type: Objection
+  label: Smids (2020)
+  gist: Behavior is not all the evidence we have. How a robot was made and what it is made of bear on whether its behavior shows what ours does.
+  sources:
+  - cite: 'Smids (2020), Danaher’s ethical behaviourism: An adequate guide to assessing the moral status of a robot?, Science and Engineering Ethics 26: 2849–2866.'
+    role: Source
 - id: digital-minds-shulman-bostrom
   answers: sentientism
   side: for

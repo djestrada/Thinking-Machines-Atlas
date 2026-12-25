@@ -19,6 +19,7 @@ moves:
   type: Critique
   row: '4.02'
   gist: Expertise rests on know-how and background practices that rules and facts cannot capture, so rule-based AI cannot be generally intelligent.
+  explain: It moves the debate from what machines can do to what skill is. The target is the assumption that know-how is hidden rule-following.
 - id: heideggerian-critiques
   answers: claim
   side: against

@@ -13,12 +13,14 @@ moves:
   type: Thought experiment
   row: '7.02'
   gist: An octopus tapping a cable learns the form of the messages, not their link to intentions and the world, and fails where that link matters.
+  explain: It is built for systems that learn from text alone. The octopus has every pattern in the messages and none of what they are about.
 - id: stochastic-parrots
   answers: claim
   side: against
   type: Diagnosis
   row: '7.03'
   gist: Models stitch forms together by probability without reference to meaning; fluency invites us to project understanding.
+  explain: 'It shifts attention to the reader: the sense we find in the text is something we supply. The paper is also about the social and environmental costs of large models.'
 - id: distributional-semantics
   answers: octopus-test
   side: for
@@ -37,6 +39,15 @@ moves:
   type: Method
   row: '7.13'
   gist: Settle it by reverse-engineering the model’s circuits rather than by watching its behavior.
+- id: vafa-2024
+  answers: world-models-in-llms
+  side: against
+  type: Stress test
+  label: Vafa and colleagues (2024)
+  gist: Better measures find the models’ picture of the world much less coherent than it first looks.
+  sources:
+  - cite: Vafa, K., Chen, J. Y., Rambachan, A., Kleinberg, J., & Mullainathan, S. (2024). Evaluating the world model implicit in a generative model. NeurIPS 2024. arXiv:2406.03689. Finds the models’ world models are far less coherent than standard diagnostics suggest. https://arxiv.org/abs/2406.03689
+    role: Source
 stands: Many researchers read interpretability results as telling against the strongest form of the parrot claim. Whether internal structure amounts to meaning is still disputed, and training on images and actions blurs the text-only premise.
 next:
 - row: '2.13'

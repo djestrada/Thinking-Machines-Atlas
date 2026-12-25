@@ -1,0 +1,26 @@
+id: '2.15'
+cluster: '2'
+thread: What fixes meaning?
+order: 50
+stance: Deflationary
+arg: Swampman (Davidson)
+target: Meaning; mental content
+scope: Machines generally
+family: F07
+summary: Lightning strikes a swamp and by chance assembles a molecule-for-molecule copy of Davidson. It behaves just as he would, but it has no past. Davidson says its sounds mean nothing and it has no thoughts, because it never learned its words in contact with the things they are about. Many readers find that hard to accept, so the case is also the standard objection to theories that make content depend on history. Applied to machines, it asks whether an exact copy of a trained system would mean anything by its words.
+orig: 'Davidson, D. (1987). Knowing one’s own mind. Proceedings and Addresses of the American Philosophical Association 60(3): 441–458. Discussion: Teleological Theories of Mental Content, Stanford Encyclopedia of Philosophy. https://plato.stanford.edu/entries/content-teleological/'
+link: https://plato.stanford.edu/entries/content-teleological/
+further: []
+resp:
+- 'Defenders of history-based theories, Millikan among them, accept the result: without a history there is no content, however odd that sounds (see 2.12).'
+note: A copied model file has the same weights as the original. Does it inherit the original’s history?
+see_also:
+- '2.12'
+todo: Confirm page numbers; add a source for Millikan’s reply.
+ver: Added 25 Dec 2026. Davidson’s verdict confirmed from a quotation in a reference article; page numbers and Millikan’s reply from memory.
+ver_detail: Added 25 Dec 2026. Davidson’s verdict confirmed from a quotation in a reference article; page numbers and Millikan’s reply from memory.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

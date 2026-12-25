@@ -7,7 +7,7 @@ arg: Emergent abilities
 target: Capabilities
 scope: LLMs
 family: F16
-summary: 'Wei and colleagues report that some abilities of large language models appear abruptly at scale and are not predictable from smaller models, which suggests qualitative change rather than smooth improvement. Whether these jumps are real is contested: Schaeffer, Miranda and Koyejo (2023) argue that they largely reflect the choice of discontinuous evaluation metrics.'
+summary: 'Wei and colleagues, most of them at Google, report that some abilities of large language models appear abruptly at scale and are not predictable from smaller models, which suggests qualitative change rather than smooth improvement. Whether these jumps are real is contested: Schaeffer, Miranda and Koyejo (2023) argue that they largely reflect the choice of discontinuous evaluation metrics.'
 orig: Wei, J., Tay, Y., Bommasani, R., Raffel, C., Zoph, B., Borgeaud, S., … Fedus, W. (2022). Emergent abilities of large language models. Transactions on Machine Learning Research (August 2022). arXiv:2206.07682. https://arxiv.org/abs/2206.07682
 link: https://arxiv.org/abs/2206.07682
 further: []

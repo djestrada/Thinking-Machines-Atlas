@@ -1,0 +1,30 @@
+id: '10.15'
+cluster: '10'
+thread: Power and political economy
+order: 95
+stance: Against
+arg: 'Consciousness-washing: machine minds as marketing'
+target: Ideology; marketing
+scope: AI companies and their products
+family: F23
+summary: AI companies gain when the public suspects that their products might be conscious. The product seems more remarkable, users grow attached to it, and limits on it can be made to look cruel. Neuman calls this “consciousness-washing.” Burns argues that companies’ hedged statements that their systems might be conscious are a show of humility, since there is no settled body of knowledge behind them. The point is about how the claims are used, and by whom. It gives a reason to distrust a company’s word about its own product, and does not by itself settle whether machines can be conscious.
+orig: Burns, E. (2026). Silicon Valley, false humility, and AI consciousness. Philosophy News, 4 November 2026. https://philosophynews.com/silicon-valley-false-humility-and-ai-consciousness Neuman, N. (2025). Tech wants you to believe that AI is conscious. Quillette, 28 December 2025. https://quillette.com/2025/12/28/tech-wants-you-to-believe-ai-is-conscious-anthropic-openai-sentience/
+link: https://philosophynews.com/silicon-valley-false-humility-and-ai-consciousness
+further:
+- 'Birhane, van Dijk & Pasquale (2024) make a related argument about robot rights: see 9.16.'
+- Both essays use Anthropic as a main example. Anthropic makes Claude, which helped to build this Atlas.
+resp:
+- Long, Sebo and colleagues (9.07) argue that the possibility should be taken seriously whoever benefits from it.
+note: 'Ask of any statement about a machine’s inner life: who is speaking, and what do they sell?'
+see_also:
+- '9.07'
+- '9.15'
+- '1.15'
+todo: Look for peer-reviewed work on consciousness claims as marketing.
+ver: Added 25 Dec 2026. Essays, not peer-reviewed work; read through summaries of the pages.
+ver_detail: Added 25 Dec 2026. Essays, not peer-reviewed work; read through summaries of the pages.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

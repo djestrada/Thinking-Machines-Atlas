@@ -55,6 +55,7 @@ family_defs:
   - '1.06'
   - '1.13'
   - '1.17'
+  - '1.19'
   note: The Winograd challenge (1.17) proposes a better test rather than defending the imitation game, but shares the premise that a test could settle the matter.
 - key: F02
   name: Behavior is shallow evidence
@@ -83,6 +84,7 @@ family_defs:
   - '6.03'
   - '6.04'
   - '5.11'
+  - '6.13'
   note: Turing pushed the disabilities list and the Lovelace objection back to the consciousness requirement. The hard-problem arguments in cluster 6 are the developed form of Jefferson’s objection.
 - key: F04
   name: What are the criteria for?
@@ -118,6 +120,7 @@ family_defs:
   - '5.01'
   - '5.04'
   - '5.09'
+  - '5.12'
   note: The replies to the Chinese Room and the defenses of functionalism are one family under two names.
 - key: F07
   name: Meaning must be grounded
@@ -131,6 +134,8 @@ family_defs:
   - '7.01'
   - '7.02'
   - '7.03'
+  - '2.15'
+  - '2.16'
   note: The octopus test and stochastic parrots are the symbol grounding problem applied to LLMs; distributional semantics (7.01) is the reply that use in text already grounds meaning.
 - key: F08
   name: Mind and status are attributed or relational
@@ -164,6 +169,7 @@ family_defs:
   - '6.08'
   - '6.09'
   - '6.10'
+  - '6.14'
   note: The indicator method (6.09) adopts computational functionalism (5.01) as a working hypothesis; the theories it draws on differ in how far they are committed to it.
 - key: F11
   name: Life and body matter
@@ -284,6 +290,7 @@ family_defs:
   members:
   - '9.08'
   - '9.09'
+  - '9.16'
   note: Bryson’s design argument and Dennett’s counterfeit-people argument.
 - key: F23
   name: Critiques of power and framing
@@ -298,6 +305,8 @@ family_defs:
   - '10.12'
   - '10.13'
   - '10.14'
+  - '10.15'
+  - '10.16'
   note: The frame around the whole table. Anthropomorphism (10.02) is placed in F02 because its main claim is evidential.
 - key: F24
   name: Risk from goal-directed AI
@@ -353,6 +362,7 @@ family_defs:
   members:
   - '9.10'
   - '9.11'
+  - '9.15'
   note: Raises the evidential questions of Q3 in everyday life, with AI companion apps.
 kernel_defs:
 - key: Q0

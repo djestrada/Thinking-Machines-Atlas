@@ -25,6 +25,15 @@ moves:
   type: Change of level
   row: '8.03'
   gist: At the right level of abstraction, interactivity, autonomy and adaptability suffice for moral agency, without full mental states.
+- id: johnson-2006
+  answers: artificial-moral-agency
+  side: against
+  type: Objection
+  label: Johnson (2006)
+  gist: Computer systems matter morally, because people’s intentions are built into them. They have no intentions of their own, so they are not moral agents.
+  sources:
+  - cite: 'Johnson (2006), Computer systems: Moral entities but not moral agents, Ethics and Information Technology 8: 195–204.'
+    role: Source
 - id: agency-in-llm-based-agents
   answers: claim
   side: reframe

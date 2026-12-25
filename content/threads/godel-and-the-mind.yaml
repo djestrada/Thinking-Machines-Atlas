@@ -19,6 +19,7 @@ moves:
   type: Rejoinder
   row: '3.06'
   gist: We can see the Gödel sentence is true only if we know the system is consistent, and nothing shows we can know that of the system that models us.
+  explain: It finds the hidden premise. We can beat the machine only if we know that it is consistent, and nothing shows that we do.
 - id: penrose-godel-and-quantum-mind
   answers: godelian-argument
   side: against

@@ -1,6 +1,6 @@
 # Atlas of Machine Minds
 
-A teaching map of the debate over whether machines can think, understand, feel, act or matter morally: 134 arguments for and against, in 11 clusters, with sources, responses and the relations between them.
+A teaching map of the debate over whether machines can think, understand, feel, act or matter morally: 144 arguments for and against, in 11 clusters, with sources, responses and the relations between them.
 
 *Formerly the Thinking Machines Atlas; renamed in December 2026 to avoid confusion with Thinking Machines Lab, an AI company. The site address will change when the repository is renamed.*
 

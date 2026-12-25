@@ -1,0 +1,30 @@
+id: '9.16'
+cluster: '9'
+thread: Against robot rights
+order: 85
+stance: Against
+arg: Debunking robot rights (Birhane, van Dijk & Pasquale)
+target: Moral and legal status
+scope: Machines generally
+family: F22
+summary: Birhane, van Dijk and Pasquale argue against robot rights on three grounds. Machines are not the kind of thing that can be granted or denied rights. Given the harm machines already do to the most marginalized people, ethics should be about limits on machines, not rights for them. And in law the closest model is corporate rights, which have strengthened capital against workers, consumers and voters. They see talk of robot rights as a smoke screen for the companies that build these systems.
+orig: Birhane, A., van Dijk, J., & Pasquale, F. (2024). Debunking robot rights metaphysically, ethically, and legally. First Monday 29(4). https://arxiv.org/abs/2404.10072
+link: https://arxiv.org/abs/2404.10072
+further:
+- Birhane, A., & van Dijk, J. (2020). Robot rights? Let’s talk about human welfare instead. AIES ’20. https://doi.org/10.1145/3375627.3375855
+resp:
+- Gunkel, Robot Rights (2018), and Coeckelbergh (9.03) hold that the question should not depend on what kind of thing a machine is.
+note: Like Gunkel (10.08), these authors reject the individualist picture of mind, but they draw the opposite conclusion about machines.
+see_also:
+- '9.03'
+- '9.08'
+- '10.08'
+- '10.15'
+todo: ''
+ver: Added 25 Dec 2026. Checked against the abstracts.
+ver_detail: Added 25 Dec 2026. Checked against the abstracts.
+ver_status:
+- Bibliographic record confirmed
+- Checked against an abstract, encyclopedia entry or open copy
+- Publisher page (full text may need library access)
+- ''

@@ -13,6 +13,16 @@ moves:
   type: Counterexample
   row: '1.12'
   gist: A vast lookup table could pass a time-limited test with no intelligence at all. How behavior is produced matters.
+  explain: It keeps the behavior fixed and removes the intelligence. If the case is possible, behavior alone cannot be what thinking is.
+- id: mcdermott-2014
+  answers: blockhead
+  side: for
+  type: Reply
+  label: McDermott (2014)
+  gist: The table would have to cover every possible conversation, so filling it in is most of the work. An efficient version would amount to a model of a mind.
+  sources:
+  - cite: 'McDermott (2014), “On the claim that a table-lookup program could pass the Turing test,” Minds and Machines 24(2): 143–188. The table must be exhaustive, so it is not trivial; an optimized model of a mind could not be dismissed out of hand. https://philarchive.org/rec/MCDOTC'
+    role: Source
 - id: total-turing-test
   answers: claim
   side: for
@@ -49,6 +59,13 @@ moves:
   type: Diagnosis
   row: '1.16'
   gist: Each time a test is passed, critics may redefine intelligence. If so, the denial is unfalsifiable, which takes away the skeptic’s reason for saying that behavior is not enough.
+- id: descartes-language-test
+  answers: claim
+  side: for
+  type: Forerunner
+  row: '1.19'
+  gist: Open-ended conversation is the sure sign of reason. Descartes was confident that no machine could manage it.
+  explain: 'Descartes agrees with Turing about the test and disagrees about the result. That separates two questions: is behavior good evidence, and can machines produce it?'
 stands: Behavior is now treated as evidence whose weight depends on how hard it is to fake, not as proof either way. The fight moves to how we could tell.
 next:
 - row: '2.01'

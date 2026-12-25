@@ -49,6 +49,7 @@ moves:
   type: Distraction
   row: '10.12'
   gist: 'Talk of thinking machines and superintelligence draws attention from documented harms of systems in use now: exploited labor, data taken without consent, concentrated power, discrimination.'
+  explain: It is about where attention goes. Time spent on imagined minds is time not spent on what companies are doing now.
 - id: hidden-costs
   answers: claim
   side: against
@@ -61,7 +62,19 @@ moves:
   type: Racialized imagery
   row: '10.14'
   gist: AI is mostly imagined as white, which ties machine intelligence to old racial hierarchies of intelligence and power.
-stands: Clusters 1 to 6 mostly proceed on this assumption without defending it, and these critiques deny it. They are not mainly about whether machines think, though some also deny it. What they share is the denial that the question can be answered neutrally. The concept of intelligence, the words used for machines and the decision to build them all serve interests, so examining those interests is part of answering it.
+- id: built-without-consent
+  answers: claim
+  side: against
+  type: The record
+  row: '10.16'
+  gist: Books taken from pirate libraries, energy demand set to double, and money spent to head off state laws. The costs fall on people who were not asked.
+- id: consciousness-washing
+  answers: claim
+  side: against
+  type: Commercial interest
+  row: '10.15'
+  gist: Companies profit from the suspicion that their products have minds. That is a reason to distrust what they say about them.
+stands: Clusters 1 to 6 mostly proceed on this assumption without defending it, and these critiques deny it. They are not mainly about whether machines think, though some also deny it. The harms they describe are documented; what they imply for how we ask about machine minds is the philosophical question. What they share is the denial that the question can be answered neutrally. The concept of intelligence, the words used for machines and the decision to build them all serve interests, so examining those interests is part of answering it.
 next:
 - row: '11.08'
   why: existential-risk discourse
