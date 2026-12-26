@@ -190,7 +190,7 @@ if os.path.exists(AJ) and A.get("models"):
     header(ws, OC, OW)
     i = 2
     for m in A["models"]:
-        about = (f"{m['name']} ({m['maker']}), collected {m['collected']}. {m['method']}" if m["key"] != "template" else m["method"])
+        about = (f"{m['name']} {m['version']} ({m['maker']}), collected {m['collected']}. {m['method']}" if m["key"] != "template" else m["method"])
         body(ws, i, [m["name"], "About", "", "", "", about, m["intro"], "", ""], OW, bold_cols=(1,), fill="E9EDF2", fill_cols=tuple(range(1, 10)))
         i += 1
         for a in m["rows"]:

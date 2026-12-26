@@ -1,0 +1,49 @@
+name: Import a pasted AI entry
+
+# Runs when a maintainer opens an issue with the "Add an AI entry" form. Issues from anyone else are left alone.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: import-${{ github.event.issue.number }}
+
+jobs:
+  import:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'ai-entry') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml openpyxl
+      - name: Import and build
+        id: entry
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          set -o pipefail
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python3 scripts/ai_entry.py issue "$RUNNER_TEMP/body.md" 2>&1 | tee "$RUNNER_TEMP/log.txt"
+          ./build.sh
+      - name: Push a branch
+        env:
+          KEY: ${{ steps.entry.outputs.key }}
+        run: bash scripts/push_entry.sh "$KEY" "$RUNNER_TEMP/link.txt"
+      - name: Say what happened
+        if: always()
+        run: |
+          { if [ -f "$RUNNER_TEMP/link.txt" ]; then echo "Imported. [Open the pull request]($(cat "$RUNNER_TEMP/link.txt")) to see it built, then merge it."; else echo "This could not be imported. Edit the issue to fix it, and it will be tried again."; fi
+            echo; echo '```'; cat "$RUNNER_TEMP/log.txt" 2>/dev/null || true; echo '```'; } > "$RUNNER_TEMP/say.md"
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/say.md"

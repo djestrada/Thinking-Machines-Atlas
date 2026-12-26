@@ -40,7 +40,7 @@ marks:
 - - Families
   - Families group arguments that make the same kind of move in different clusters. Highlight one below the overview.
 - - AI on AI
-  - Ringed chips are a model’s strongest picks; faded, dashed chips its least convincing.
+  - Ringed chips are what a model picked as strongest; faded, dashed chips what it picked as least convincing.
 terms:
 - - Behaviorism (about minds)
   - the view that having a mind is a matter of behavior or dispositions to behave
@@ -105,3 +105,9 @@ ladder:
   - Chalmers’s fading qualia argument (5.04) holds that experience follows functional organization, which would bring the top rung back down to rung 3. Illusionism (6.06) also explains the sense of having experience in terms of organization, as a self-model.
   close: So the ladder is best read as one path through the debate, which shows how each condition was proposed, not as a scale that every view accepts.
 aion_note: Read the AI on AI page as a case study in how AI systems argue about systems like themselves, not as a verdict. The assessments are generated and unsourced. A model’s first-person statements are not evidence that it has the states it describes. Its picks may reflect its training and its maker’s interests, and models agreeing does not make them right. Criticize them as you would any participant in the debate.
+aion_questions:
+- What did every model leave out? Look at which kinds of argument no one picked, for or against.
+- Which picks would suit the model’s maker? Which would not?
+- The models agree on a good deal. They learned from much the same texts and read the same summaries here. What would independent agreement look like?
+- Every model calls itself an interested party. The instructions told it to. How could you tell candor from compliance?
+- Choose an argument that a model dismissed and defend it. Did the model answer the argument, or a simpler one?

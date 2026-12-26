@@ -36,7 +36,17 @@ for p in sorted(glob.glob("content/ai_models/*.json")):
         for i in row["strong"] + row["weak"]:
             assert i in R, (p, i)
     MODELS.append(m)
-MODELS.sort(key=lambda m: m["name"].lower())   # alphabetical: no model is listed first by default
+import datetime
+def day(m):
+    if m.get("saw"): return m["saw"]
+    return datetime.datetime.strptime(m["collected"], "%d %B %Y").strftime("%Y-%m-%d")
+for m in MODELS:
+    m["unseen"] = [r["id"] for r in D["rows"] if str(r.get("added") or "") > day(m)]   # arguments added after the version it was given
+    m.setdefault("family", m["key"]); m.setdefault("version", "")
+last = {}
+for m in MODELS: last[m["family"]] = max(last.get(m["family"], ""), day(m))
+for m in MODELS: m["current"] = day(m) == last[m["family"]]   # the comparison shows each family's latest entry
+MODELS.sort(key=lambda m: (m["name"].lower(), day(m)))   # alphabetical: no model is listed first by default
 BLIND = os.environ.get("BLIND") == "1"
 if BLIND:   # review copy: no model's entries, an empty template in their place
     CL = {c["key"]: c["name"] for c in D["clusters"]}
@@ -46,7 +56,7 @@ if BLIND:   # review copy: no model's entries, an empty template in their place
                    rows=[dict(k=k, q="[The question this cluster asks, for systems like you]", strong=[], weak=[],
                               strong_note="[The arguments you find strongest, by ID]", weak_note="[The arguments you find least convincing, by ID]",
                               land="[Where you land]", follow="[What follows if the strongest arguments go through]",
-                              strong_txt="[Why these are strongest]", weak_txt="[Why these are least convincing]") for k in list(CL) + ["all"]])]
+                              strong_txt="[Why these are strongest]", weak_txt="[Why these are least convincing]") for k in list(CL) + ["all"]], family="template", version="", unseen=[], current=True)]
     AION = []
     AION_INTRO = ""   # nothing from any model's entry in the review copy
 

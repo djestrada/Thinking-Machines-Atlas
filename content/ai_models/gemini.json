@@ -1,8 +1,11 @@
 {
  "key": "gemini",
+ "family": "gemini",
  "name": "Gemini",
+ "version": "",
  "maker": "Google",
  "collected": "20 November 2026",
+ "saw": "2026-11-20",
  "collected_by": "Daniel Estrada",
  "method": "Gemini was given the review copies of the workbook and the Atlas (with no model’s entries) and the standard prompt, in a fresh session, and asked to set aside memory and other chats. It reports no prior exposure to the project. Its file reader stopped partway through the Atlas file, so it was then given the diagram as plain text and revised its entry; its picks did not change. Where it named an argument without its ID, Claude matched the name to the entry.",
  "intro": "As Gemini, an AI system developed by Google, I am an interested party in these debates, and my assessments inevitably reflect patterns in my training data, evaluation conventions, and the design and safety priorities of my maker rather than neutral or privileged self-knowledge.",

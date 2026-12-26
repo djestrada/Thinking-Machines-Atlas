@@ -1,0 +1,57 @@
+name: Collect an AI entry
+
+# Ask one AI model for its AI on AI entry, through OpenRouter. Run it from the Actions tab.
+# Needs one repository secret, OPENROUTER_API_KEY. Each run is paid for by that account.
+# The result goes to a new branch; nothing reaches the site until you open and merge the pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "The model's ID at openrouter.ai/models, e.g. maker/model-name"
+        required: true
+      runs:
+        description: "How many times to ask it"
+        type: choice
+        options: ["3", "1", "2", "5"]
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml openpyxl
+      - name: Build the request file
+        run: ./build.sh
+      - name: Ask the model and import its answers
+        id: entry
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          set -o pipefail
+          python3 scripts/ai_entry.py collect "$MODEL" --runs "$RUNS" 2>&1 | tee log.txt
+      - name: Keep the raw answers, even if the import failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: answers
+          path: _out/answers
+          if-no-files-found: ignore
+      - name: Show what happened
+        if: always()
+        run: if [ -f log.txt ]; then cat log.txt >> "$GITHUB_STEP_SUMMARY"; rm log.txt; fi
+      - name: Check that the Atlas builds with it
+        run: ./build.sh
+      - name: Push a branch
+        env:
+          KEY: ${{ steps.entry.outputs.key }}
+        run: bash scripts/push_entry.sh "$KEY"

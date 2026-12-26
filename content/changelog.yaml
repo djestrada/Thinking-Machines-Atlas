@@ -79,3 +79,5 @@
   - 'Turing’s nine objections now answer the claim directly, in his order; the empty heading above them is gone. His answer to the argument from consciousness was listed twice and is now one move (1.06). “Also appears in” and “Appears in” list each thread once.'
 - - 25 Dec 2026
   - 'Links: replaced four that failed the link check (2.04, 5.12, 6.03, 11.03). The weekly check no longer reports Springer and Nature pages that refuse automated visits, and closes its issue when every link passes.'
+- - 25 Dec 2026
+  - 'AI on AI: the page now opens with questions for readers, says which arguments were added after an entry was collected, and calls the models’ choices picks. The AI models’ picks are no longer among the overview’s highlighting tools. Entries show the model’s version; the comparison shows the latest from each family. New entries are collected with one request file, the same for every model, from the Actions tab or an issue form, and models can be asked several times to see how steady their picks are.'
